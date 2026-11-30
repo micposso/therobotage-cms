@@ -16,7 +16,7 @@ import styles from './RpdpPage.module.css'
 
 const Checkout = createContext<Enrollment>({ state: 'interest' })
 const OfferActive = createContext(false)
-const foundingLabel = 'Join the Founding Cohort List'
+const foundingLabel = 'Join the list for founding tuition'
 const generalLabel = 'Join the February Cohort List'
 export const rpdpSignup = 'founding-cohort-list'
 
@@ -56,7 +56,7 @@ export function RpdpSignupLink({ locale, placement }: { locale: Locale; placemen
   const active = useContext(OfferActive)
   const { state } = useContext(Checkout)
   return <a className={cohort.cta} href={`#${rpdpSignup}`} data-rpdp-cta={placement}>
-    {uiText(state === 'closed' ? 'Enrollment closed' : state === 'paid' ? 'Enroll in RXDP' : active ? foundingLabel : generalLabel, locale)}
+    {uiText(state === 'closed' ? 'Enrollment closed' : state === 'paid' ? 'Enroll in the February 2 cohort' : active ? foundingLabel : generalLabel, locale)}
   </a>
 }
 
@@ -65,36 +65,35 @@ export function RpdpOfferPanel({ locale, source, query }: { locale: Locale; sour
   const t = (text: string) => uiText(text, locale)
   const enrollment = useContext(Checkout)
   const label = active ? foundingLabel : generalLabel
-  const title = enrollment.state === 'paid' ? 'Enroll in RXDP' : enrollment.state === 'closed' ? 'Enrollment closed' : label
+  const title = enrollment.state === 'paid' ? 'Enroll in the February 2 cohort' : enrollment.state === 'closed' ? 'Enrollment closed' : label
 
   return <aside id={rpdpSignup} tabIndex={-1} aria-labelledby="rpdp-signup-title" className={styles.signup}>
     <h2 id="rpdp-signup-title" className={certification.courseTitle}>{t(title)}</h2>
     <p className={styles.formNote}>{enrollment.state === 'paid' ? enrollment.schedule : <>{t('Start date')} · {t(rpdpProgram.startLabel)}</>}</p>
-    {enrollment.state === 'interest' && <p className={styles.formNote}>{t('Enrollment launch target: Cyber Monday, November 30, 2026 (New York time).')}</p>}
     <dl className={`${cohort.pricing} ${styles.prices}`}>
       {rpdpAudiences.map(audience => <div key={audience}>
         <dt><strong>{t(audience === 'professional' ? 'Professional' : 'Student')}{audience === 'student' && '*'}</strong></dt>
-        <dd className={cohort.priceMeta}>{t('Founding community rate')} <strong>{formatRpdpTuition(rpdpFoundingPrices[audience], locale)}</strong></dd>
-        <dd className={cohort.priceMeta}>{t('Standard tuition')} <span className={styles.standardPrice}>{formatRpdpTuition(rpdpPrices[audience], locale)}</span></dd>
+        <dd className={cohort.priceMeta}>{t('Standard tuition')} <strong>{formatRpdpTuition(rpdpPrices[audience], locale)}</strong></dd>
+        <dd className={cohort.priceMeta}>{t('Founding community rate')} {formatRpdpTuition(rpdpFoundingPrices[audience], locale)}</dd>
       </div>)}
     </dl>
-    <p className={`${styles.formNote} ${styles.enrollmentFootnote}`}>* {t('Proof of enrollment required.')}</p>
-    <p className={styles.formNote}>{t('Community rates are for career-panel registrants, expressed-interest contacts, RXD-paper downloaders and eligible founding-list members. Discounts cannot be combined.')}</p>
-    <p className={styles.formNote}>{t('People who join by November 30, 2026 at 11:59 p.m. New York time preserve the founding rate for seven days after receiving a complete enrollment invitation, subject to capacity.')}</p>
-    <p className={styles.formNote}>{t('Selected career-panel participants who demonstrated interest may receive a separate fellowship invitation.')}</p>
     {enrollment.state === 'paid' && <>
       <p>{enrollment.requirements}</p>
       <p><a href={enrollment.terms}>{t('Enrollment terms and refund policy')}</a></p>
       <p>{t('Public checkout uses standard tuition. Eligible participants receive private enrollment instructions.')}</p>
       {enrollment.tiers.map(({ audience, stripe, paypal }) => <div key={audience}>
         <h3>{t(audience === 'student' ? 'Student' : 'Professional')}</h3>
-        {stripe && <p><a className={cohort.cta} href={stripe}>{t('Enroll in RXDP')} · {t(audience === 'student' ? 'Student' : 'Professional')} · Stripe</a></p>}
-        {paypal && <p><a className={cohort.cta} href={paypal}>{t('Enroll in RXDP')} · {t(audience === 'student' ? 'Student' : 'Professional')} · PayPal</a></p>}
+        {stripe && <p><a className={cohort.cta} href={stripe}>{t('Enroll in the February 2 cohort')} · {t(audience === 'student' ? 'Student' : 'Professional')} · Stripe</a></p>}
+        {paypal && <p><a className={cohort.cta} href={paypal}>{t('Enroll in the February 2 cohort')} · {t(audience === 'student' ? 'Student' : 'Professional')} · PayPal</a></p>}
       </div>)}
       <details><summary>{t('Optional project permission')}</summary><AccessForm interest="project_followup" source={source} locale={locale} buttonLabel="Save permission" /></details>
     </>}
-    {enrollment.state === 'interest' && <p className={styles.formNote}>{t(rpdpNoSeat)}</p>}
     {(enrollment.state === 'interest' || (enrollment.state === 'paid' && (active || enrollment.tiers.length < rpdpAudiences.length))) && <AccessForm locale={locale} interest="rpdp" buttonLabel={label} rpdp={{ source, query }} />}
+    <p className={`${styles.formNote} ${styles.enrollmentFootnote}`}>* {t('Proof of enrollment required.')}</p>
+    <p className={styles.formNote}>{t('Community rates are for career-panel registrants, expressed-interest contacts, RXD-paper downloaders and eligible founding-list members. Discounts cannot be combined.')}</p>
+    {active && <p className={styles.formNote}>{t('People who join by November 30, 2026 at 11:59 p.m. New York time preserve the founding rate for seven days after receiving a complete enrollment invitation, subject to capacity.')}</p>}
+    <p className={styles.formNote}>{t('Selected career-panel participants who demonstrated interest may receive a separate fellowship invitation.')}</p>
+    {enrollment.state !== 'closed' && <p className={styles.formNote}>{t(rpdpNoSeat)}</p>}
     {enrollment.state === 'closed' && <p>{t('Enrollment for this live cohort is closed.')}</p>}
   </aside>
 }

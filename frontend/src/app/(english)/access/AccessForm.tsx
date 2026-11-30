@@ -81,6 +81,15 @@ export default function AccessForm({ locale, interest = 'academy', buttonLabel =
           <option value="professional">{t('Professional')}</option>
         </select>
       </label>
+    </> : permission ? <>
+      <input name="source_page" type="hidden" value={source} />
+      <label>{t('Email address')}{emailInput}</label>
+      {interest === 'project_followup' && projectPermission}
+    </> : <>{nameInput}{emailInput}</>}
+    {!rpdp && state.error && <p role="alert">{t(state.error)}</p>}
+    <button type="submit" disabled={pending} className={styles.submitButton}>{t(pending ? 'Sending...' : buttonLabel)}</button>
+    {rpdp && <details>
+      <summary>{t('Optional preferences and permissions')}</summary>
       <label>{t('Primary interest (optional)')}
         <select name="primary_interest" className={styles.input} defaultValue="">
           <option value="">{t('No selection')}</option>
@@ -95,13 +104,7 @@ export default function AccessForm({ locale, interest = 'academy', buttonLabel =
         {t('Send me additional TheRobotAge news and program updates (optional).')}
       </label>
       {projectPermission}
-    </> : permission ? <>
-      <input name="source_page" type="hidden" value={source} />
-      <label>{t('Email address')}{emailInput}</label>
-      {interest === 'project_followup' && projectPermission}
-    </> : <>{nameInput}{emailInput}</>}
-    {!rpdp && state.error && <p role="alert">{t(state.error)}</p>}
-    <button type="submit" disabled={pending} className={styles.submitButton}>{t(pending ? 'Sending...' : buttonLabel)}</button>
+    </details>}
   </form>
 
   if (!rpdp) return form
