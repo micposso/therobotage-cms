@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ credential: string; locale?: Locale }> }) {
   const { credential, locale = 'en' } = await params
-  if (credential === 'rpdp') return rpdpMetadata(locale)
+  if (credential === 'rxdp') return rpdpMetadata(locale)
   const cert = getCertificationBySlug(credential)
   if (isLegacyCredential(credential)) return { title: uiText('Program catalog updated', locale), robots: { index: false, follow: true } }
   if (!cert) return {}
@@ -44,7 +44,7 @@ export default async function CredentialPage({ params, searchParams }: {
   searchParams?: Promise<RpdpQuery>
 }) {
   const { credential, locale = 'en' } = await params
-  if (credential === 'rpdp') {
+  if (credential === 'rxdp') {
     await connection()
     return <RpdpPage locale={locale} query={await searchParams ?? {}} active={isRpdpPromotionActive()} />
   }
@@ -55,7 +55,7 @@ export default async function CredentialPage({ params, searchParams }: {
     <Nav pinned />
     <main className={styles.page}><div className="container-fluid">
       <h1 className={styles.title}>{t('Program catalog updated')}</h1>
-      <p className={styles.description}>{t('This credential is no longer part of our current public program catalog. Explore RPDP and RDP at The Robot Age Academy, or start with Robot Literacy and Live Robot Lab.')}</p>
+      <p className={styles.description}>{t('This credential is no longer part of our current public program catalog. Explore RXDP and RDP at The Robot Age Academy, or start with Robot Literacy and Live Robot Lab.')}</p>
       <Link className={styles.ctaPrimary} href={resolveHref('/learn#programs')}>{t('Compare Professional Programs')} →</Link>
       <p className={styles.overviewText}>{t('Existing learners can sign in to access their learning records. This catalog update does not rename previously issued credentials.')}</p>
       <a className={styles.backLink} href="https://learn.therobotage.com/signin">{t('Learner sign in')} →</a>

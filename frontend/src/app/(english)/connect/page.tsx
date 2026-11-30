@@ -49,7 +49,7 @@ export default function ConnectPage() {
       <PageHero
         eyebrow="Connect"
         title="Let's talk"
-        subtitle="Ask about Robot Literacy, Live Robot Lab, RPDP, RDP, or a partnership. Tell us what you would like to explore."
+        subtitle="Ask about Robot Literacy, Live Robot Lab, RXDP, RDP, or a partnership. Tell us what you would like to explore."
         imageSrc="/images/human.png"
       />
       <section className={styles.section}>

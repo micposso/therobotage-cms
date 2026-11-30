@@ -2,7 +2,7 @@
 import { Resend } from 'resend'
 import { waitlistConfirmationHtml } from '@/lib/emailTemplate'
 import { academyInterests, parseAcademyInterest, type AcademyInterest, type WaitlistState } from '@/lib/academyInterest'
-import { registerRpdp } from '@/lib/supabase/academy-interest'
+import { recordContactPermission, registerRpdp } from '@/lib/supabase/academy-interest'
 import type { RpdpQuote } from '@/lib/rpdp-registration'
 const FROM_ADDRESS = process.env.EMAIL_FROM_RESEARCH ?? 'onboarding@resend.dev'
 const ADMIN_ADDRESS = 'mike@therobotage.com'
@@ -25,9 +25,16 @@ export async function joinWaitlist(_prevState: WaitlistState | null, formData: F
   const email = typeof rawEmail === 'string' ? rawEmail.trim() : ''
   const interest = parseAcademyInterest(formData.get('interest'))
   const locale = formData.get('locale') === 'es' ? 'es' : 'en'
-  if (!interest) return { success: false, error: 'Please select a valid program interest.' }
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { success: false, error: 'Please enter a valid email address.' }
   try {
+    const purpose = formData.get('interest')
+    if (purpose === 'community' || purpose === 'project_followup') {
+      if (purpose === 'project_followup' && formData.get('project_followup') !== 'on')
+        return { success: false, error: 'Select the permission to submit this request.' }
+      const active = await recordContactPermission(email, purpose, formData.get('source_page'))
+      return active ? { success: true } : { success: false, error: 'Your previous opt-out remains in effect.' }
+    }
+    if (!interest) return { success: false, error: 'Please select a valid program interest.' }
     if (interest === 'rpdp') {
       const result = await registerRpdp(formData, email)
       if (result.error) return { success: false, error: result.error }

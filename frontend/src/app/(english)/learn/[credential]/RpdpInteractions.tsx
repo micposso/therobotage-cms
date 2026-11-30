@@ -11,7 +11,6 @@ export function AnimatedMetric({ value, locale }: { value: string; locale: Local
   const [display, setDisplay] = useState<string | null>(null)
 
   useEffect(() => {
-    setDisplay(null)
     const element = ref.current
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (!element || motion.matches || !('IntersectionObserver' in window)) return
@@ -43,7 +42,7 @@ export function AnimatedMetric({ value, locale }: { value: string; locale: Local
     return () => { observer.disconnect(); cancelAnimationFrame(frame) }
   }, [value, locale])
 
-  return <span ref={ref}><span className={styles.metricAccessible}>{value}</span><span aria-hidden="true">{display ?? value}</span></span>
+  return <span ref={ref} role="img" aria-label={value}><span aria-hidden="true">{display ?? value}</span></span>
 }
 
 export default function RpdpInteractions({ locale }: { locale: Locale }) {

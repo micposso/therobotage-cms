@@ -20,7 +20,7 @@ therobotage.com
 │   ├── /learn
 │   │   ├── /learn/rep
 │   │   │   └── /learn/rep/curriculum
-│   │   ├── /learn/rpdp
+│   │   ├── /learn/rxdp
 │   │   ├── /learn/rsp
 │   │   └── → /robot-literacy              ← linked from Learn page footer callout
 │   │
@@ -67,7 +67,7 @@ therobotage.com
 | Connect | /connect | ✅ |
 | Summit | /summit | ✅ |
 | REP | /learn/rep | ✅ |
-| RPDP | /learn/rpdp | ✅ |
+| RXDP | /learn/rxdp | ✅ |
 | RSP | /learn/rsp | ✅ |
 | Privacy Policy | /privacy | ✅ |
 | Terms of Use | /terms | ✅ |
@@ -134,7 +134,7 @@ Pages with no incoming links from the main navigation or any other in-site link:
 |---|---|---|
 | `/research/[slug]` | News/research markdown files | ✅ Active |
 | `/research/field-signals/[slug]` | Field Signals markdown files | ✅ Active (4 essays published) |
-| `/learn/[credential]` | Credential data (rep, rpdp, rsp) | ✅ Active |
+| `/learn/[credential]` | Credential data (rxdp, rdp) and legacy notices | ✅ Active |
 | `/learn/[credential]/curriculum` | Curriculum data | ✅ Active (REP only) |
 | `/robots/[slug]` | Robot profile markdown files | ✅ Active (2 profiles published) |
 | `/news/[slug]` | News markdown files | ✅ Active (7 articles published) |

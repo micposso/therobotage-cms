@@ -8,7 +8,7 @@ import styles from './Certification.module.css'
 const programImages = {
   '/robot-literacy': 'robot-literacy-family',
   '/live-robot-lab': 'live-robot-lab-college',
-  '/learn/rpdp': 'rpdp',
+  '/learn/rxdp': 'rpdp',
   '/learn/rdp': 'rdp-factory',
 }
 
@@ -27,7 +27,7 @@ export default function Certification() {
           <h2 className={styles.headline}>{t('Understand. Experience. Design. Deploy.')}</h2>
         </div>
         <div className="col-lg-5 offset-lg-1">
-          <p className={styles.subhead}>{t('Build your robot literacy, meet real robots, or develop professional skills in robot product design and deployment. Choose the starting point that fits your goals.')}</p>
+          <p className={styles.subhead}>{t('Build your robot literacy, meet real robots, or develop professional skills in robot experience design and deployment. Choose the starting point that fits your goals.')}</p>
           <Link href={href('/learn#programs')} className={`${styles.headerCta} ${styles.compareCta}`}>{t('Compare Professional Programs')} →</Link>
         </div>
       </div>
@@ -46,7 +46,7 @@ export default function Certification() {
           <Link href={href(program.href.startsWith('/learn/') ? `${program.href}#curriculum` : program.href)} className={`${styles.headerCta} ${styles.trackCta}`}>{t(program.cta)} →</Link>
         </article>)}
       </div>
-      <p className={styles.subhead}>{t('RPDP and RDP are upcoming professional programs. Explore the Academy for dates and interest lists. Joining a list does not reserve a seat.')}</p>
+      <p className={styles.subhead}>{t('RXDP and RDP are upcoming professional programs. Explore the Academy for dates and interest lists. Joining a list does not reserve a seat.')}</p>
     </div>
   </section>
 }

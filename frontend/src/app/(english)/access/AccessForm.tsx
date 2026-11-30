@@ -8,12 +8,13 @@ import { trackRpdp } from '@/lib/rpdp-analytics'
 import { rpdpConfirmation, utmFields, type RpdpQuery } from '@/lib/rpdp-registration'
 import styles from './access.module.css'
 
-type Props = { locale: Locale; buttonLabel?: string; describedBy?: string } & (
+type Props = { locale: Locale; buttonLabel?: string; describedBy?: string; source?: string } & (
   | { interest?: 'academy' | 'rdp'; rpdp?: never }
+  | { interest: 'community' | 'project_followup'; source: string; rpdp?: never }
   | { interest: 'rpdp'; rpdp: { source: string; query: RpdpQuery } }
 )
 
-export default function AccessForm({ locale, interest = 'academy', buttonLabel = 'Get Academy Updates', describedBy, rpdp }: Props) {
+export default function AccessForm({ locale, interest = 'academy', buttonLabel = 'Get Academy Updates', describedBy, rpdp, source }: Props) {
   const [state, action, pending] = useActionState(joinWaitlist, { success: false })
   const started = useRef(false)
   const t = (text: string) => uiText(text, locale)
@@ -28,14 +29,22 @@ export default function AccessForm({ locale, interest = 'academy', buttonLabel =
     }
   }, [locale, interest, state])
 
+  const permission = interest === 'community' || interest === 'project_followup'
+  if (state.success && permission) return <p role="status">{t(interest === 'community' ? 'You have joined TheRobotAge Community.' : 'Your permission to follow up has been recorded.')}</p>
   if (state.success && !rpdp) return <p role="status">{t("You're on the list. Check your inbox for confirmation. Joining does not reserve a seat.")}</p>
 
   const nameInput = <input name="name" type="text" autoComplete="name" aria-label={t(rpdp ? 'Full name' : 'Your name')}
     placeholder={rpdp ? undefined : t('Your name')} className={styles.input} maxLength={254}
     required={Boolean(rpdp)} pattern={rpdp ? '.*\\S.*' : undefined} />
-  const emailInput = <input name="email" type="email" autoComplete="email" required aria-label={t(rpdp ? 'Email address' : 'Your email')}
-    placeholder={rpdp ? undefined : t('Your email')} className={styles.input} maxLength={254} />
+  const emailInput = <input name="email" type="email" autoComplete="email" required aria-label={t(rpdp || permission ? 'Email address' : 'Your email')}
+    placeholder={rpdp || permission ? undefined : t('Your email')} className={styles.input} maxLength={254} />
 
+  const projectPermission = <>
+    <p>{t('Your coursework is used for teaching and assessment. With your separate permission, TheRobotAge may feature selected project excerpts or feedback on its website, in email, or on social media. We will confirm the material and attribution with you before publication. You retain ownership of your original work. Declining promotional use does not affect enrollment, assessment, or fellowship eligibility.')}</p>
+    <label className={styles.checkbox}><input type="checkbox" name="project_followup" required={interest === 'project_followup'} />
+      {t('You may contact me about featuring my project or feedback. Publication requires my approval.')}
+    </label>
+  </>
   const form = !state.success && <form action={action} className={styles.form}
     aria-describedby={describedBy}
     onSubmit={rpdp ? event => {
@@ -85,6 +94,11 @@ export default function AccessForm({ locale, interest = 'academy', buttonLabel =
         <input type="checkbox" name="marketing_consent" />
         {t('Send me additional TheRobotAge news and program updates (optional).')}
       </label>
+      {projectPermission}
+    </> : permission ? <>
+      <input name="source_page" type="hidden" value={source} />
+      <label>{t('Email address')}{emailInput}</label>
+      {interest === 'project_followup' && projectPermission}
     </> : <>{nameInput}{emailInput}</>}
     {!rpdp && state.error && <p role="alert">{t(state.error)}</p>}
     <button type="submit" disabled={pending} className={styles.submitButton}>{t(pending ? 'Sending...' : buttonLabel)}</button>

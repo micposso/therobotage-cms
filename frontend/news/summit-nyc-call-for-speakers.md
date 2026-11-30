@@ -13,6 +13,6 @@ Event update — October 2026. The application deadline and speaker benefits pre
 
 For current Summit plans or a speaking inquiry, contact The Robot Age through the Connect page. An inquiry does not confirm a speaking slot or event registration.
 
-For current learning programs, explore Robot Literacy, Live Robot Lab, RPDP, and RDP.
+For current learning programs, explore Robot Literacy, Live Robot Lab, RXDP, and RDP.
 
 [Contact The Robot Age](/connect) or [explore current professional programs](/learn#programs).

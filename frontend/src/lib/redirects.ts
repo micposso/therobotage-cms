@@ -12,6 +12,10 @@ import type { Redirect } from 'next/dist/lib/load-custom-routes'
  * For external destinations use a full URL as the destination.
  */
 const redirects: Redirect[] = [
+  { source: '/learn/rpdp', destination: '/learn/rxdp', permanent: true },
+  { source: '/learn/rpdp/curriculum', destination: '/learn/rxdp#curriculum', permanent: true },
+  { source: '/es/learn/rpdp', destination: '/es/learn/rxdp', permanent: true },
+  { source: '/es/learn/rpdp/curriculum', destination: '/es/learn/rxdp#curriculum', permanent: true },
   { source: '/notify', destination: '/learn#academy-updates', permanent: true },
   { source: '/es/notify', destination: '/es/learn#academy-updates', permanent: true },
   // ── Robot literacy page ─────────────────────────────────────────────────

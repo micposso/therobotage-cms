@@ -10,10 +10,10 @@ import AccessForm from './AccessForm'
 
 const baseMetadata: Metadata = {
   title: 'Academy Updates — The Robot Age',
-  description: 'Get updates about RPDP and RDP at The Robot Age Academy.',
+  description: 'Get updates about RXDP and RDP at The Robot Age Academy.',
   openGraph: {
     title: 'Academy Updates — The Robot Age',
-    description: 'Get updates about RPDP and RDP at The Robot Age Academy.',
+    description: 'Get updates about RXDP and RDP at The Robot Age Academy.',
     images: [{ url: '/images/learn.png', alt: 'The Robot Age' }],
   },
   twitter: {
@@ -36,7 +36,7 @@ export default async function AccessPage({ params }: { params: Promise<{ locale?
       <PageHero
         eyebrow={t("Academy Updates")}
         title={t("Stay informed about the Academy.")}
-        subtitle={t("Explore professional education in robot product design and deployment. Get updates about RPDP and RDP. Joining the list does not reserve a seat.")}
+        subtitle={t("Explore professional education in robot experience design and deployment. Get updates about RXDP and RDP. Joining the list does not reserve a seat.")}
         imageSrc="/images/placeholder.jpg"
       />
       <section className={styles.section}>

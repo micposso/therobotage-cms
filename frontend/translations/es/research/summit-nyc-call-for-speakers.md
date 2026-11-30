@@ -12,7 +12,7 @@ excerpt: >-
   promocionan como ofertas actuales.
 translation:
   locale: es
-  sourceHash: b829c5d2f00c21eff2bc7883bdee421e95f4827d224219fbf75ee0dec5e4e1c0
+  sourceHash: ef8d3e0e70daecfbfe8ae4c793c2173aee7deee402161c3380d780ff93a69798
   version: 1
   model: editorial-catalog-update
   generatedAt: '2026-10-14T12:58:28.920Z'
@@ -22,4 +22,4 @@ Actualización del evento — octubre de 2026. El plazo de solicitud y los benef
 
 Para conocer los planes actuales del encuentro o consultar una participación como ponente, contacta con The Robot Age mediante la página de contacto. Una consulta no confirma una participación como ponente ni una inscripción al evento.
 
-Para conocer los programas de aprendizaje actuales, explora Robot Literacy, Live Robot Lab, RPDP y RDP.
+Para conocer los programas de aprendizaje actuales, explora Robot Literacy, Live Robot Lab, RXDP y RDP.

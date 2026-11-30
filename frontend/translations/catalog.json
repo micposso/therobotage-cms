@@ -128,7 +128,7 @@
   {
     "id": "news/new-york-chatbot-toys.md",
     "route": "/news/new-york-chatbot-toys",
-    "sourceHash": "ff4d1c055c46510f2f7e9289326886a85429b84d6a686cf15b4a09ae756f0519",
+    "sourceHash": "ca5bd258a4a249f373596c6dba8ab68d8c05e4ad7772a2fe99b7e00482802b05",
     "expiresAt": null
   },
   {
@@ -206,7 +206,7 @@
   {
     "id": "news/summit-nyc-call-for-speakers.md",
     "route": "/news/summit-nyc-call-for-speakers",
-    "sourceHash": "4c0056fcde12eaa6afac82cceb176bcde41f24b6f17987e0c16d8e517cf53211",
+    "sourceHash": "36cf630853608b518f0b57dd3ef086a1b42f71ada3f45f868b06ca0ddf2876a0",
     "expiresAt": null
   },
   {
@@ -276,18 +276,6 @@
     "expiresAt": null
   },
   {
-    "id": "jobs/assistant-product-owner-cca-mission-autonomy-shield-ai.md",
-    "route": "/jobs/assistant-product-owner-cca-mission-autonomy-shield-ai",
-    "sourceHash": "e34acbed3fb6306342aad4ad079549d70422d98ddda68a0b17ffaa1620fbd31a",
-    "expiresAt": "2026-11-27T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/associate-customer-technical-program-manager-vehicle-os-applied-intuition.md",
-    "route": "/jobs/associate-customer-technical-program-manager-vehicle-os-applied-intuition",
-    "sourceHash": "e29b8d351693be42508b137d14bee180ff61616b9d0042ce30dd575cfb8c487d",
-    "expiresAt": "2026-11-27T00:00:00.000Z"
-  },
-  {
     "id": "jobs/data-collection-manager-agility.md",
     "route": "/jobs/data-collection-manager-agility",
     "sourceHash": "0e825b9016e16a7c0363668b2028579c1bfa46011a426a54974ce328dd360fae",
@@ -306,22 +294,10 @@
     "expiresAt": "2026-12-08T00:00:00.000Z"
   },
   {
-    "id": "jobs/hardware-technical-program-manager-product-lines-kodiak.md",
-    "route": "/jobs/hardware-technical-program-manager-product-lines-kodiak",
-    "sourceHash": "e49f37d4a3cc79c087e97a9263c523dbf16d69da0645d570daeb7ea55affd03e",
-    "expiresAt": "2026-11-29T00:00:00.000Z"
-  },
-  {
     "id": "jobs/marketing-manager-dfw-zipline.md",
     "route": "/jobs/marketing-manager-dfw-zipline",
     "sourceHash": "dafcd6d51477bd34000138d36d37e3d9d98fabb8684d23b75f717769f66b428d",
     "expiresAt": "2026-12-02T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/marketing-manager-events-content-collaborative-robotics.md",
-    "route": "/jobs/marketing-manager-events-content-collaborative-robotics",
-    "sourceHash": "34572d55f7025320fd597cd0c3bc1af908ec248a079d0babba704ca063751f6a",
-    "expiresAt": "2026-11-30T00:00:00.000Z"
   },
   {
     "id": "jobs/marketing-manager-phoenix-zipline.md",
@@ -378,12 +354,6 @@
     "expiresAt": "2026-12-02T00:00:00.000Z"
   },
   {
-    "id": "jobs/r-d-product-manager-boston-dynamics.md",
-    "route": "/jobs/r-d-product-manager-boston-dynamics",
-    "sourceHash": "9c73cad38790202f2b40ab45c9a8afa0bffae242b7beb83243217b4de9ee98a0",
-    "expiresAt": "2026-11-27T00:00:00.000Z"
-  },
-  {
     "id": "jobs/senior-applied-scientist-foundation-model-amazon-robotics.md",
     "route": "/jobs/senior-applied-scientist-foundation-model-amazon-robotics",
     "sourceHash": "68d58c15bb9812cac675bc63896285e4f3082eb87fd5ca6ef65fdec08fd99c85",
@@ -394,12 +364,6 @@
     "route": "/jobs/senior-applied-scientist-navigation-amazon-robotics",
     "sourceHash": "034ceacf4bb15c8c25c76401f2985498b46b5cdcca92d8447dad3b9e33694edf",
     "expiresAt": "2026-12-06T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/senior-electrical-engineer-hri-visuals-apptronik.md",
-    "route": "/jobs/senior-electrical-engineer-hri-visuals-apptronik",
-    "sourceHash": "f02c9ed3f955c94a520b8baba8fe9654ec277529aa6d8b8f5d4ee238c12216d3",
-    "expiresAt": "2026-11-27T00:00:00.000Z"
   },
   {
     "id": "jobs/senior-machine-learning-engineer-3d-reconstruction-applied-intuition.md",
@@ -456,22 +420,10 @@
     "expiresAt": "2026-12-08T00:00:00.000Z"
   },
   {
-    "id": "jobs/staff-research-roboticist-boston-dynamics.md",
-    "route": "/jobs/staff-research-roboticist-boston-dynamics",
-    "sourceHash": "a5bd29da41ec65e28b334718cee143cff4095c3c7e73eeee5d9d42d9f0529ea4",
-    "expiresAt": "2026-11-29T00:00:00.000Z"
-  },
-  {
     "id": "jobs/technical-lead-manager-risk-aware-planning-nuro.md",
     "route": "/jobs/technical-lead-manager-risk-aware-planning-nuro",
     "sourceHash": "c29f8c1d75ffa2f5b4f233c99665dcffa8da3c4850c25853f35f094399334fe8",
     "expiresAt": "2026-12-01T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/technical-program-manager-mission-autonomy-x-bat-shield-ai.md",
-    "route": "/jobs/technical-program-manager-mission-autonomy-x-bat-shield-ai",
-    "sourceHash": "bef1a734459b989a9ff2eeca53a2418f14bf5062be7393b90d25c3355cdd39d9",
-    "expiresAt": "2026-11-28T00:00:00.000Z"
   },
   {
     "id": "jobs/technical-program-manager-trust-and-safety-zipline.md",
@@ -524,7 +476,7 @@
   {
     "id": "research/first-rep-workplace.md",
     "route": "/research/first-rep-workplace",
-    "sourceHash": "e2f0464c9ca5f9d799e202ef468bf87facb6a7c2855146028e9e262a30657e81",
+    "sourceHash": "5b289c987a522ef594679a37ee8b6995a149d554ff4085de7fb8da198c81286e",
     "expiresAt": null
   },
   {
@@ -536,13 +488,13 @@
   {
     "id": "research/human-readiness-framework.md",
     "route": "/research/human-readiness-framework",
-    "sourceHash": "74d3544ef63361ffcfcc46fc69f9b32a2d7ad6618b5f84db7f564a2658c02820",
+    "sourceHash": "2755a2b7490e0551e7581946fcd865f87007d48e56a9e0b2c4a14ff58330d65f",
     "expiresAt": null
   },
   {
     "id": "research/rlp-module-1-1-live.md",
     "route": "/research/rlp-module-1-1-live",
-    "sourceHash": "66156d1248ebdbce8726c83952ae18fd6fea45a16b9fe1853743e2bf7259fc6a",
+    "sourceHash": "67844381002296fc483e10d399701c592065980ba6db117bb56d188c1cc0c6f3",
     "expiresAt": null
   },
   {
@@ -554,7 +506,7 @@
   {
     "id": "research/summit-nyc-call-for-speakers.md",
     "route": "/research/summit-nyc-call-for-speakers",
-    "sourceHash": "b829c5d2f00c21eff2bc7883bdee421e95f4827d224219fbf75ee0dec5e4e1c0",
+    "sourceHash": "ef8d3e0e70daecfbfe8ae4c793c2173aee7deee402161c3380d780ff93a69798",
     "expiresAt": null
   },
   {

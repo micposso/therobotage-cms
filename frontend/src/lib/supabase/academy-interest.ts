@@ -20,6 +20,19 @@ const recordedOffer = z.object({
   invitationDays: z.number().int().positive().nullable(),
 })
 
+function academyClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const token = process.env.SUPABASE_ACADEMY_INTEREST_SERVICE_KEY
+  const key = token
+    ? process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    : process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) throw new Error('Academy interest storage is not configured')
+
+  return createClient(url, key, token
+    ? { accessToken: async () => token }
+    : { auth: { persistSession: false, autoRefreshToken: false } })
+}
+
 export async function registerRpdp(form: FormData, email: string) {
   const parsed = registration.safeParse({
     fullName: form.get('name'),
@@ -30,13 +43,6 @@ export async function registerRpdp(form: FormData, email: string) {
   })
   if (!parsed.success) return { error: 'Please check your name and selections and try again.' } as const
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const token = process.env.SUPABASE_ACADEMY_INTEREST_SERVICE_KEY
-  const key = token
-    ? process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-    : process.env.SUPABASE_SERVICE_ROLE_KEY
-  if (!url || !key) throw new Error('Academy interest storage is not configured')
-
   const { fullName, audience, primaryInterest, marketingConsent, sourcePage } = parsed.data
   const utm: Record<string, string> = {}
   for (const field of utmFields) {
@@ -44,10 +50,9 @@ export async function registerRpdp(form: FormData, email: string) {
     if (typeof value === 'string' && value.trim()) utm[field] = value.trim().slice(0, 200)
   }
 
-  const client = createClient(url, key, token
-    ? { accessToken: async () => token }
-    : { auth: { persistSession: false, autoRefreshToken: false } })
-  const { data, error } = await client.rpc('record_academy_interest_offer', {
+  const client = academyClient()
+  const rpc = form.get('project_followup') === 'on' ? 'record_academy_interest_with_permission' : 'record_academy_interest_offer'
+  const { data, error } = await client.rpc(rpc, {
     p_program: rpdpProgram.program,
     p_version: rpdpProgram.version,
     p_cohort: rpdpProgram.cohort,
@@ -73,4 +78,14 @@ export async function registerRpdp(form: FormData, email: string) {
   }
   const { firstRegistration, ...quote } = saved.data
   return { firstRegistration, quote }
+}
+
+export async function recordContactPermission(email: string, purpose: 'community' | 'project_followup', source: FormDataEntryValue | null) {
+  const parsed = z.enum(rpdpSources).safeParse(source)
+  if (!parsed.success) throw new Error('Invalid consent source')
+  const { data, error } = await academyClient().rpc('record_academy_permission', {
+    p_email: email.trim().toLowerCase(), p_purpose: purpose, p_source_page: parsed.data,
+  })
+  if (error || typeof data !== 'boolean') throw new Error('Academy permission write failed')
+  return data
 }

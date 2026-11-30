@@ -1,13 +1,13 @@
-# Academy — /learn
+# TheRobotAge Academy
 
-Current catalog reference: October 2026. The shared implementation source is packages/ui/src/lib/certifications.ts.
+The shared catalog in `packages/ui/src/lib/certifications.ts` feeds the Academy comparison and credential pages. The four offers are Robot Literacy (`/robot-literacy`), Live Robot Lab (`/live-robot-lab`), Robot Experience Design Practitioner (`/learn/rxdp`), and Robot Deployment Practitioner (`/learn/rdp`).
 
-The Robot Age has four offers: Robot Literacy (/robot-literacy), Live Robot Lab (/live-robot-lab), Product Design for Robots (RPDP, /learn/rpdp), and Robot Deployment Practitioner (RDP, /learn/rdp).
+RXDP is an eight-week live online program with 20 live and 16 independent hours. The target start is February 2027. Participants use TheRobotAge RXD Framework and the Cultural Behavior Canvas to produce a reviewed Robot Experience Design Case Study. Standard tuition is USD 499 for professionals and USD 250 for students. Eligible founding participants pay USD 399 or USD 199 respectively. Students must provide proof of enrollment.
 
-/learn compares the two professional credential pathways. RPDP: 5 weeks, 25 hours, live and self-paced, first cohort planned February 2027, student $149 / professional $299. Capstone: Robot Experience Design portfolio project. RDP: 4 weeks, 24 hours, commercial launch planned January 2027. Capstone: Robot Deployment Readiness Plan. Do not invent an RDP price or schedule.
+Use `/learn/rxdp#founding-cohort-list` for the current RXDP registration or enrollment action. Joining the list does not reserve a paid seat. The course page explains eligibility, invitation windows and the separate community opt-in.
 
-RPDP interest: /learn#founding-cohort-list. RDP interest: /learn#rdp-updates. General Academy updates: /learn#academy-updates. Joining a list does not reserve a seat or confirm enrollment.
+RDP is a four-week, 24-hour program with commercial launch planned for January 2027. The capstone is a Robot Deployment Readiness Plan. Route RDP interest to `/learn#rdp-updates` and general Academy updates to `/learn#academy-updates`.
 
-Robot Literacy uses READ / RELATE / COEXIST. Live Robot Lab is a guided, in-person experience, not an Academy credential. Do not present either as a prerequisite unless explicitly required.
+Robot Literacy uses READ / RELATE / COEXIST. Live Robot Lab is a guided, in-person experience. Neither is a prerequisite for RXDP.
 
-Legacy credential pages show a catalog-update notice. Historical learner records and credentials are not renamed.
+Historical learner records and credentials retain their original identifiers.

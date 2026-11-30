@@ -124,7 +124,7 @@ export function waitlistConfirmationHtml(interest: AcademyInterest = 'academy', 
   const note = locale === 'es'
     ? 'Recibirás novedades del programa. Inscribirte en esta lista no reserva una plaza ni confirma una matrícula.'
     : 'You will receive program updates. Joining this list does not reserve a seat or confirm enrollment.'
-  const url = `https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest}`}`
+  const url = `https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest === 'rpdp' ? 'rxdp' : interest}`}`
   const details = interest === 'rpdp' && quote
     ? rpdpConfirmation(quote, locale, text => uiText(text, locale)).map(line => `<p>${escapeHtml(line)}</p>`).join('')
     : `<p>${note}</p>`

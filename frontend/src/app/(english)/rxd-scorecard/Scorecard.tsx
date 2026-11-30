@@ -550,8 +550,8 @@ export default function Scorecard() {
                 <WhitepaperButton className={styles.leadSubmit}>Download the white paper</WhitepaperButton>
               </div>
 
-              <Link href="/learn/rpdp#curriculum" className={styles.repCta}>
-                Explore RPDP Curriculum
+              <Link href="/learn/rxdp#curriculum" className={styles.repCta}>
+                Explore RXDP Curriculum
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

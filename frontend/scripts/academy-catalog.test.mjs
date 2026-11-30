@@ -15,8 +15,8 @@ const offerUrl = await testModule(new URL('../src/lib/rpdp-registration.ts', imp
 const { rpdpFoundingPrices, isRpdpPromotionActive, rpdpPrices, rpdpConfirmation } = await import(offerUrl)
 
 test('public catalog contains four offers and only the two current credentials', () => {
-  assert.deepEqual(catalog.getAllCertificationSlugs(), ['rpdp', 'rdp'])
-  assert.deepEqual(catalog.programLinks.map(p => p.href), ['/robot-literacy', '/live-robot-lab', '/learn/rpdp', '/learn/rdp'])
+  assert.deepEqual(catalog.getAllCertificationSlugs(), ['rxdp', 'rdp'])
+  assert.deepEqual(catalog.programLinks.map(p => p.href), ['/robot-literacy', '/live-robot-lab', '/learn/rxdp', '/learn/rdp'])
   for (const slug of ['rep', 'rsp', 'rxr', 'hsp']) {
     assert.equal(catalog.getCertificationBySlug(slug), undefined)
     assert.equal(catalog.isLegacyCredential(slug), true)
@@ -30,7 +30,7 @@ test('interest parser preserves RDP and rejects forged fields without breaking g
   for (const invalid of ['rep', 'constructor', '__proto__', '', new Blob(['rdp'])]) assert.equal(parseAcademyInterest(invalid), undefined)
 })
 
-test('RPDP founding pricing and eligibility follow the New York campaign dates', () => {
+test('RXDP founding pricing and eligibility follow the New York campaign dates', () => {
   assert.deepEqual(rpdpPrices, { professional: 49_900, student: 25_000 })
   assert.equal(rpdpFoundingPrices.professional, 39_900)
   assert.equal(rpdpFoundingPrices.student, 19_900)
@@ -47,7 +47,7 @@ test('RPDP founding pricing and eligibility follow the New York campaign dates',
   ]) assert.equal(isRpdpPromotionActive(Date.parse(time)), eligible, time)
 })
 
-test('RPDP confirmation reflects only the saved offer, including historical quotes and terms', () => {
+test('RXDP confirmation reflects only the saved offer, including historical quotes and terms', () => {
   const quote = { founding: true, tuitionMinor: 23_920, currency: 'USD', invitationDays: 5 }
   const text = rpdpConfirmation(quote, 'en', line => line).join(' ')
   assert.match(text, /\$239\.20 USD/)
@@ -59,7 +59,7 @@ test('RPDP confirmation reflects only the saved offer, including historical quot
   assert.match(legacy, /earlier interest registration/)
 })
 
-test('RPDP storage derives prices from the validated audience and ignores browser offer data', async () => {
+test('RXDP storage derives prices from the validated audience and ignores browser offer data', async () => {
   const storage = ts.transpileModule(await readFile(new URL('../src/lib/supabase/academy-interest.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
   const env = {
     NEXT_PUBLIC_SUPABASE_URL: 'https://local.example.org',
@@ -79,7 +79,7 @@ test('RPDP storage derives prices from the validated audience and ignores browse
   const { registerRpdp } = await import(moduleUrl(`const process = { env: ${JSON.stringify(env)} }; ${compiled}`))
   const data = new FormData()
   for (const [field, value] of Object.entries({
-    name: 'Mock Registrant', audience: 'student', source_page: '/learn/rpdp', utm_source: 'mock',
+    name: 'Mock Registrant', audience: 'student', source_page: '/learn/rxdp', utm_source: 'mock',
     quoted_tuition_minor: '1', promo_eligible: 'false', submitted_at: '2100-01-01',
   })) data.set(field, value)
   const saved = await registerRpdp(data, 'MOCK@example.org')
@@ -97,7 +97,7 @@ test('RPDP storage derives prices from the validated audience and ignores browse
   assert.ok((await registerRpdp(data, 'mock@example.org')).error)
 })
 
-test('RPDP action confirms saved offers even if email fails and only sends on the first registration', async (t) => {
+test('RXDP action confirms saved offers even if email fails and only sends on the first registration', async (t) => {
   t.mock.method(console, 'error', () => {})
   const previousKey = process.env.RESEND_API_KEY
   process.env.RESEND_API_KEY = 'test-only'
@@ -114,7 +114,8 @@ test('RPDP action confirms saved offers even if email fails and only sends on th
       sends++
       return { error: { name: 'mock rejection' } }
     } } }`)
-  const storage = moduleUrl(`export async function registerRpdp(form) {
+  const storage = moduleUrl(`export async function recordContactPermission() { throw new Error("Unexpected consent write") }
+  export async function registerRpdp(form) {
     if (form.get('audience') === 'unavailable') throw new Error('mock outage')
     return { firstRegistration: form.get('audience') === 'professional',
       quote: { founding: true, tuitionMinor: 40000, currency: 'USD', invitationDays: 7 } }
@@ -144,7 +145,7 @@ test('confirmation preserves selected program and locale, escapes input, and nev
     assert.ok(body.includes('&lt;script&gt;name&lt;/script&gt;'))
     assert.ok(!body.includes('<script>'))
     assert.ok(body.includes(locale === 'es' ? 'no reserva una plaza' : 'does not reserve a seat'))
-    assert.ok(body.includes(`https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest}`}`))
+    assert.ok(body.includes(`https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest === 'rpdp' ? 'rxdp' : interest}`}`))
     assert.doesNotMatch(body, /\bREP\b|May 2026|first in line|ten seats|seat is reserved/i)
   }
 })
@@ -161,7 +162,7 @@ test('interest submission reports provider failure and preserves RDP in the deli
         if (!payload.subject.includes('RDP') || !payload.html.includes('/es/learn/rdp')) throw new Error('Lost program or locale');
         ${mode === 'exception' ? "throw new Error('offline')" : `return { error: ${mode === 'rejected' ? "'rejected'" : 'null'} }`}
       } } }`)
-      const storage = moduleUrl("export function registerRpdp() { throw new Error('Unexpected RPDP write') }")
+      const storage = moduleUrl("export function recordContactPermission() { throw new Error('Unexpected consent write') } export function registerRpdp() { throw new Error('Unexpected RXDP write') }")
       const compiled = action.replace("'resend'", JSON.stringify(mock)).replace("'@/lib/emailTemplate'", JSON.stringify(templateUrl))
         .replace("'@/lib/academyInterest'", JSON.stringify(interestsUrl)).replace("'@/lib/supabase/academy-interest'", JSON.stringify(storage))
       const { joinWaitlist } = await import(moduleUrl(compiled))

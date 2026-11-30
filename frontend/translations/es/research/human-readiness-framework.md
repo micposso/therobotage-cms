@@ -17,7 +17,7 @@ excerpt: >-
   está diseñado para cerrar.
 translation:
   locale: es
-  sourceHash: 74d3544ef63361ffcfcc46fc69f9b32a2d7ad6618b5f84db7f564a2658c02820
+  sourceHash: 2755a2b7490e0551e7581946fcd865f87007d48e56a9e0b2c4a14ff58330d65f
   version: 1
   model: editorial-catalog-update
   generatedAt: '2026-10-14T12:58:28.933Z'
@@ -33,4 +33,4 @@ El marco es deliberadamente no técnico. Fue diseñado para ser administrado por
 
 Los primeros pilotos que usaron el HRF mostraron una reducción del 34 % en eventos de escalamiento durante los primeros 90 días del despliegue. Los equipos que obtuvieron alta puntuación en "circuitos de retroalimentación" — es decir, que contaban con formas estructuradas de recopilar y actuar según las observaciones en primera línea — superaron a sus pares con baja puntuación en casi todas las métricas de adopción.
 
-Actualización del programa — octubre de 2026: este artículo anterior sobre el marco no anuncia la disponibilidad de un curso actual. Explora RPDP y RDP en la página de la Academia para conocer los itinerarios profesionales actuales.
+Actualización del programa — octubre de 2026: este artículo anterior sobre el marco no anuncia la disponibilidad de un curso actual. Explora RXDP y RDP en la página de la Academia para conocer los itinerarios profesionales actuales.

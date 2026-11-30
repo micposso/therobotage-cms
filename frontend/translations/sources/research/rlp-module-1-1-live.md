@@ -12,6 +12,6 @@ excerpt: >-
 ---
 Program update — October 2026. The module availability and credential offer previously described here are no longer part of the current public catalog.
 
-Start with Robot Literacy for foundational understanding, experience real robots through Live Robot Lab, or explore the Academy’s professional pathways: Product Design for Robots (RPDP) and Robot Deployment Practitioner (RDP).
+Start with Robot Literacy for foundational understanding, experience real robots through Live Robot Lab, or explore the Academy’s professional pathways: Robot Experience Design Practitioner (RXDP) and Robot Deployment Practitioner (RDP).
 
 See the Academy for current curricula, planned dates, and interest lists. An interest-list signup does not reserve a seat. Existing learners can sign in to access their learning records.

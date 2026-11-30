@@ -13,7 +13,7 @@ excerpt: >-
   verificación.
 translation:
   locale: es
-  sourceHash: e2f0464c9ca5f9d799e202ef468bf87facb6a7c2855146028e9e262a30657e81
+  sourceHash: 5b289c987a522ef594679a37ee8b6995a149d554ff4085de7fb8da198c81286e
   version: 1
   model: editorial-catalog-update
   generatedAt: '2026-10-14T12:58:28.914Z'
@@ -21,6 +21,6 @@ translation:
 ---
 Actualización editorial — octubre de 2026. Las afirmaciones sobre la obtención de credenciales y los resultados en el lugar de trabajo publicadas anteriormente en esta URL se han retirado de la promoción pública hasta su verificación.
 
-Esta página no constituye evidencia de resultados de RPDP o RDP. Las ofertas públicas actuales son Robot Literacy, Live Robot Lab, Diseño de productos para robots (RPDP) y Profesional de despliegue de robots (RDP).
+Esta página no constituye evidencia de resultados de RXDP o RDP. Las ofertas públicas actuales son Robot Literacy, Live Robot Lab, Robot Experience Design Practitioner (RXDP) y Profesional de despliegue de robots (RDP).
 
 Consulta la información actual de los programas profesionales en la Academia. Esta actualización del catálogo no cambia el nombre de los historiales de aprendizaje ni de las credenciales emitidas anteriormente.

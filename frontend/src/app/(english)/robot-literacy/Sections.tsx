@@ -128,7 +128,7 @@ export function RobotLiteracyLearningFormats({ locale = 'en' }: { locale?: Local
   const t = (text: string) => uiText(text, locale)
   return <Section id="literacy-learning" title={t("Turn understanding into experience.")} eyebrow={t("Ways to learn")}>
     <VerticalStackedCards cards={[
-      { title: t("Professional Programs"), description: t("Professional pathways for people designing robot experiences (RPDP) or preparing organizations for robot deployment (RDP)."), cta: <Link className={styles.textLink} href={contentHref("/learn#programs", locale)}>{t("Explore RPDP and RDP ↗")}</Link> },
+      { title: t("Professional Programs"), description: t("Professional pathways for people designing robot experiences (RXDP) or preparing organizations for robot deployment (RDP)."), cta: <Link className={styles.textLink} href={contentHref("/learn#programs", locale)}>{t("Explore RXDP and RDP ↗")}</Link> },
       { title: t("Live Robot Lab"), description: t("Hands-on experiences with real robots. Observe behavior, ask questions and practice INTERPRET, RELATE and COEXIST with physical robotic systems."), cta: <Link className={styles.textLink} href={contentHref("/live-robot-lab", locale)}>{t("Explore Live Robot Lab ↗")}</Link> },
       { title: t("Corporate Consulting & Workshops"), description: t("Programs for companies, universities and organizations applying Robot Literacy to workforce readiness, robot deployment, customer experience, governance and responsible adoption."), cta: <a className={styles.textLink} href={contentHref("/enterprise", locale)}>{t("Discuss a Program")}</a> },
     ]} />
@@ -226,7 +226,7 @@ export function LearningFormats() {
   return <Section title="Turn understanding into experience." eyebrow="08 / Ways to learn">
     <p className={local.learningPath}>Robot Literacy Framework <span aria-hidden="true">↓</span> Learning experiences <span aria-hidden="true">↓</span> Real-world application</p>
     <VerticalStackedCards cards={[
-      { title: 'Professional Programs', description: 'Professional pathways for people designing robot experiences (RPDP) or preparing organizations for robot deployment (RDP).', cta: <Link className={styles.textLink} href="/learn#programs">Explore RPDP and RDP ↗</Link> },
+      { title: 'Professional Programs', description: 'Professional pathways for people designing robot experiences (RXDP) or preparing organizations for robot deployment (RDP).', cta: <Link className={styles.textLink} href="/learn#programs">Explore RXDP and RDP ↗</Link> },
       { title: 'Live Robot Lab', description: 'Hands-on experiences with real robots. Observe behavior, ask questions and practice INTERPRET, RELATE and COEXIST with physical robotic systems.', cta: <Link className={styles.textLink} href="/live-robot-lab">Explore Live Robot Lab ↗</Link> },
       { title: 'Corporate Consulting & Workshops', description: 'Programs for companies, universities and organizations applying Robot Literacy to workforce readiness, robot deployment, customer experience, governance and responsible adoption.', cta: <a className={styles.textLink} href="/enterprise">Discuss a Program</a> },
     ]} />

@@ -251,7 +251,7 @@ export const rpdpCopy = {
   faq: [
     [
       "What schedule should I plan for?",
-      "February 2027 is the target start for this live online cohort. Review the confirmed session dates and participation requirements before paying."
+      "This live online cohort starts February 2, 2027. Review the confirmed session dates and participation requirements before paying."
     ],
     [
       "Who qualifies for student tuition?",

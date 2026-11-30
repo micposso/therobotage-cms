@@ -55,7 +55,7 @@ export const articles: Article[] = [
       'Each dimension is scored from 1 to 5, producing a composite readiness score that teams can use before, during, and after deployment. A score below 12 indicates high risk of adoption failure — not technical failure. The robot will function. The people around it won\'t know what to do.',
       'The framework is deliberately non-technical. It was designed to be administered by product managers, experience designers, and operations leads — not robotics engineers. The questions it asks are about people, not machines: Do staff know what to do when the robot stops? Do customers understand what the robot is for? Is there a clear path for reporting a bad interaction?',
       'Early pilots using the HRF showed a 34% reduction in escalation events during the first 90 days of deployment. Teams that scored high on "feedback loops" — meaning they had structured ways to collect and act on frontline observations — outperformed low-scoring peers on nearly every adoption metric.',
-      'Program update — October 2026: this earlier framework article is not a current course-availability announcement. Explore RPDP and RDP on the Academy page for current professional learning pathways.',
+      'Program update — October 2026: this earlier framework article is not a current course-availability announcement. Explore RXDP and RDP on the Academy page for current professional learning pathways.',
     ],
   },
   {
@@ -67,7 +67,7 @@ export const articles: Article[] = [
     image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=1200&q=80',
     body: [
       "Program update — October 2026. The module availability and credential offer previously described here are no longer part of the current public catalog.",
-      "Start with Robot Literacy for foundational understanding, experience real robots through Live Robot Lab, or explore the Academy’s professional pathways: Product Design for Robots (RPDP) and Robot Deployment Practitioner (RDP).",
+      "Start with Robot Literacy for foundational understanding, experience real robots through Live Robot Lab, or explore the Academy’s professional pathways: Robot Experience Design Practitioner (RXDP) and Robot Deployment Practitioner (RDP).",
       "See the Academy for current curricula, planned dates, and interest lists. An interest-list signup does not reserve a seat. Existing learners can sign in to access their learning records."
 ],
   },
@@ -81,7 +81,7 @@ export const articles: Article[] = [
     body: [
       "Event update — October 2026. The application deadline and speaker benefits previously announced on this page are no longer being advertised as current offers.",
       "For current Summit plans or a speaking inquiry, contact The Robot Age through the Connect page. An inquiry does not confirm a speaking slot or event registration.",
-      "For current learning programs, explore Robot Literacy, Live Robot Lab, RPDP, and RDP."
+      "For current learning programs, explore Robot Literacy, Live Robot Lab, RXDP, and RDP."
 ],
   },
   {
@@ -108,7 +108,7 @@ export const articles: Article[] = [
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80',
     body: [
       "Editorial update — October 2026. The credential-completion and workplace-outcome claims previously published at this URL have been withdrawn from public promotion pending verification.",
-      "This page is not evidence of outcomes for RPDP or RDP. The current public offerings are Robot Literacy, Live Robot Lab, Product Design for Robots (RPDP), and Robot Deployment Practitioner (RDP).",
+      "This page is not evidence of outcomes for RXDP or RDP. The current public offerings are Robot Literacy, Live Robot Lab, Robot Experience Design Practitioner (RXDP), and Robot Deployment Practitioner (RDP).",
       "Visit the Academy for current professional program information. Existing learner records and previously issued credentials are not renamed by this catalog update."
 ],
   },

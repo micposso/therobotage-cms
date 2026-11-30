@@ -100,7 +100,7 @@ Plain-text file at `/llms.txt` following the emerging LLM indexing standard. Con
 - Research section: RES instrument, Field Signals (all 4 essays with URLs)
 - Research articles index
 - News section
-- All 4 certification tracks (REP, RPDP, RSP, RXR) with URLs and descriptions
+- Both professional credential programs (RXDP and RDP) with URLs and descriptions
 - Robot of the Week, Summit, Enterprise, Robot Literacy, Search
 - Contact emails and key page URL inventory
 

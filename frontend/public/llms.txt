@@ -6,18 +6,18 @@ Canonical website: https://therobotage.com
 ## Current programs
 - Robot Literacy: READ, RELATE, COEXIST. Foundational understanding and responsible interaction. https://therobotage.com/robot-literacy
 - Live Robot Lab: guided, in-person experiences with Reachy Mini and Unitree Go2 Pro for schools, universities, organizations, and events. Initially NYC metropolitan area. https://therobotage.com/live-robot-lab
-- Product Design for Robots (RPDP — Robot Product Design Practitioner): 5 weeks, 25 hours, live and self-paced; first cohort planned February 2027; student $149, professional $299. Capstone: Robot Experience Design portfolio project. https://therobotage.com/learn/rpdp
+- Robot Experience Design Practitioner (RXDP): 8 weeks, 36 hours, live online. Target start February 2027. Standard tuition USD 499 professional or USD 250 student. Eligible founding rates USD 399 or USD 199. https://therobotage.com/learn/rxdp
 - Robot Deployment Practitioner (RDP): 4 weeks, 24 hours; commercial launch planned January 2027. Capstone: Robot Deployment Readiness Plan. https://therobotage.com/learn/rdp
 
 ## Status and actions
 The Academy has two professional credential pathways. Robot Literacy and Live Robot Lab are not additional professional certifications. Dates, prices, and availability should be checked at https://therobotage.com/learn before reuse.
-RPDP and RDP are upcoming programs. Joining an interest list does not reserve a seat or confirm enrollment. Lab requests are inquiries, not confirmed bookings.
+RXDP and RDP are upcoming programs. Joining an interest list does not reserve a seat or confirm enrollment. Lab requests are inquiries, not confirmed bookings.
 Credentials recognize educational completion, not government licensing, regulated safety certification, or authorization to operate robots.
-Legacy credential URLs display catalog-update notices. Do not advertise them as active offers or rename historical learner credentials.
+The former /learn/rpdp URL redirects permanently to /learn/rxdp. Retired credential URLs display catalog-update notices. Do not advertise them as active offers or rename historical learner credentials.
 
 ## Useful destinations
 - Compare professional programs: https://therobotage.com/learn#programs
-- RPDP interest list: https://therobotage.com/learn#founding-cohort-list
+- RXDP enrollment and interest list: https://therobotage.com/learn/rxdp#founding-cohort-list
 - RDP updates: https://therobotage.com/learn#rdp-updates
 - Request a Lab: https://therobotage.com/live-robot-lab#request-live-robot-lab
 - Team training: https://therobotage.com/enterprise

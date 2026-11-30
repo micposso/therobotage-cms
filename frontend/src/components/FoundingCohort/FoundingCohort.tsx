@@ -10,7 +10,7 @@ export default function FoundingCohort() {
     <div className={styles.left}>
       <p className={styles.label}>{t('Learn with The Robot Age')}</p>
       <h2 className={styles.headline}>{t('Meet robots. Build practical skills.')}</h2>
-      <p className={styles.body}>{t('Experience real robots in Live Robot Lab, or explore RPDP and RDP for professional learning in product design and deployment.')}</p>
+      <p className={styles.body}>{t('Experience real robots in Live Robot Lab, or explore RXDP and RDP for professional learning in robot experience design and deployment.')}</p>
     </div>
     <div className={styles.right}><div className={styles.ctaRow}>
       <Link href={href('/live-robot-lab')} className={styles.cta}>{t('Explore Live Robot Lab')} →</Link>

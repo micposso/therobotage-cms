@@ -1,3 +1,8 @@
+.page {
+  --color-text-inverse: var(--color-white);
+  --color-accent: color-mix(in srgb, var(--color-secondary) 92%, var(--color-text));
+}
+
 .heroDetails { margin-top: var(--space-6); }
 
 .heroDetails > p { margin-bottom: var(--space-6); }
@@ -61,8 +66,8 @@
   }
 }
 .signup form label { color: var(--color-text); }
-.signup label:has(input[name='marketing_consent']) { font-size: 10px; }
-.enrollmentFootnote { --text-body: 10px; }
+.signup label:has(input[name='marketing_consent']) { font-size: var(--text-sm); }
+.enrollmentFootnote { --text-body: var(--text-sm); }
 .signup form input:not([type='checkbox']), .signup form select { padding-block: var(--space-2); }
 .signup form button { margin-top: 0; padding-inline: var(--space-4); }
 .promotion { color: var(--color-accent); font-weight: 600; margin: var(--space-3) 0 0; }
@@ -103,7 +108,17 @@
 }
 
 .feature h3 { margin-bottom: 0; }
-.page :is([id="what-you-will-learn"], [id="capstone"], [id="career-paths"]) h3 { color: var(--color-accent); }
+.feature.illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(24%, 88px);
+  align-content: start;
+  column-gap: var(--space-3);
+}
+.illustrated img { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; }
+.toolHeading { display: flex; align-items: center; gap: var(--space-3); }
+.toolHeading img { width: var(--space-12); height: var(--space-12); object-fit: contain; flex: none; }
+.page [id="framework"] h2,
+.page h3 { color: var(--color-accent); }
 .feature h3, .subheading { --text-heading: var(--text-lg); }
 .jobsButton { margin-top: var(--space-6); }
 .subheading { margin-top: var(--space-8); }
@@ -223,24 +238,7 @@
   align-items: start;
   gap: var(--space-8);
 }
-.page :is([id="curriculum"], [id="career-paths"], [id="faq"]) > .sectionColumns { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) {
-  .page [id="tools-and-technology"] > .sectionColumns {
-    grid-template-columns: minmax(0, 1fr) max-content;
-  }
-}
-.toolGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 100px));
-  gap: var(--space-3);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.toolGrid li { aspect-ratio: 1; background: var(--color-white); color: var(--color-text); }
-.toolLogo { display: grid; place-items: center; }
-.toolLogo img { width: min(60%, 48px); height: auto; }
-.toolLogo .wordmark { width: 84%; }
+.page :is([id="framework"], [id="curriculum"], [id="career-paths"], [id="faq"]) > .sectionColumns { grid-template-columns: minmax(0, 1fr); }
 .sectionColumns:not(:last-child) { margin-bottom: var(--space-8); }
 .page .curriculumHours {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
@@ -252,14 +250,6 @@
 @media (min-width: 768px) {
   .marketCopy { column-count: 2; column-gap: var(--space-8); column-fill: balance; }
   .marketCopy p { break-inside: auto; orphans: 2; widows: 2; }
-}
-.metricAccessible {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 .marketClosing { margin-top: var(--space-4); color: var(--color-accent); }
 .sectionHeading h2 { margin: 0; }
@@ -280,6 +270,11 @@
 }
 
 @media (min-width: 768px) {
+  .page [id="framework"] .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+  }
   .sectionColumns:has(.sectionPhoto) { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); }
 }
 

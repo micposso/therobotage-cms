@@ -35,7 +35,7 @@ export default async function MichaelPosso({ params }: Props) {
           <h2 className={prose.heading}>{t('Design and robotics')}</h2>
           <div className={prose.prose}>
             <p>{t('Michael brings more than 15 years of experience in digital products, UX engineering, and enterprise technology to robotics. His work asks how people can tell what a robot intends to do, when to trust it, and how to step in when it needs help.')}</p>
-            <p>{t('At TheRobotAge, he connects those questions to practical design work. In the Robot Product Design Practitioner program, he teaches live sessions, reviews individual project milestones, and assesses each final portfolio case study.')}</p>
+            <p>{t('At TheRobotAge, he connects those questions to practical design work. In the Robot Experience Design Practitioner program, he teaches live sessions, reviews individual project milestones, and assesses each final portfolio case study.')}</p>
           </div>
         </section>
         <section className={academy.section}>
@@ -43,7 +43,7 @@ export default async function MichaelPosso({ params }: Props) {
           <div className={prose.prose}>
             <p>{t('Michael has taught UX, web design, and JavaScript across high school, undergraduate, and graduate classrooms for more than a decade. His teaching includes courses at the Fashion Institute of Technology and New York Institute of Technology.')}</p>
             <p>{t('He holds a master’s degree in Information Design and Technology from SUNY Polytechnic Institute.')}</p>
-            <Link className={typeStyles.headerCta} style={{ justifySelf: 'start' }} href={localizedHref('/learn/rpdp', locale)}>{t('Explore the RPDP program')}</Link>
+            <Link className={typeStyles.headerCta} style={{ justifySelf: 'start' }} href={localizedHref('/learn/rxdp', locale)}>{t('Explore the RXDP program')}</Link>
           </div>
         </section>
       </div>

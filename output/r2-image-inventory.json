@@ -1,7 +1,7 @@
 {
   "published": true,
-  "count": 298,
-  "bytes": 88348060,
+  "count": 299,
+  "bytes": 88533510,
   "assets": {
     "/brand/instructor.png": {
       "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/brand/instructor.4400bfbd66cbf98c.png",
@@ -1124,6 +1124,12 @@
       "key": "website/logos/hellmann.7c648c743879c114.png",
       "bytes": 1557,
       "sha256": "7c648c743879c1141c84d77cd8678f2651ea323a84bde00078ae5189494a7ef4"
+    },
+    "/logos/hf-logo.png": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/logos/hf-logo.9cf16f4f32604eaf.png",
+      "key": "website/logos/hf-logo.9cf16f4f32604eaf.png",
+      "bytes": 185450,
+      "sha256": "9cf16f4f32604eaf76dabbdf47701eea5a768ebcc7296acc1d1758181f71db73"
     },
     "/logos/hfr.png": {
       "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/logos/hfr.7752427c97c3cda1.png",

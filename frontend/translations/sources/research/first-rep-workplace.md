@@ -13,6 +13,6 @@ excerpt: >-
 ---
 Editorial update — October 2026. The credential-completion and workplace-outcome claims previously published at this URL have been withdrawn from public promotion pending verification.
 
-This page is not evidence of outcomes for RPDP or RDP. The current public offerings are Robot Literacy, Live Robot Lab, Product Design for Robots (RPDP), and Robot Deployment Practitioner (RDP).
+This page is not evidence of outcomes for RXDP or RDP. The current public offerings are Robot Literacy, Live Robot Lab, Robot Experience Design Practitioner (RXDP), and Robot Deployment Practitioner (RDP).
 
 Visit the Academy for current professional program information. Existing learner records and previously issued credentials are not renamed by this catalog update.

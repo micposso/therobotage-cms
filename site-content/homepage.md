@@ -85,7 +85,7 @@ Latest articles displayed (expandable). Each card links to `/news/[slug]` or `/r
 
 **Certifications:**
 - REP → /learn/rep
-- RPDP → /learn/rpdp
+- RXDP → /learn/rxdp
 - RSP → /learn/rsp
 
 **Social:**

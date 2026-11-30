@@ -77,7 +77,7 @@ export default function NewsArticle({ article, locale = 'en', originalHref }: Pr
               <Link href={contentHref("/live-robot-lab", locale)} className={styles.sidebarLink}>{t("Explore Live Robot Lab")}</Link>
               <ShareButton />
             </nav>
-            <p className={styles.sidebarBlurb}>{t("Explore RPDP for robot product design and RDP for commercial robot deployment.")}</p>
+            <p className={styles.sidebarBlurb}>{t("Explore RXDP for robot experience design and RDP for commercial robot deployment.")}</p>
             <WaitlistModal />
           </aside>
 

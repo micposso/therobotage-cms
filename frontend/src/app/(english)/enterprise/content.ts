@@ -283,9 +283,9 @@ export const enterpriseContent = {
         "/learn/rdp"
       ],
       [
-        "Product Design for Robots (RPDP)",
-        "Human-robot experience and robotics product design education.",
-        "/learn/rpdp"
+        "Robot Experience Design Practitioner (RXDP)",
+        "Professional education in robot experience design.",
+        "/learn/rxdp"
       ]
     ]
   },
