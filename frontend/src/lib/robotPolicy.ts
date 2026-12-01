@@ -2,6 +2,9 @@ export const policyJurisdictions = {
   NY: 'New York',
   NJ: 'New Jersey',
   CT: 'Connecticut',
+  MA: 'Massachusetts',
+  PA: 'Pennsylvania',
+  RI: 'Rhode Island',
   FEDERAL: 'Federal',
 } as const
 
@@ -13,9 +16,12 @@ export const policyStatuses = {
   effective: 'Effective',
   repealed: 'Repealed',
   guidance: 'Guidance',
+  adopted: 'Adopted',
+  approved: 'Approved',
 } as const
 
 export const policyCategories = [
+  'Aerial Robotics',
   'Consumer Product Safety',
   'Delivery Robots',
   'Cleaning Robots',
@@ -31,6 +37,8 @@ export type PolicyStatus = keyof typeof policyStatuses
 export type PolicyCategory = (typeof policyCategories)[number]
 
 export const policyRobotTypes = {
+  aerial: 'Drones',
+  companion: 'Companion robots',
   delivery: 'Delivery robots',
   autonomous_vehicle: 'Autonomous vehicles',
   industrial: 'Industrial robots',
@@ -57,7 +65,7 @@ export interface RobotPolicy {
   lastVerifiedAt: string
   sourceName: string
   sourceUrl: string
-  policyType: 'legislation' | 'regulation' | 'guidance' | 'standard'
+  policyType: 'legislation' | 'regulation' | 'guidance' | 'standard' | 'resolution' | 'pilot' | 'agency policy'
 }
 
 export type PolicyFilters = {

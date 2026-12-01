@@ -61,6 +61,7 @@
 .jurisdictionGroup {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--space-4);
   margin: 0;
   padding-block: var(--space-4);
   background: color-mix(in srgb, var(--color-tertiary) 9%, var(--color-white));
