@@ -1,6 +1,6 @@
 .nav {
   position: fixed;
-  top: 0;
+  top: var(--announcement-height, 0px);
   left: 0;
   width: 100%;
   height: var(--nav-height);
@@ -181,7 +181,7 @@
 /* ─── Mobile full-screen menu ─────────────────────────────────────────────────── */
 .mobileMenu {
   position: fixed;
-  top: var(--nav-height);
+  top: calc(var(--nav-height) + var(--announcement-height, 0px));
   left: 0;
   right: 0;
   bottom: 0;
