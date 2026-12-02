@@ -29,29 +29,29 @@
   {
     "title": "Leave the bus stop clear",
     "dimension": "Spatial Legibility",
-    "scenario": "You are waiting at a bus shelter. A delivery robot approaches just as a wheelchair user heads toward the boarding area.",
-    "question": "How can both passengers tell where the robot will wait?",
+    "scenario": "A bus driver lowers the ramp beside a glass shelter. A passenger using a wheelchair needs room to turn from the shelter onto the ramp. Someone carrying groceries is walking along the sidewalk past the stop. A delivery robot needs a place to wait while the ramp is down.",
+    "question": "Where can the robot park so the passenger can turn onto the ramp and the person carrying groceries can walk past?",
     "constraints": [
-      "Keep the boarding area and accessible route clear.",
-      "Put the burden of yielding on the robot.",
-      "Convey direction without relying on color or a phone."
+      "Keep the ramp and the space the wheelchair user needs to turn clear.",
+      "Keep a continuous path along the sidewalk. Someone walking past should be able to stay on the pavement without squeezing between the robot and the shelter.",
+      "Choose one spot where the robot can stay for the whole boarding process. Neither person should need to ask it to move."
     ],
-    "quick": "Describe the first movement that would tell a passenger the robot is yielding.",
-    "exercise": "Sketch the stop from above. Mark the boarding space, the robot’s waiting position and the route a passenger can take. Draw what changes when the bus arrives.",
+    "quick": "Choose a parking spot using the shelter or curb as a landmark. In two sentences, describe how each person gets past the parked robot.",
+    "exercise": "Sketch the stop from above. Mark the curb, shelter and lowered ramp. Draw the parked robot at a size that takes up space on the sidewalk. Trace the wheelchair user’s turn onto the ramp, then trace the other person’s path past the shelter. Give each route enough width for the person using it. If either route pinches, move the robot and trace both again. With the robot parked here, can both people get where they’re going?",
     "robot": "Sidewalk delivery robot",
-    "context": "In March 2026, security footage in Chicago showed a delivery robot hitting the glass of a bus shelter. The footage establishes the contact; it does not tell a waiting passenger where the next robot will go.",
+    "context": "In March 2026, a camera recorded a Serve Robotics delivery robot striking a glass panel at Chicago’s Grand and Racine bus shelter. The panel shattered and the robot stopped. Serve told ABC7 Chicago that no injuries were reported. The boarding scene above is a design exercise inspired by that incident.",
     "sources": [
       {
         "label": "ABC7 Chicago · bus shelter footage and operator statements",
         "url": "https://abc7chicago.com/post/video-shows-serve-robotics-delivery-robot-crash-cta-bus-shelter-racine-outside-centre-construction-group-west-town/18763333/"
       }
     ],
-    "preview": "Sketch where a delivery robot can wait while passengers board a bus.",
+    "preview": "A wheelchair user is boarding a bus while another person walks past the shelter. Find a waiting spot for a delivery robot that leaves room for both.",
     "artwork": {
       "src": "/images/challenges/2026/day-02-bus-stop.webp",
       "alt": "A wheelchair user approaches a bus while a delivery robot waits beside the shelter."
     },
-    "tools": "Use graph paper for the bus stop plan, or use FigJam shapes so you can move the robot and passengers as the bus arrives."
+    "tools": "Use a sheet of paper and a coin for the robot. Slide the coin around the shelter sketch to try different waiting spots. In FigJam, use a movable circle and arrows for the same exercise."
   },
   {
     "title": "Show when a conversation is private",

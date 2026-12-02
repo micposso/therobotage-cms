@@ -112,6 +112,7 @@ export default function SiteDocument({
           </noscript>
         )}
         <Link className={bannerStyles.banner} href="/challenges/12-days-of-rxd/2026" lang="en">
+          <span aria-hidden="true">❄️</span>
           Explore the Robot Experience Design Advent Challenge <span aria-hidden="true">→</span>
         </Link>
         <LanguageProvider locale={locale} available={getAvailableTranslations()}>

@@ -1,6 +1,6 @@
 import { cache } from 'react'
 import type { Metadata } from 'next'
-import { basePath } from '@/lib/challenge/calendar'
+import { basePath, days } from '@/lib/challenge/calendar'
 import { imageUrl } from '@/lib/image-assets'
 
 export const editionPath = basePath + '/2026'
@@ -25,4 +25,9 @@ export function pageMeta(name: string, description: string, canonical: string): 
 }
 
 // One server timestamp for metadata and all segments of this request.
-export const requestTime = cache(() => Date.now())
+export const requestTime = cache(() => {
+  const now = Date.now()
+  if (process.env.NODE_ENV !== 'development') return now
+  const preview = days.find(day => String(day.number) === process.env.CHALLENGE_PREVIEW_DAY)
+  return preview ? Math.max(now, Date.parse(preview.releaseAt)) : now
+})
