@@ -1,0 +1,23 @@
+.site {
+  --announcement-height: 2.75rem;
+}
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 101;
+  height: var(--announcement-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  background: var(--color-tertiary);
+  color: var(--color-white);
+  font: 500 var(--text-sm)/1.2 var(--font-body);
+  text-align: center;
+}
+.banner:hover { color: var(--color-white); text-decoration: underline; }
+.banner:focus-visible { outline: 2px solid var(--color-white); outline-offset: -4px; }
+@media (max-width: 575px) {
+  .site { --announcement-height: 3.5rem; }
+}

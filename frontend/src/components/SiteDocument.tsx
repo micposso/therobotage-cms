@@ -1,4 +1,6 @@
 /* eslint-disable @next/next/next-script-for-ga */
+import Link from "next/link";
+import bannerStyles from "./ChallengeBanner.module.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { IBM_Plex_Sans, DM_Serif_Display, Outfit } from "next/font/google";
@@ -78,6 +80,18 @@ export default function SiteDocument({
   return (
     <html lang={locale} className={`${fairview.variable} ${fairviewSmallCaps.variable} ${ibmPlexSans.variable} ${dmSerifDisplay.variable} ${outfit.variable}`}>
       <head>
+        {/* Keep email-link credentials out of analytics page URLs. The POST form
+            reads this transient value after hydration and clears it on submit. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            var path = location.pathname.replace(/\\/$/, '');
+            if (path !== '/challenges/12-days-of-rxd/confirm' && path !== '/challenges/12-days-of-rxd/unsubscribe') return;
+            var token = new URLSearchParams(location.hash.slice(1)).get('token');
+            if (!token) return;
+            history.replaceState(history.state, '', location.pathname + location.search);
+            window.__challengeEmailLink = { path: path, token: token };
+          })();
+        ` }} />
         {process.env.NODE_ENV === 'production' && <>
           {/* GTM Consent Mode defaults — must run before GTM loads */}
           <script dangerouslySetInnerHTML={{ __html: `
@@ -91,12 +105,15 @@ export default function SiteDocument({
           {/* End Google Tag Manager */}
         </>}
       </head>
-      <body>
+      <body className={bannerStyles.site}>
         {process.env.NODE_ENV === 'production' && (
           <noscript>
             <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNSS5LF8" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} />
           </noscript>
         )}
+        <Link className={bannerStyles.banner} href="/challenges/12-days-of-rxd/2026" lang="en">
+          Explore the Robot Experience Design Advent Challenge <span aria-hidden="true">→</span>
+        </Link>
         <LanguageProvider locale={locale} available={getAvailableTranslations()}>
           <WaitlistProvider>{children}</WaitlistProvider>
           <CookieBanner />
