@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import Caret from '@/components/Caret'
 import Nav from '@/components/Nav/Nav'
 import Footer from '@/components/Footer/Footer'
 import PageHero from '@/components/PageHero/PageHero'
@@ -10,6 +11,7 @@ import { contentHref } from '@/lib/i18n/localize'
 import { uiText } from '@/lib/i18n/messages'
 import { pageMetadata } from '@/lib/i18n/page-metadata'
 import type { Locale } from '@/lib/i18n/routing'
+import { rxdpCheckout } from '@/lib/rxdp-checkout'
 import { rpdpInvitation, type RpdpQuery } from '@/lib/rpdp-registration'
 import AboutInstructor from '@/components/AboutInstructor/AboutInstructor'
 import { michaelBioPath, michaelLinkedIn } from '@/lib/michael-posso'
@@ -20,7 +22,7 @@ import credential from './CredentialPage.module.css'
 import styles from './RpdpPage.module.css'
 import policy from '../../policy/policy.module.css'
 import { rpdpCopy as copy } from './rpdp-content'
-import RpdpInteractions, { AnimatedMetric } from './RpdpInteractions'
+import RpdpInteractions from './RpdpInteractions'
 import { RpdpOfferFaqCopy, RpdpOfferPanel, RpdpOfferState, RpdpSignupLink } from './RpdpOffer'
 import learningPhoto from '../../../../../public/images/academy/rpdp-feature.webp'
 import storyboardPhoto from '../../../../../public/images/academy/rpdp-storyboard.webp'
@@ -36,16 +38,8 @@ const heroImages = [
   '/images/academy/rpdp-storyboard.webp',
 ].map(path => imageUrl(path))
 const bannerAlt = 'A designer inspects a humanoid robot’s wrist as the robot looks toward him.'
-const route = '/learn/rpdp'
+const route = '/learn/rxdp'
 const assessmentWeights = [20, 25, 25, 15, 15]
-const toolLogos = [
-  ['OpenAI', 'openai.png'],
-  ['NVIDIA Isaac Sim', 'nvidia.png'],
-  ['Figma', 'figma.png'],
-  ['ElevenLabs', 'elevenlabs-wordmark.svg'],
-  ['MuJoCo', 'mujoco.png'],
-  ['Blender', 'blender.png'],
-] as const
 
 export function rpdpMetadata(locale: Locale) {
   const title = `${rpdpProgram.name} (${rpdpProgram.program}) | TheRobotAge Academy`
@@ -89,22 +83,10 @@ function FeatureGrid({ items, locale }: { items: readonly (readonly [string, str
   </div>
 }
 
-function emphasizeText(text: string) {
-  return text.split('**').map((part, index) =>
-    index % 2 === 1 ? <strong key={index}>{part}</strong> : part
-  )
-}
-
-function Caret() {
-  return <svg className={styles.caret} aria-hidden="true" width="12" height="16" viewBox="0 0 12 16">
-    <path d="m3 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" />
-  </svg>
-}
-
 function TextList({ items, locale }: { items: readonly string[]; locale: Locale }) {
   return <ul className={styles.caretList} role="list">
     {items.map(item => <li key={item}>
-      <Caret />
+      <Caret className={styles.caret} />
       {uiText(item, locale)}
     </li>)}
   </ul>
@@ -129,7 +111,7 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
     url: new URL(href(route), siteOverview.url).href,
     description: t(program.description),
     provider: { '@type': 'Organization', name: 'TheRobotAge', url: siteOverview.url },
-    educationalCredentialAwarded: t('RPDP educational completion credential'),
+    educationalCredentialAwarded: t('RXDP educational completion credential'),
     timeRequired: `PT${rpdpLearningHours}H`,
     hasCourseInstance: {
       '@type': 'CourseInstance',
@@ -164,29 +146,12 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
       </PageHero>
 
       <div className={`${academy.container} ${styles.columns}`}>
-        <RpdpOfferPanel locale={locale} source={href(route)} query={query} />
+        <RpdpOfferPanel locale={locale} source={href(route)} query={query} checkout={rxdpCheckout()} />
 
         <div className={styles.content}>
-          <Section title={t('Why learn product design for robots now?')} id="why-robotics-now">
-            <div className={`${policy.overview} ${styles.curriculumHours}`}>
-              {([
-                ['U.S. robotics and physical AI companies', '281+', 'https://roboticsmap.ai/country/united-states'],
-                ['Raised by robotics and physical AI startups in Q2 2026', '$18.6B', 'https://pitchbook.com/news/reports/q2-2026-robotics-physical-ai-report-the-money-is-in-the-motion'],
-                ['Job and internship postings on RoboticsCareer.org in 2025', '1,500+', 'https://www.sme.org/globalassets/fusion/events/tux-recap/presentations/2025/growing-an-advanced-manufacturing-workforce-with-manufacturingusa-institutes.pdf'],
-                ['“US humanoid robot production could hit 400,000 by 2030” — Reuters on J.P. Morgan', '400,000', 'https://www.investing.com/news/stock-market-news/us-humanoid-robot-production-could-hit-400000-by-2030-as-deployment-ramps-jp-morgan-says-5020778'],
-              ] as const).map(([label, value, source]) => (
-                <dl key={label} className={`${policy.overviewMetric} ${policy.overviewHighlight}`}>
-                  <dt><a href={source}>{t(label)}</a></dt>
-                  <dd><AnimatedMetric value={t(value)} locale={locale} /></dd>
-                </dl>
-              ))}
-            </div>
-            <div className={styles.marketCopy}>
-              <p className={credential.overviewText}>{emphasizeText(t('If you work in **UX, research, or product management**, robotics is a field where you can apply the skills you already have. Alongside mechanical and software engineers, robotics teams need researchers who understand how people work, designers who make a robot’s actions easy to interpret, and product managers who decide which tasks a robot should handle and when a person should take over.'))}</p>
-              <p className={credential.overviewText}>{emphasizeText(t('In the U.S. alone, **at least 282 companies** work in robotics and physical AI, from designing hospital delivery robots to training robots for factory tasks and deploying fleets in warehouses. Worldwide, startups in the field raised **$18.6 billion** in the second quarter of 2026.'))}</p>
-              <p className={credential.overviewText}>{t('In TheRobotAge’s eight-week Robotics Product Design Practitioner (RPDP) program, you’ll design and test how people interact with a robot and turn that work into a portfolio case study.')}</p>
-              <p className={styles.marketClosing}><strong>{t('The opportunity to break into this emerging industry is now.')}</strong></p>
-            </div>
+          <Section title={t('Why learn robot experience design?')} id="why-robotics-now">
+            <p className={credential.overviewText}>{t('Robot experience design connects product thinking, interaction design, human-robot interaction, culturally aware behavior, evaluation, and governance. You will practice making robot intent understandable and giving people usable ways to recover and take control.')}</p>
+            <p className={credential.overviewText}>{t('RXD is TheRobotAge’s Robot Experience Design framework. RXDP is the assessed program and credential built around applying it. The program does not guarantee employment, a particular job title, or professional licensure.')}</p>
           </Section>
           <Section title={t(copy.audienceTitle)} headingList={<TextList items={copy.audienceRoles} locale={locale} />}>
             <p className={credential.overviewText}>{t(copy.experience)}</p>
@@ -194,9 +159,9 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
           </Section>
           <Section title={t('How the program works')}>
             <ul className={styles.caretList} role="list">
-              {[t('RPDP is an assessed certificate program. You develop one case study throughout the program.'),
+              {[t('RXDP is an assessed certificate program. You develop one case study throughout the program.'),
                 weeklyTime, feedback, t(copy.delivery)].map(item => (
-                <li key={item}><Caret />{item}</li>
+                <li key={item}><Caret className={styles.caret} />{item}</li>
               ))}
             </ul>
           </Section>
@@ -215,7 +180,7 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
                 ['Hours of live instruction', rpdpLiveHours],
                 ['Hours of independent study', rpdpIndependentHours],
               ] as const).map(([label, hours]) => <dl key={label} className={`${policy.overviewMetric} ${policy.overviewHighlight}`}>
-                <dt>{t(label)}</dt><dd><AnimatedMetric value={String(hours)} locale={locale} /></dd>
+                <dt>{t(label)}</dt><dd>{hours}</dd>
               </dl>)}
             </div>
             <div className={credential.moduleList}>
@@ -225,7 +190,7 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
                     {t('Week')} {module.number} <span aria-hidden="true">|</span>
                   </span>
                   <span className={credential.moduleTitle}>{t(module.title)}</span>
-                  <Caret />
+                  <Caret className={styles.caret} />
                 </summary>
                 <div className={styles.moduleBody}>
                   <p>{t(module.description)}</p>
@@ -259,18 +224,33 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
               </div>
             </section>
           </Section>
-          <Section id="tools-and-technology" title={t('Tools and technology')} headingList={<TextList items={toolLogos.map(([name]) => name)} locale={locale} />} intro={[t(copy.prototype), t(copy.simulator)]}>
-            <ul className={styles.toolGrid} role="list">
-              {toolLogos.map(([name, file]) => (
-                <li key={name} className={styles.toolLogo}>
-                  <Image src={`/logos/${file}`} alt={name} title={name} unoptimized
-                    className={name === 'ElevenLabs' ? styles.wordmark : undefined}
-                    width={name === 'ElevenLabs' ? 694 : 48}
-                    height={name === 'ElevenLabs' ? 90 : 48}
-                    sizes={name === 'ElevenLabs' ? '84px' : '48px'} />
-                </li>
-              ))}
-            </ul>
+          <Section id="tools-and-technology" title={t('Tools and technology')} intro={[t(copy.prototype), t(copy.simulator)]}>
+            <TextList items={[
+              'Blender — hands-on assembly and modification of a prepared modular robot kit.',
+              'ElevenLabs — core hands-on voice and delivery prototyping.',
+              'Figma/FigJam — product requirements, interaction states, interfaces, and recovery flows.',
+              'Hugging Face — curated, appropriately licensed asset source; document license and attribution.',
+              'NVIDIA Isaac Sim — guided instructor demonstrations and scenario analysis.',
+            ]} locale={locale} />
+          </Section>
+          <Section id="cultural-behavior" title={t('RXD Cultural Behavior Canvas')} intro={t('Culturally aware behavior is assessed within the existing interaction and inclusive design criterion. Apply contextual evidence and behavior alternatives across all six RXD dimensions; culture is not a seventh dimension.')}>
+            <p className={credential.overviewText}>{t('For each dimension, record the people and setting, evidence and assumptions, proposed behavior, accessible alternatives and user choice, risks, and an evaluation plan. Separate actual observations from untested proposals, and revise assumptions when evidence changes.')}</p>
+            <FeatureGrid locale={locale} items={[
+              ['Signal Clarity', 'Specify language, tone, and multimodal cues; test whether people understand the intended message.'],
+              ['Spatial Legibility', 'Specify approach, passing, and waiting behavior; test personal-space and accessibility assumptions in context.'],
+              ['Perceived Presence', 'Consider form, gaze, voice, and formality; evaluate comfort without assuming one preference for an entire community.'],
+              ['Failure Transparency', 'Explain limitations and uncertainty in understandable language, with a non-voice alternative.'],
+              ['Interaction Fit', 'Offer context-appropriate language and interaction choices; check task fit and avoid stereotypes.'],
+              ['Recovery Design', 'Provide clear refusal, retry, and human handoff paths; evaluate apology and escalation choices.'],
+            ]} />
+          </Section>
+          <Section id="instructor-example" title={t('Instructor-created example: office delivery robot')} intro={t('Illustrative teaching example created by the instructor. This is a proposed design and evaluation plan, not student work or evidence of tested results.')}>
+            <TextList locale={locale} items={[
+              'Scenario: a robot delivers a package in a shared office, approaches a recipient, and encounters a blocked route or a misunderstood request.',
+              'Proposed behavior: announce intent with visual and voice cues, offer language and non-voice choices, wait at a context-appropriate distance, and ask before continuing.',
+              'Recovery proposal: explain a blocked path, offer an accessible retry or human handoff, and allow the recipient to decline.',
+              'Planned evaluation: use a controlled prototype to examine comprehension, approach distance, task completion, refusal, and recovery across the six RXD dimensions. Record observations and limitations only after testing.',
+            ]} />
           </Section>
           <Section id="career-paths" title={t(copy.careerTitle)}>
             <FeatureGrid items={copy.careers} locale={locale} />
@@ -306,10 +286,13 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
               ['What does joining the founding list secure?', <RpdpOfferFaqCopy key="offer" locale={locale} part="answer" />],
               ['When will the schedule and tool requirements be confirmed?', t(rpdpInvitation)],
               ['What credential will I receive?', t(copy.credential)],
+              ['Is culturally aware behavior assessed?', t('Yes. Your Cultural Behavior Canvas, behavior alternatives, and evaluation rationale are assessed within the existing interaction and inclusive design criterion across all six RXD dimensions.')],
+              ['Is payment open?', t('See the enrollment panel for current availability. Paid enrollment requires confirmed checkout, schedule, tools and costs, and enrollment terms. Joining the interest list does not reserve a seat.')],
+              ['Is community participation required?', t('No. TheRobotAge Community is a separate voluntary opt-in for email updates and a monthly online session. It is not required for enrollment or assessment.')],
             ] as const).map(([question, answer]) => <details key={question} className={`${styles.module} ${styles.faq}`}>
               <summary><span className={credential.moduleTitle}>{question === 'What does joining the founding list secure?'
                 ? <RpdpOfferFaqCopy locale={locale} part="question" /> : t(question)}</span>
-                <Caret />
+                <Caret className={styles.caret} />
               </summary>
               <div className={styles.moduleBody}>{typeof answer === 'string' ? <p>{answer}</p> : answer}</div>
             </details>)}

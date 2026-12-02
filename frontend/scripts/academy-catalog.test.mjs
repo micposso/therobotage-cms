@@ -15,8 +15,8 @@ const offerUrl = await testModule(new URL('../src/lib/rpdp-registration.ts', imp
 const { rpdpFoundingPrices, isRpdpPromotionActive, rpdpPrices, rpdpConfirmation } = await import(offerUrl)
 
 test('public catalog contains four offers and only the two current credentials', () => {
-  assert.deepEqual(catalog.getAllCertificationSlugs(), ['rpdp', 'rdp'])
-  assert.deepEqual(catalog.programLinks.map(p => p.href), ['/robot-literacy', '/live-robot-lab', '/learn/rpdp', '/learn/rdp'])
+  assert.deepEqual(catalog.getAllCertificationSlugs(), ['rxdp', 'rdp'])
+  assert.deepEqual(catalog.programLinks.map(p => p.href), ['/robot-literacy', '/live-robot-lab', '/learn/rxdp', '/learn/rdp'])
   for (const slug of ['rep', 'rsp', 'rxr', 'hsp']) {
     assert.equal(catalog.getCertificationBySlug(slug), undefined)
     assert.equal(catalog.isLegacyCredential(slug), true)
@@ -79,18 +79,28 @@ test('RPDP storage derives prices from the validated audience and ignores browse
   const { registerRpdp } = await import(moduleUrl(`const process = { env: ${JSON.stringify(env)} }; ${compiled}`))
   const data = new FormData()
   for (const [field, value] of Object.entries({
-    name: 'Mock Registrant', audience: 'student', source_page: '/learn/rpdp', utm_source: 'mock',
+    name: 'Mock Registrant', audience: 'student', source_page: '/learn/rxdp', utm_source: 'mock',
     quoted_tuition_minor: '1', promo_eligible: 'false', submitted_at: '2100-01-01',
   })) data.set(field, value)
   const saved = await registerRpdp(data, 'MOCK@example.org')
   assert.equal(saved.quote.tuitionMinor, 20_000)
   const { call } = await import(supabase)
-  assert.equal(call.name, 'record_academy_interest_offer')
+  assert.equal(call.name, 'record_academy_interest_rxdp')
   assert.equal(call.args.p_founding_tuition_minor, 19_900)
   assert.equal(call.args.p_standard_tuition_minor, 25_000)
   assert.equal(call.args.p_ends_before, '2026-12-01T05:00:00Z')
   assert.equal(call.args.p_email, 'mock@example.org')
+  assert.equal(call.args.p_program, 'RPDP')
   assert.equal(call.args.p_marketing_consent, false)
+  assert.equal(call.args.p_community_consent, false)
+  assert.equal(call.args.p_project_contact_consent, false)
+  data.set('community_consent', 'on')
+  data.set('project_contact_consent', 'on')
+  await registerRpdp(data, 'mock@example.org')
+  const opted = (await import(supabase)).call.args
+  assert.equal(opted.p_community_consent, true)
+  assert.equal(opted.p_project_contact_consent, true)
+  assert.equal(opted.p_marketing_consent, false)
   assert.deepEqual(call.args.p_utm, { utm_source: 'mock' })
   assert.ok(!Object.hasOwn(call.args, 'p_submitted_at') && !Object.hasOwn(call.args, 'p_promo_eligible'))
   data.set('audience', 'invalid')
@@ -144,7 +154,7 @@ test('confirmation preserves selected program and locale, escapes input, and nev
     assert.ok(body.includes('&lt;script&gt;name&lt;/script&gt;'))
     assert.ok(!body.includes('<script>'))
     assert.ok(body.includes(locale === 'es' ? 'no reserva una plaza' : 'does not reserve a seat'))
-    assert.ok(body.includes(`https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest}`}`))
+    assert.ok(body.includes(`https://therobotage.com${locale === 'es' ? '/es' : ''}/learn${interest === 'academy' ? '' : `/${interest === 'rpdp' ? 'rxdp' : interest}`}`))
     assert.doesNotMatch(body, /\bREP\b|May 2026|first in line|ten seats|seat is reserved/i)
   }
 })

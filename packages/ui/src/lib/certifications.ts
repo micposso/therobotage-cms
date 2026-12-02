@@ -1,6 +1,7 @@
 export const rpdpProgram = {
-  name: 'Robot Product Design Practitioner',
-  program: 'RPDP',
+  name: 'Robot Experience Design Practitioner',
+  program: 'RXDP',
+  registrationProgram: 'RPDP', // Preserve existing offers and learner identifiers.
   version: '1.0',
   cohort: '2027-02',
   targetStart: 'February 2027',
@@ -19,61 +20,61 @@ export const rpdpLearningHours = rpdpLiveHours + rpdpIndependentHours
 
 export const rpdpModules = [
   {
-    title: 'Robotics Products and Human-Robot Interaction',
-    description: 'Identify a robotics product opportunity grounded in user needs and the capabilities of the robot.',
-    topics: 'Robot categories, embodied AI, human-robot interaction, user needs, capabilities and limitations, stakeholder mapping, and product discovery.',
-    tools: 'FigJam, TheRobotAge RXD Framework, and browser simulation where available.',
-    deliverable: 'Product opportunity brief, success criteria, stakeholder map, and chosen capstone scenario.',
+    "title": "Robot Experience Design and Product Thinking",
+    "description": "Define a scoped robot experience around people, tasks, and context.",
+    "topics": "Product requirements, stakeholder needs, HRI foundations, success criteria, and the six RXD dimensions.",
+    "tools": "Figma/FigJam and the RXD framework.",
+    "deliverable": "Product brief, stakeholder map, and initial cultural-context assumptions."
   },
   {
-    title: 'Robot Behavior, Personality, and Communication',
-    description: 'Specify how a robot communicates its intent, state, and limitations.',
-    topics: 'Voice, tone, gestures, gaze, movement, multimodal communication, anthropomorphism, trust, and behavioral consistency.',
-    tools: 'Figma, FigJam, storyboards, and optional ElevenLabs voice prototyping.',
-    deliverable: 'Draft robot behavior specification and initial interaction storyboard or prototype.',
+    "title": "Embodiment, Behavior, and Communication",
+    "description": "Assemble and modify a prepared modular robot kit, then specify understandable behavior.",
+    "topics": "Robot form, movement, intent, voice, delivery, personality, and limits of anthropomorphism.",
+    "tools": "Hands-on Blender modular kit assembly and modification; core ElevenLabs voice and delivery prototyping.",
+    "deliverable": "Modified robot kit, initial voice samples, and behavior storyboard; individual milestone review 1."
   },
   {
-    title: 'Physical, Digital, and Spatial Interaction Design',
-    description: 'Map how a human-robot interaction unfolds across interfaces and shared spaces.',
-    topics: 'Multimodal interfaces, physical and digital touchpoints, robot movement, proxemics, and environmental context.',
-    tools: 'Figma, FigJam, spatial journey mapping, and browser simulation.',
-    deliverable: 'Human-robot interaction flow and spatial journey map.',
+    "title": "Interaction States and Shared Spaces",
+    "description": "Connect physical presence to interfaces and interaction flows.",
+    "topics": "State transitions, approach distance, spatial cues, interruption, nonverbal signals, and human control.",
+    "tools": "Figma/FigJam interaction states and interfaces; Blender scene composition.",
+    "deliverable": "Interaction state model, spatial journey, and interface prototype."
   },
   {
-    title: 'Generational, Multicultural, and Inclusive Robotics Design',
-    description: 'Design accessible interactions and offer alternatives for people with different needs.',
-    topics: 'Ability, age, language, culture, technology familiarity, multilingual interfaces, and cognitive, sensory, and physical accessibility.',
-    tools: 'Figma, accessibility checklists, and multilingual prototypes.',
-    deliverable: 'Inclusive design specification and an accessible alternative integrated into the capstone.',
+    "title": "Culturally Aware and Accessible Behavior",
+    "description": "Turn contextual research into behavior alternatives that can be assessed.",
+    "topics": "Language preferences, formality, personal space, gesture interpretation, accessibility, consent, and variation within communities; avoid demographic stereotypes.",
+    "tools": "RXD Cultural Behavior Canvas, Figma/FigJam, and ElevenLabs voice and delivery variants.",
+    "deliverable": "Cultural Behavior Canvas across all six RXD dimensions, accessible alternatives, and justified behavior variants; individual milestone review 2."
   },
   {
-    title: 'Robotics Regulation, Ethics, Privacy, and Safety',
-    description: 'Translate relevant obligations and deployment constraints into product requirements.',
-    topics: 'Safety standards, accessibility requirements, privacy, sensor data, AI transparency, consent, human oversight, and regulatory applicability.',
-    tools: 'TheRobotAge Robot Policy Watch, NIST AI RMF, and regulatory assessment templates.',
-    deliverable: 'Risk and regulatory applicability assessment.',
+    "title": "Governance, Privacy, and Human Oversight",
+    "description": "Translate risks and responsibilities into design requirements.",
+    "topics": "Data minimization, transparency, consent, safety boundaries, accessibility, accountability, and regulatory applicability.",
+    "tools": "Governance and risk templates; Figma/FigJam requirements and oversight flows.",
+    "deliverable": "Risk register, consent and oversight requirements, and evaluation boundaries."
   },
   {
-    title: 'Failure States, Uncertainty, and Recovery Design',
-    description: 'Design what a robot communicates and does when an interaction goes off course.',
-    topics: 'Errors, uncertainty, interruption, connectivity loss, human escalation, and service recovery.',
-    tools: 'Figma, FigJam, storyboards, and failure-state templates.',
-    deliverable: 'Failure and recovery flow integrated into the capstone, covering at least two scenarios.',
+    "title": "Failure, Uncertainty, and Recovery",
+    "description": "Specify how people regain control when the robot cannot continue.",
+    "topics": "Blocked paths, misunderstood requests, connectivity loss, culturally appropriate apologies, escalation, and recovery alternatives.",
+    "tools": "Figma/FigJam recovery flows and ElevenLabs recovery delivery prototypes.",
+    "deliverable": "Two failure scenarios, accessible recovery alternatives, and human handoff; individual milestone review 3."
   },
   {
-    title: 'Robotics Prototyping, Simulation, and Evaluation',
-    description: 'Evaluate and refine your prototype in simulation or a controlled setting.',
-    topics: 'Browser simulation, Wizard-of-Oz prototypes, behavioral testing, usability research, task success, comprehension, trust, and RXD evaluation.',
-    tools: 'Browser-based robotics simulation, Figma, usability testing templates, and the RXD Scorecard.',
-    deliverable: 'Revised interaction prototype, formative findings, and RXD review.',
+    "title": "Guided Simulation and Formative Evaluation",
+    "description": "Analyze scenarios and test a controlled interaction prototype.",
+    "topics": "Instructor-led scenario analysis, Wizard-of-Oz testing, comprehension, task success, cultural assumptions, and evidence limitations.",
+    "tools": "NVIDIA Isaac Sim guided instructor demonstrations; Figma and ElevenLabs controlled prototypes; curated appropriately licensed Hugging Face assets.",
+    "deliverable": "Evaluation plan, documented observations where testing occurs, revisions, and qualitative RXD review; separate plans from findings."
   },
   {
-    title: 'Robotics Product Strategy and Portfolio Presentation',
-    description: 'Explain your product rationale and present the case study for final assessment.',
-    topics: 'Product requirements, MVP priorities, value propositions, adoption, success metrics, and portfolio presentations.',
-    tools: 'Figma Slides or equivalent, product requirements templates, and the RXD Scorecard.',
-    deliverable: 'Final Robotics Product Experience Case Study and live presentation.',
-  },
+    "title": "Capstone, Product Rationale, and Portfolio",
+    "description": "Present a coherent robot experience design case study for assessment.",
+    "topics": "Product decisions, behavior alternatives, governance, evaluation evidence, limitations, and portfolio storytelling.",
+    "tools": "Figma/FigJam, Blender outputs, ElevenLabs voice samples, and RXD Cultural Behavior Canvas.",
+    "deliverable": "Final Robot Experience Design Case Study and presentation, including cultural behavior rationale and evaluation limitations."
+  }
 ].map((module, i) => ({ ...module, number: String(i + 1).padStart(2, '0'), status: 'Coming Soon' as const }))
 
 export interface CertModule {
@@ -99,16 +100,16 @@ export interface Certification {
 
 export const academyPrograms = [
   {
-    abbr: rpdpProgram.program, slug: 'rpdp', name: rpdpProgram.name,
-    title: 'Product Design for Robots', status: 'Coming Soon' as const,
-    description: 'Build a reviewed robotics product design case study through live instruction, individual feedback, inclusive design, and failure and recovery design.',
+    abbr: rpdpProgram.program, slug: 'rxdp', name: rpdpProgram.name,
+    title: 'Robot Experience Design Practitioner', status: 'Coming Soon' as const,
+    description: 'Build a reviewed robot experience design case study through live instruction, individual feedback, culturally aware behavior, governance, and failure and recovery design.',
     audience: 'Working UX and product designers, interaction designers, and UX researchers. Product managers and design students are also eligible.',
-    overview: 'Complete a reviewed robotics product design case study for your portfolio.',
+    overview: 'Complete a reviewed robot experience design case study for your portfolio.',
     topics: 'Human-robot interaction, robot behavior, inclusive design, regulation and safety, failure recovery, simulation, RXD evaluation, and product strategy.',
     format: rpdpProgram.format, duration: `${rpdpProgram.weeks} weeks · ${rpdpLearningHours} hours · ${rpdpProgram.targetStart}`,
-    capstone: 'Robotics Product Experience Case Study',
+    capstone: 'Robot Experience Design Case Study',
     modules: rpdpModules,
-    outcomes: ['Robotics Product Experience Case Study'],
+    outcomes: ['Robot Experience Design Case Study'],
   },
   {
     abbr: 'RDP', slug: 'rdp', name: 'Robot Deployment Practitioner',
@@ -135,7 +136,7 @@ export const certifications: Certification[] = academyPrograms
 export const programLinks = [
   { label: 'Robot Literacy', href: '/robot-literacy', summary: 'Understand robots through READ, RELATE, and COEXIST.', cta: 'Explore Robot Literacy' },
   { label: 'Live Robot Lab', href: '/live-robot-lab', summary: 'Experience real robots through guided, hands-on sessions for schools and organizations.', cta: 'Explore Live Robot Lab' },
-  { label: 'Product Design for Robots (RPDP)', href: '/learn/rpdp', summary: academyPrograms[0].description, cta: 'Explore RPDP Curriculum' },
+  { label: 'Robot Experience Design Practitioner (RXDP)', href: '/learn/rxdp', summary: academyPrograms[0].description, cta: 'Explore RXDP Curriculum' },
   { label: 'Robot Deployment Practitioner (RDP)', href: '/learn/rdp', summary: academyPrograms[1].description, cta: 'Explore RDP Curriculum' },
 ]
 

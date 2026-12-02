@@ -81,6 +81,18 @@ export default function AccessForm({ locale, interest = 'academy', buttonLabel =
           <option value="other">{t('Other')}</option>
         </select>
       </label>
+      <fieldset>
+        <legend>{t('Optional permissions')}</legend>
+        <p>{t('These choices are voluntary and do not affect interest registration, enrollment, or assessment. Leave any box unchecked to decline.')}</p>
+        <label className={styles.checkbox}>
+          <input type="checkbox" name="community_consent" />
+          {t('Join TheRobotAge Community for email updates and a monthly online session (optional).')}
+        </label>
+        <label className={styles.checkbox}>
+          <input type="checkbox" name="project_contact_consent" />
+          {t('TheRobotAge may contact me about sharing my project or a testimonial (optional). This is permission to contact me only; publication requires separate approval.')}
+        </label>
+      </fieldset>
       <label className={styles.checkbox}>
         <input type="checkbox" name="marketing_consent" />
         {t('Send me additional TheRobotAge news and program updates (optional).')}

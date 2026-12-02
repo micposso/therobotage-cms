@@ -1,0 +1,138 @@
+.page :is(a, input, button):focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+.page :is(a, button)[class*="Cta"]:focus-visible {
+  clip-path: none;
+}
+.heroDetails { display: grid; gap: var(--space-4); margin-top: var(--space-5); justify-items: start; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; }
+form + .actions { margin-top: var(--space-6); }
+.editionLink { justify-self: start; text-decoration: underline; }
+.calendar {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-8);
+}
+.dayCard { display: grid; align-content: start; height: 100%; border-top: 1px solid var(--color-border-strong); padding-block: var(--space-4); }
+.cardTop { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); justify-content: space-between; margin-bottom: var(--space-3); }
+.cardTop > span { margin: 0; }
+.page .dayPill {
+  display: inline-block;
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-sand-dark);
+  color: var(--color-white);
+  text-shadow: 0 0 2px var(--color-text-muted);
+}
+.cardTop .available, .cardTop .upcoming { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); }
+.available { background: var(--color-tertiary); color: var(--color-white); }
+.upcoming { border: 1px solid var(--color-border-strong); }
+.page .courseTitle { font-size: var(--text-lg); line-height: 1.2; }
+.page .challengeTitle, .page .courseTitle, .dailyBrief h2 { color: var(--color-accent); }
+.page .artworkHero { width: min(100%, 456px); margin-bottom: 0; }
+.challengeDate { color: var(--color-tertiary); font-weight: bold; }
+.dayCard time { font-size: var(--text-sm); }
+.preview { margin: 0 0 var(--space-2); font-size: var(--text-sm); line-height: var(--leading-body); }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-8); }
+.form { max-width: 760px; }
+.form > :is(button, label:has(input[type='checkbox'])) { grid-column: 1/-1; justify-self: start; }
+.notice { border-left: 3px solid var(--color-accent); padding-left: var(--space-4); margin-bottom: var(--space-6); }
+.copy { background: transparent; border-width: 0 0 2px; cursor: pointer; }
+.prose { max-width: 70ch; }
+.briefContent {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 66ch;
+  min-width: 0;
+  line-height: var(--leading-body);
+}
+.briefContent h3 {
+  --text-heading: var(--text-subheading);
+  color: var(--color-accent);
+  margin: 0 0 var(--space-2);
+}
+.briefContent p { margin: 0; }
+.briefContent .lead { font-size: var(--text-md); line-height: 1.5; }
+.caseExample { border-inline-start: 2px solid var(--color-border-strong); padding-inline-start: var(--space-5); }
+.reflection {
+  --corner-cut: clamp(16px, 2vw, 28px);
+  padding: var(--space-6);
+  background: var(--color-primary);
+  clip-path: polygon(var(--corner-cut) 0, 100% 0, 100% calc(100% - var(--corner-cut)), calc(100% - var(--corner-cut)) 100%, 0 100%, 0 var(--corner-cut));
+}
+.inlineLink { text-decoration: underline; }
+@media (max-width: 991px) { .calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
+  .form { grid-template-columns: minmax(0, 1fr); }
+}
+/* Retain the shared surfaces and keep small text readable on the hero gray. */
+.page :global(.container-fluid) p:first-child { color: var(--color-text-muted); }
+.page button[type='submit']:not(:disabled) { color: var(--color-white); }
+.page button[type='submit']:hover:not(:disabled) { background: var(--color-bg-dark); border-color: var(--color-bg-dark); }
+.page :is(a, button):not(.dayCard):hover { text-decoration: underline; }
+
+.artwork, .page .artworkHero { aspect-ratio: 16 / 9; }
+.artworkHero > .artwork { border: 0; }
+.artwork {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.artwork:empty {
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--color-border) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), var(--color-border) 50%, transparent calc(50% + .5px)),
+    var(--color-bg);
+}
+.artwork img { object-fit: cover; }
+.dayCard > .artwork { margin-bottom: var(--space-4); }
+
+.page { position: relative; }
+.snow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(70vh, 36rem);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+.snow span {
+  position: absolute;
+  top: calc(-1 * var(--size));
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-border-strong), 0 2px 4px var(--color-text-muted);
+  opacity: 0;
+  animation: snowfall var(--duration) linear var(--delay) 1,
+    snowDrift var(--duration) ease-in-out var(--delay) 1;
+}
+@keyframes snowfall {
+  0% { opacity: 0; transform: translateY(0); }
+  8%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(min(70vh, 36rem)); }
+}
+@keyframes snowDrift {
+  from { translate: 0; }
+  50% { translate: var(--sway) 0; }
+  to { translate: var(--drift) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .snow span { animation: none; }
+}
+.briefContent .sources { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.robotType { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.principleIdentity { text-align: center; }
+.principleHeading { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.principleHeading img { max-width: 100%; height: auto; object-fit: contain; }

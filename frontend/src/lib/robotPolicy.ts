@@ -31,6 +31,8 @@ export type PolicyStatus = keyof typeof policyStatuses
 export type PolicyCategory = (typeof policyCategories)[number]
 
 export const policyRobotTypes = {
+  aerial: 'Drones',
+  companion: 'Companion robots',
   delivery: 'Delivery robots',
   autonomous_vehicle: 'Autonomous vehicles',
   industrial: 'Industrial robots',

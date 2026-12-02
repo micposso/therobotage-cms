@@ -75,7 +75,7 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
                 <>
                   <p className={styles.eyebrow}>{t("The Robot Age Academy")}</p>
                   <h2 className={styles.headline} id="waitlist-title">{t("Get Academy Updates")}</h2>
-                  <p className={styles.description}>{t("Get updates about RPDP and RDP. Joining the list does not reserve a seat.")}</p>
+                  <p className={styles.description}>{t("Get updates about RXDP and RDP. Joining the list does not reserve a seat.")}</p>
 
                   <form action={action} className={styles.form}>
                     <input type="hidden" name="interest" value="academy" />

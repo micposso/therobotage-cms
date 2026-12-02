@@ -1,0 +1,331 @@
+[
+  {
+    "title": "Which way will the robot step?",
+    "artwork": {
+      "src": "/images/challenges/2026/day-01-library.webp",
+      "alt": "An older visitor watches a humanoid robot walk along a marked library lane as a librarian gestures toward the circulation desk."
+    },
+    "dimension": "Signal Clarity",
+    "scenario": "You push open the library’s side door just as a metal humanoid turns toward the aisle. When another visitor catches your eye, a glance or a half-step can settle who goes first. With the robot, you hesitate. Has it seen you? Its light is on. Is it waiting for you to pass, or about to step into your path?",
+    "question": "What should the robot signal before its first step? An operating light could tell you it’s active. What would tell you which way it will move? Would a sound like a forklift’s reversing beep help someone facing the shelves, or leave them wondering where to look?",
+    "constraints": [
+      "Give visitors time to read the cue at the doorway, before the robot moves.",
+      "Show where the robot will go and leave a clear route to the desk. Make the person running the demonstration easy to identify.",
+      "Make the cue work for someone who misses the sound or cannot distinguish light colors. Visitors may arrive without having read a sign."
+    ],
+    "quick": "Pick one cue. In a sentence, describe what a visitor sees or hears and where they would expect the robot to step next.",
+    "exercise": "Draw three frames: the robot waiting, signaling a turn, and taking its first step. Cover the last frame and ask someone to draw two arrows on your sketch: where they think the robot will go and how they would reach the desk. If the paths cross, revise your cue and try again.",
+    "robot": "Humanoid",
+    "context": "On March 5, 2026, a tutoring centre employee was testing a humanoid robot on a street in Macau. A woman checking her phone was startled when she noticed the robot behind her, according to local police.",
+    "sources": [
+      {
+        "label": "Lusa · Macau police describe the March 2026 incident",
+        "url": "https://www.aman-alliance.org/Home/ContentDetail/101124"
+      }
+    ],
+    "preview": "A metal robot lights up beside a library doorway. Can you tell where it will step? Design the cue you’d want before you cross its path.",
+    "tools": "A pencil and one sheet of paper are enough. For a digital storyboard, use three Figma frames and draw the visitor’s route across them."
+  },
+  {
+    "title": "Leave the bus stop clear",
+    "dimension": "Spatial Legibility",
+    "scenario": "You are waiting at a bus shelter. A delivery robot approaches just as a wheelchair user heads toward the boarding area.",
+    "question": "How can both passengers tell where the robot will wait?",
+    "constraints": [
+      "Keep the boarding area and accessible route clear.",
+      "Put the burden of yielding on the robot.",
+      "Convey direction without relying on color or a phone."
+    ],
+    "quick": "Describe the first movement that would tell a passenger the robot is yielding.",
+    "exercise": "Sketch the stop from above. Mark the boarding space, the robot’s waiting position and the route a passenger can take. Draw what changes when the bus arrives.",
+    "robot": "Sidewalk delivery robot",
+    "context": "In March 2026, security footage in Chicago showed a delivery robot hitting the glass of a bus shelter. The footage establishes the contact; it does not tell a waiting passenger where the next robot will go.",
+    "sources": [
+      {
+        "label": "ABC7 Chicago · bus shelter footage and operator statements",
+        "url": "https://abc7chicago.com/post/video-shows-serve-robotics-delivery-robot-crash-cta-bus-shelter-racine-outside-centre-construction-group-west-town/18763333/"
+      }
+    ],
+    "preview": "Sketch where a delivery robot can wait while passengers board a bus.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-02-bus-stop.webp",
+      "alt": "A wheelchair user approaches a bus while a delivery robot waits beside the shelter."
+    },
+    "tools": "Use graph paper for the bus stop plan, or use FigJam shapes so you can move the robot and passengers as the bus arrives."
+  },
+  {
+    "title": "Show when a conversation is private",
+    "dimension": "Perceived Presence",
+    "scenario": "At a community center, a tabletop robot can remember a name for the next visit. In this exercise, saved names are visible to staff for seven days. Guests can also use it without saving a name.",
+    "question": "What should a guest know before saying their name aloud?",
+    "constraints": [
+      "Explain what is saved, why, who can see it and when it goes away.",
+      "Let the guest skip this step or ask staff to delete the name.",
+      "Make the choice available without speaking."
+    ],
+    "quick": "Write the robot’s invitation in two short sentences.",
+    "exercise": "Design the first-use prompt, the guest choice and the confirmation after that choice. Have a reader tell you what the next visitor and a staff member could each learn.",
+    "robot": "Social robot",
+    "context": "The Moxie support FAQ explains that people sharing one robot share its memory. That makes a useful design question for any shared device: what can the next person learn?",
+    "sources": [
+      {
+        "label": "Moxie Robots · family support FAQ",
+        "url": "https://moxierobots.com/faq"
+      }
+    ],
+    "preview": "Help a guest choose what a shared robot remembers about them.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-03-community-center.webp",
+      "alt": "An older visitor considers a tabletop social robot at a community center desk."
+    },
+    "tools": "Use three index cards for the invitation, the guest’s choice, and the confirmation. Figma frames also work if you want a reader to click through the sequence."
+  },
+  {
+    "title": "Explain why the show paused",
+    "dimension": "Failure Transparency",
+    "scenario": "A drone show pauses. From the viewing area, the audience can see only an empty sky. Staff have confirmed the pause and have no restart time.",
+    "question": "What can the announcer say now that will still be accurate ten minutes later?",
+    "constraints": [
+      "Distinguish confirmed facts from open questions.",
+      "Name the source of the next update.",
+      "Give people a readable version of the announcement."
+    ],
+    "quick": "Write a pause announcement in 25 words or fewer.",
+    "exercise": "Draft an announcement, its caption and a follow-up for a continuing delay. Give the audience a place to get an update if they leave the viewing area.",
+    "robot": "Drone swarm",
+    "context": "During a March 2026 display rehearsal near the London Eye, several drones fell into the Thames. The UK investigation recorded no injuries. During a live interruption, an audience may have much less information than an investigator has later.",
+    "sources": [
+      {
+        "label": "UK Air Accidents Investigation Branch · London Eye Pier report",
+        "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-skymagic-x245-uas-registration-n-slash-a"
+      }
+    ],
+    "preview": "Write a drone-show update for an audience waiting to hear what happens next.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-04-paused-show.webp",
+      "alt": "An event steward speaks to a family at dusk while a group of illuminated drones waits behind a barrier."
+    },
+    "tools": "Use a notes app or a notebook for the announcement and its caption. Read the announcement aloud to hear how it sounds to someone in the crowd."
+  },
+  {
+    "title": "Let a guest decline recording",
+    "dimension": "Interaction Fit",
+    "scenario": "A home robot offers to record a family story. In this exercise, microphones stay off until everyone agrees. A visitor wants to join the conversation without being recorded.",
+    "question": "How can the visitor decline even though someone else owns the robot?",
+    "constraints": [
+      "Provide a physical or nonspoken choice.",
+      "Keep recording off after a refusal.",
+      "Give the owner and the visitor the same visible confirmation, without identifying who declined."
+    ],
+    "quick": "Write the confirmation both people should receive.",
+    "exercise": "Storyboard the invitation, refusal and return to an ordinary conversation. Ask a reader whether any audio was kept and what would be needed to start a new recording.",
+    "robot": "Home service robot",
+    "context": "In a 2023 complaint concerning Alexa-enabled devices, the FTC and DOJ alleged that some requested deletions of children’s recordings were incomplete. A recording indicator and a promise about stored data answer different questions.",
+    "sources": [
+      {
+        "label": "FTC · complaint concerning Alexa voice recordings",
+        "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf"
+      }
+    ],
+    "preview": "Give everyone in the room a way to decline audio recording.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-05-family-story.webp",
+      "alt": "A visitor raises her hand toward a home robot during a family conversation."
+    },
+    "tools": "Use sticky notes or FigJam for the storyboard. Give each person a speech bubble so a reader can follow the invitation and the refusal."
+  },
+  {
+    "title": "Help a bystander reach the operator",
+    "dimension": "Recovery Design",
+    "scenario": "A delivery robot is stopped beside damaged street furniture. You saw what happened. The only contact instructions you can find ask for an order number.",
+    "question": "How could you reach the team responsible for this particular robot?",
+    "constraints": [
+      "Offer a readable unit identifier and a contact option that works without an app or QR code.",
+      "Keep the reporting point visible from a distance.",
+      "Separate urgent help from routine reporting."
+    ],
+    "quick": "Write the words that belong beside the robot’s unit identifier.",
+    "exercise": "Design a bystander report and the operator’s acknowledgement. Include an alternative if the first channel is unavailable. Mark the last step the bystander needs to take.",
+    "robot": "Sidewalk delivery robot",
+    "context": "After the March 2026 Chicago bus shelter collisions, local reporters sought responses from the robot operators. Someone at the scene may have neither a customer account nor an order number.",
+    "sources": [
+      {
+        "label": "ABC7 Chicago · bus shelter footage and operator statements",
+        "url": "https://abc7chicago.com/post/video-shows-serve-robotics-delivery-robot-crash-cta-bus-shelter-racine-outside-centre-construction-group-west-town/18763333/"
+      }
+    ],
+    "preview": "Help a passerby report a damaged bus shelter to the robot’s operator.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-06-bystander.webp",
+      "alt": "A bystander holds a phone beside a stopped delivery robot and damaged street furniture."
+    },
+    "tools": "Use paper or Figma to mock up the robot’s label and the operator’s reply. Step back from the label to check which words you can still read."
+  },
+  {
+    "title": "Announce a flight before takeoff",
+    "dimension": "Signal Clarity",
+    "scenario": "You enter a park through a side gate while a drone event is being set up. You cannot hear the main-stage announcements. A steward is stationed at the gate.",
+    "question": "How can you tell when flights are planned and where the designated viewing area begins?",
+    "constraints": [
+      "Use the event team’s designated areas.",
+      "Give the time, a map and a way to ask the steward for help.",
+      "Keep the notice useful when the schedule changes."
+    ],
+    "quick": "Write one gate sign that includes the action you want a visitor to take.",
+    "exercise": "Sketch the gate before flight and during a delay. Show how someone arriving from the other direction gets the same information without a phone or loudspeaker.",
+    "robot": "Event drones",
+    "context": "At a December 2024 drone show at Lake Eola in Orlando, a falling drone seriously injured a child. The NTSB documented the injury. This exercise addresses what visitors know on arrival; crowd communication is only one part of event planning.",
+    "sources": [
+      {
+        "label": "NTSB · Orlando operations factual report",
+        "url": "https://data.ntsb.gov/Docket/Document/docBLOB?ID=20912278&FileExtension=pdf"
+      }
+    ],
+    "preview": "Design a park entrance notice that makes a planned drone flight easy to spot.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-07-park-gate.webp",
+      "alt": "A steward shows a visitor the park map while an event drone waits on a launch pad."
+    },
+    "tools": "Fold a sheet of paper in half, or use two Figma frames, to compare the entrance sign before flight and during a delay."
+  },
+  {
+    "title": "Make waiting unambiguous",
+    "dimension": "Spatial Legibility",
+    "scenario": "A school transport coordinator is briefing families about automated vehicles on the road. A child asks whether a light on a stopped vehicle means they can cross.",
+    "question": "How do you explain what the vehicle’s signal can and cannot tell the child?",
+    "constraints": [
+      "The vehicle may communicate its own state.",
+      "It cannot grant permission on behalf of other traffic.",
+      "Keep the school’s existing crossing directions and the designated adult in charge."
+    ],
+    "quick": "Write the coordinator’s answer in language a child could repeat.",
+    "exercise": "Draw the scene from a child’s height. Add a second lane and a designated adult. Test whether a reader understands whose instructions to follow when the vehicle is waiting.",
+    "robot": "Automated road vehicle",
+    "context": "The NTSB’s preliminary account records a Waymo vehicle passing a stopped school bus loading children in Austin on January 12, 2026. No crash occurred. The report describes the sequence without assigning a final cause.",
+    "sources": [
+      {
+        "label": "NTSB · preliminary Austin school bus investigation",
+        "url": "https://www.ntsb.gov/investigations/Pages/HWY26FH007.aspx"
+      }
+    ],
+    "preview": "Explain to a child what a stopped automated vehicle’s signal means.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-08-crossing.webp",
+      "alt": "A coordinator and a child stand on the curb beside a stopped car with a roof-mounted sensor."
+    },
+    "tools": "Use a pencil and paper to draw the crossing at a child’s eye level. A slide with movable shapes also works for positioning the vehicle and the adult."
+  },
+  {
+    "title": "Explain a change in a companion’s memory",
+    "dimension": "Perceived Presence",
+    "scenario": "A child greets a companion robot after a service change. The robot no longer has their previous conversations. The child asks, “Did I do something wrong?”",
+    "question": "How can the robot explain the missing memory and let the child choose what happens next?",
+    "constraints": [
+      "Use concrete language, name the service change and give the child permission to stop.",
+      "Avoid suggesting the robot feels abandoned or promising to retrieve missing conversations."
+    ],
+    "quick": "Write a two-sentence reply to the child.",
+    "exercise": "Write the child-facing reply and a separate note for a caregiver. Give the child a choice between a fresh activity, a break and talking with the caregiver.",
+    "robot": "Companion robot",
+    "context": "Moxie’s current support team says the original company closed and prior user data did not transfer to the new operator. For a returning child, a missing memory can feel like a change in a relationship.",
+    "sources": [
+      {
+        "label": "Moxie Robots · family support FAQ",
+        "url": "https://moxierobots.com/faq"
+      }
+    ],
+    "preview": "Help a child understand why a familiar robot no longer remembers them.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-09-companion.webp",
+      "alt": "A child and her father sit beside a small companion robot at their kitchen table."
+    },
+    "tools": "Use two index cards or two notes in a writing app, one for the child’s reply and one for the caregiver’s explanation."
+  },
+  {
+    "title": "Explain what a stopped arm means",
+    "dimension": "Failure Transparency",
+    "scenario": "From a visitor walkway outside a workcell, a trainee sees an arm stop. A display says “Ready.” The trainee cannot tell what is ready or whom to ask.",
+    "question": "What should the display say when it knows motion has stopped but cannot confirm the equipment is safe to enter?",
+    "constraints": [
+      "Keep the trainee outside the cell.",
+      "Use the site’s designated supervisor and approved procedures.",
+      "The status display gives information only."
+    ],
+    "quick": "Replace “Ready” with one status line and one next step.",
+    "exercise": "Make two display states for the visitor side of the barrier: operation paused and supervisor assistance requested. Test whether either could be mistaken for permission to enter.",
+    "robot": "Industrial robot arm",
+    "context": "OSHA recorded a fatal December 2024 incident involving a robotic arm during sensor maintenance. A momentary stop is a particularly consequential state for an observer to misread.",
+    "sources": [
+      {
+        "label": "OSHA · December 2024 inspection record",
+        "url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=1790802.015"
+      }
+    ],
+    "preview": "Write a status message a trainee can understand when a robot arm pauses.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-10-workcell.webp",
+      "alt": "A trainee and supervisor observe a stationary industrial arm from outside its enclosure."
+    },
+    "tools": "Use index cards or Figma frames for the two display states. Put them side by side so a reader can compare the wording."
+  },
+  {
+    "title": "Disclose who is answering",
+    "dimension": "Interaction Fit",
+    "scenario": "An EU museum introduces a humanoid guide in December 2026. Visitors hear a natural voice and some assume a staff member is speaking remotely. The guide uses AI to answer questions.",
+    "question": "What would a visitor hear or see by the first exchange that makes the speaker’s role clear?",
+    "constraints": [
+      "Assume the use falls within Article 50(1) and the AI role is not obvious here.",
+      "Make the notice understandable without sound.",
+      "Offer a way to speak with staff.",
+      "Treat any data collection as a separate disclosure."
+    ],
+    "quick": "Write the opening line and its on-screen equivalent.",
+    "exercise": "Mark the entry-into-force and application dates on a two-point timeline. Then storyboard a visitor who misses the entrance sign. Show the first exchange and how they switch to a person.",
+    "robot": "Conversational service robot",
+    "context": "In the EU, the AI Act entered into force on August 1, 2024. Its Article 50 direct-interaction transparency duty began applying on August 2, 2026. Under Article 50(1), providers must design covered systems so people know they are interacting with AI, subject to exceptions including situations where that is obvious in context. Article 50(5) sets the latest point for accessible, clear notice at first interaction or exposure.",
+    "sources": [
+      {
+        "label": "EU AI Act Service Desk · Article 50, paragraphs 1 and 5",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+      },
+      {
+        "label": "European Commission · application dates",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+      }
+    ],
+    "preview": "Introduce an AI museum guide so visitors know who is answering.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-11-museum.webp",
+      "alt": "A visitor meets a humanoid guide in a sculpture gallery with a staffed desk nearby."
+    },
+    "tools": "Use paper or a FigJam board for the two dates and the visitor’s storyboard. Use the linked EU sources above to label the timeline."
+  },
+  {
+    "title": "Keep a recalled robot out of service",
+    "dimension": "Recovery Design",
+    "scenario": "At a community pool, the manager has identified a cleaner covered by a recall. A new attendant arrives and sees it on the equipment list for today.",
+    "question": "What will keep the next shift from treating the recalled cleaner as available?",
+    "constraints": [
+      "Keep the affected unit out of use.",
+      "Point staff to the official model list and remedy.",
+      "Give the manager ownership of the handoff.",
+      "Only record a replacement as available after authorized verification."
+    ],
+    "quick": "Write the shift note the new attendant should see first.",
+    "exercise": "Design three records: affected unit withdrawn, remedy pending and verified replacement available. Ask someone which unit they could select. Capture the situation, your decision, the concept, their feedback and one revision.",
+    "robot": "Robotic pool cleaner",
+    "context": "In April 2026, the US Consumer Product Safety Commission announced a recall of specified Wybotics robotic pool vacuums for burn and fire hazards. Recognizing an affected model matters even when a different person takes over the next shift.",
+    "sources": [
+      {
+        "label": "US CPSC · Wybotics recall and official remedy",
+        "url": "https://www.cpsc.gov/Recalls/2026/Wybotics-Recalls-Robotic-Pool-Vacuums-Due-to-Burn-and-Fire-Hazards"
+      }
+    ],
+    "preview": "Create a shift note that helps pool staff identify a recalled cleaner.",
+    "artwork": {
+      "src": "/images/challenges/2026/day-12-pool-cleaner.webp",
+      "alt": "A pool manager and an attendant inspect a tagged robotic cleaner on an equipment cart."
+    },
+    "tools": "Use three index cards or three spreadsheet rows for the handoff records. Leave room on each for the unit identifier and its current status."
+  }
+]

@@ -78,6 +78,18 @@ export default function SiteDocument({
   return (
     <html lang={locale} className={`${fairview.variable} ${fairviewSmallCaps.variable} ${ibmPlexSans.variable} ${dmSerifDisplay.variable} ${outfit.variable}`}>
       <head>
+        {/* Keep email-link credentials out of analytics page URLs. The POST form
+            reads this transient value after hydration and clears it on submit. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            var path = location.pathname.replace(/\\/$/, '');
+            if (path !== '/challenges/12-days-of-rxd/confirm' && path !== '/challenges/12-days-of-rxd/unsubscribe') return;
+            var token = new URLSearchParams(location.hash.slice(1)).get('token');
+            if (!token) return;
+            history.replaceState(history.state, '', location.pathname + location.search);
+            window.__challengeEmailLink = { path: path, token: token };
+          })();
+        ` }} />
         {process.env.NODE_ENV === 'production' && <>
           {/* GTM Consent Mode defaults — must run before GTM loads */}
           <script dangerouslySetInnerHTML={{ __html: `

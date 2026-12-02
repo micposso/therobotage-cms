@@ -38,7 +38,7 @@ const STATIC_PAGES: SearchResult[] = [
   {
     type: 'Page',
     title: 'Academy',
-    excerpt: 'Explore RPDP for robot product design and RDP for commercial robot deployment.',
+    excerpt: 'Explore RXDP for robot product design and RDP for commercial robot deployment.',
     url: '/learn',
   },
   {

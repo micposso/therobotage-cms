@@ -8,6 +8,7 @@ import {
   formatRpdpTuition, rpdpFoundingPrices, isRpdpPromotionActive, rpdpAudiences, rpdpCampaign,
   rpdpInvitationWindow, rpdpNoSeat, rpdpPrices, type RpdpQuery,
 } from '@/lib/rpdp-registration'
+import type { rxdpCheckout } from '@/lib/rxdp-checkout'
 import AccessForm from '../../access/AccessForm'
 import cohort from '@/components/FoundingCohort/FoundingCohort.module.css'
 import certification from '@/components/Certification/Certification.module.css'
@@ -52,17 +53,15 @@ export function RpdpSignupLink({ locale, placement }: { locale: Locale; placemen
   </a>
 }
 
-export function RpdpOfferPanel({ locale, source, query }: { locale: Locale; source: string; query: RpdpQuery }) {
+export function RpdpOfferPanel({ locale, source, query, checkout }: { locale: Locale; source: string; query: RpdpQuery; checkout: ReturnType<typeof rxdpCheckout> }) {
   const active = useContext(OfferActive)
   const t = (text: string) => uiText(text, locale)
-  const intlLocale = locale === 'es' ? 'es-US' : 'en-US'
-  const discount = new Intl.NumberFormat(intlLocale, { style: 'percent' }).format(rpdpCampaign.discount / 100)
   const label = active ? foundingLabel : generalLabel
 
   return <aside id={rpdpSignup} tabIndex={-1} aria-labelledby="rpdp-signup-title" className={styles.signup}>
     <h2 id="rpdp-signup-title" className={certification.courseTitle}>{t(label)}</h2>
     <p className={styles.formNote}>{t('Target start')} · {t(rpdpProgram.targetStart)}</p>
-    {active && <p className={styles.promotion}>{t('Save {discount} on founding tuition').replace('{discount}', discount)}</p>}
+    {active && <p className={styles.promotion}>{t('Save $100 professional / $51 student with founding tuition')}</p>}
     <dl className={`${cohort.pricing} ${styles.prices}`}>
       {rpdpAudiences.map(audience => <div key={audience}>
         <dt><strong>{t(audience === 'professional' ? 'Professional' : 'Student')}{audience === 'student' && '*'}</strong></dt>
@@ -71,6 +70,15 @@ export function RpdpOfferPanel({ locale, source, query }: { locale: Locale; sour
       </div>)}
     </dl>
     <p className={`${styles.formNote} ${styles.enrollmentFootnote}`}>* {t('Proof of enrollment required.')}</p>
+    {checkout.ready ? <section aria-label={t('Paid enrollment')}>
+      <p>{t('Standard tuition checkout. If you have a preserved founding offer, use your individual enrollment invitation to retain your recorded rate.')}</p>
+      <p><a href={checkout.detailsUrl!}>{t('Confirmed enrollment details')}</a> · <a href={checkout.termsUrl!}>{t('Enrollment terms')}</a></p>
+      {rpdpAudiences.map(audience => <p key={audience}>
+        <strong>{t(audience === 'professional' ? 'Professional' : 'Student')}</strong>{' · '}
+        <a href={`/learn/rxdp/checkout/stripe?audience=${audience}`}>{t('Continue to Stripe')}</a>{' · '}
+        <a href={`/learn/rxdp/checkout/paypal?audience=${audience}`}>{t('Continue to PayPal')}</a>
+      </p>)}
+    </section> : <p className={styles.formNote}>{t('Paid enrollment is not open. Register your interest below; no payment is collected.')}</p>}
     <AccessForm locale={locale} interest="rpdp" buttonLabel={label} rpdp={{ source, query }} />
   </aside>
 }

@@ -2,7 +2,6 @@ export const rpdpCampaign = {
   startsAt: '2026-11-23T00:00:00-05:00',
   endsBefore: '2026-12-01T05:00:00Z',
   timeZone: 'America/New_York',
-  discount: 20,
   invitationDays: 7,
   foundingOfferId: 'rpdp-2027-02-founding-v2',
   standardOfferId: 'rpdp-2027-02-standard-v2',
@@ -12,7 +11,7 @@ export const rpdpCampaign = {
 export const rpdpPrices = { professional: 49_900, student: 25_000 } as const
 export const rpdpAudiences = ['professional', 'student'] as const
 export const rpdpInterests = ['design', 'product', 'research', 'other'] as const
-export const rpdpSources = ['/learn/rpdp', '/es/learn/rpdp'] as const
+export const rpdpSources = ['/learn/rxdp', '/es/learn/rxdp', '/learn/rpdp', '/es/learn/rpdp'] as const
 export const utmFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'] as const
 export type RpdpQuery = Partial<Record<typeof utmFields[number], string | string[]>>
 export type RpdpQuote = {
@@ -38,7 +37,7 @@ export function rpdpConfirmation(quote: RpdpQuote, locale: 'en' | 'es', t: (text
       .replace('{tuition}', formatRpdpTuition(quote.tuitionMinor, locale, quote.currency))
     : t('Your earlier interest registration remains on file. We’ll follow up with your enrollment details.')
   return [
-    t('You’re on the RPDP interest list.'),
+    t('You’re on the RXDP interest list.'),
     status,
     ...(quote.founding && quote.invitationDays !== null
       ? [t(rpdpInvitationWindow).replace('{days}', String(quote.invitationDays))] : []),

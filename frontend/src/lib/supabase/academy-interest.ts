@@ -9,6 +9,8 @@ const registration = z.object({
   audience: z.enum(rpdpAudiences),
   primaryInterest: z.enum(rpdpInterests).nullable(),
   marketingConsent: z.enum(['on']).nullable(),
+  communityConsent: z.enum(['on']).nullable(),
+  projectContactConsent: z.enum(['on']).nullable(),
   sourcePage: z.enum(rpdpSources),
 })
 
@@ -26,6 +28,8 @@ export async function registerRpdp(form: FormData, email: string) {
     audience: form.get('audience'),
     primaryInterest: form.get('primary_interest') || null,
     marketingConsent: form.get('marketing_consent'),
+    communityConsent: form.get('community_consent'),
+    projectContactConsent: form.get('project_contact_consent'),
     sourcePage: form.get('source_page'),
   })
   if (!parsed.success) return { error: 'Please check your name and selections and try again.' } as const
@@ -37,7 +41,7 @@ export async function registerRpdp(form: FormData, email: string) {
     : process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) throw new Error('Academy interest storage is not configured')
 
-  const { fullName, audience, primaryInterest, marketingConsent, sourcePage } = parsed.data
+  const { fullName, audience, primaryInterest, marketingConsent, communityConsent, projectContactConsent, sourcePage } = parsed.data
   const utm: Record<string, string> = {}
   for (const field of utmFields) {
     const value = form.get(field)
@@ -47,8 +51,8 @@ export async function registerRpdp(form: FormData, email: string) {
   const client = createClient(url, key, token
     ? { accessToken: async () => token }
     : { auth: { persistSession: false, autoRefreshToken: false } })
-  const { data, error } = await client.rpc('record_academy_interest_offer', {
-    p_program: rpdpProgram.program,
+  const { data, error } = await client.rpc('record_academy_interest_rxdp', {
+    p_program: rpdpProgram.registrationProgram,
     p_version: rpdpProgram.version,
     p_cohort: rpdpProgram.cohort,
     p_email: email.toLowerCase(),
@@ -56,6 +60,8 @@ export async function registerRpdp(form: FormData, email: string) {
     p_audience: audience,
     p_primary_interest: primaryInterest,
     p_marketing_consent: marketingConsent === 'on',
+    p_community_consent: communityConsent === 'on',
+    p_project_contact_consent: projectContactConsent === 'on',
     p_source_page: sourcePage,
     p_utm: utm,
     p_starts_at: rpdpCampaign.startsAt,

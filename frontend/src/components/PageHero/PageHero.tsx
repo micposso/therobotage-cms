@@ -10,6 +10,7 @@ const DEFAULT_IMAGES = ['/images/robot.png', '/images/human.png', '/images/hand.
 interface PageHeroProps {
   eyebrow: ReactNode
   title: ReactNode
+  belowTitle?: ReactNode
   subtitle: string
   imageSrc?: string
   images?: string[]
@@ -21,12 +22,14 @@ interface PageHeroProps {
   footerContent?: ReactNode
   imageContent?: ReactNode
   imageWrapClassName?: string
+  rotationControl?: boolean
   compact?: boolean
 }
 
 export default function PageHero({
   eyebrow,
   title,
+  belowTitle,
   subtitle,
   imageSrc,
   images,
@@ -38,6 +41,7 @@ export default function PageHero({
   footerContent,
   imageContent,
   imageWrapClassName,
+  rotationControl = false,
   compact = false,
 }: PageHeroProps) {
   const suppliedImages = [...new Set((images?.length ? images : [imageSrc]).filter(
@@ -47,14 +51,15 @@ export default function PageHero({
     ? suppliedImages
     : [...new Set([...suppliedImages, ...DEFAULT_IMAGES])]
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const reducedMotion = useReducedMotion()
   const currentSrc = slides[index % slides.length]
 
   useEffect(() => {
-    if (compact || imageContent || reducedMotion || slides.length <= 1) return
+    if (compact || imageContent || paused || reducedMotion || slides.length <= 1) return
     const timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 3500)
     return () => clearInterval(timer)
-  }, [compact, imageContent, reducedMotion, slides.length])
+  }, [compact, imageContent, paused, reducedMotion, slides.length])
 
   return (
     <section className={`${styles.hero}${compact ? ` ${styles.compact}` : ''}`}>
@@ -66,6 +71,7 @@ export default function PageHero({
               {title}
               <span className={styles.colorSquare} aria-hidden="true" />
             </h1>
+            {belowTitle}
             <p className={styles.subtitle}>{subtitle}</p>
             {children}
           </div>
@@ -99,6 +105,11 @@ export default function PageHero({
                 </motion.div>
               </AnimatePresence>}
             </div>
+            {rotationControl && !imageContent && !reducedMotion && slides.length > 1 && (
+              <button type="button" className={styles.rotationControl} onClick={() => setPaused(!paused)}>
+                {paused ? 'Play slideshow' : 'Pause slideshow'}
+              </button>
+            )}
           </div>}
         </div>
         {footerContent}

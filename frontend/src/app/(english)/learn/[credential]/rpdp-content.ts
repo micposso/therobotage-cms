@@ -9,7 +9,7 @@ export const rpdpCopy = {
     heading: 'Michael Posso',
     title: 'Founder, TheRobotAge',
     bio: [
-      'Michael Posso is a product engineer, designer, and educator with more than 10 years of teaching experience. He has taught UX, web development, and technology courses at FIT and New York Institute of Technology. His work connects product design, accessibility, AI, and human-robot interaction.',
+      'Michael Posso is a product engineer, designer, and educator with more than 10 years of teaching experience. He has taught UX, web development, and technology courses at FIT and New York Institute of Technology. His work connects product design, accessibility, AI, and human-robot interaction. In RXDP, he teaches the live sessions, reviews three individual milestones, and assesses the final case study.',
     ],
   },
   feedback: 'Michael Posso teaches the live sessions, provides three asynchronous individual milestone reviews around Weeks {weeks}, and assesses the final project in Week {final}.',
@@ -30,8 +30,8 @@ export const rpdpCopy = {
       'Connect interfaces, movements, and interactions across shared environments.'
     ],
     [
-      'Multicultural, generational, and accessible design',
-      'Create alternative pathways for people with different languages, ages, abilities, and technology experience.'
+      'Culturally aware and accessible behavior design',
+      'Use an RXD Cultural Behavior Canvas to justify and assess behavior alternatives across all six RXD dimensions, without treating culture as a fixed demographic rule.'
     ],
     [
       'Regulation, privacy, ethics, and safety',
@@ -51,10 +51,10 @@ export const rpdpCopy = {
     ],
     [
       'RXD-based product evaluation',
-      'Use the RXD Scorecard to evaluate the interaction and prioritize improvements.'
+      'Use the six RXD dimensions for a qualitative design review and prioritize improvements. Current RXD scoring protocols are drafts; no validated robot scores are awarded.'
     ]
   ],
-  capstoneTitle: 'Build a robotics product experience for your portfolio.',
+  capstoneTitle: 'Build a robot experience design case study for your portfolio.',
   capstone: 'Choose one scoped project from the application areas below. Build one connected case study around a primary robot task, a defined environment, and a specific audience.',
   tracks: [
     [
@@ -77,17 +77,17 @@ export const rpdpCopy = {
   finalDeliverables: [
     'Product opportunity and research brief',
     'Interaction and robot behavior specification',
-    'Inclusive design analysis',
+    'RXD Cultural Behavior Canvas and accessible behavior alternatives',
     'Regulatory and risk considerations',
     'Simulated or controlled interaction prototype',
-    'Usability evaluation with RXD Scorecard',
+    'Evaluation plan, documented observations, and qualitative RXD review',
     'Final portfolio case study and presentation'
   ],
   capstoneRequirements: 'Show how the robot communicates its state and intent, offers an inclusive interaction alternative, and handles a failure or interruption. Include a handoff to a person where appropriate. Evaluate the design in a controlled setting and document what you revised.',
   hardware: 'You can complete the project without building, buying, or programming a physical robot.',
-  prototype: 'Projects can be completed using Figma, storyboards, or a facilitated Wizard-of-Oz prototype, where a person simulates the robot’s responses.',
-  simulator: 'Browser simulation is also an option. The provider, account requirements, and any mandatory costs will be confirmed before paid enrollment.',
-  careerTitle: 'Where can robotics product design take you?',
+  prototype: 'Use Figma/FigJam for product requirements, interaction states, interfaces, and recovery flows. Assemble and modify a prepared modular robot kit in Blender, and use ElevenLabs for core hands-on voice and delivery prototyping.',
+  simulator: 'NVIDIA Isaac Sim is used for guided instructor demonstrations and scenario analysis. Individual GPU access, independent simulator setup, and robot programming are not included. Hugging Face provides curated, appropriately licensed assets. Required accounts, access, and any costs will be confirmed before paid enrollment; tool use does not imply a partnership.',
+  careerTitle: 'Where can robot experience design skills apply?',
   careers: [
     [
       'Robotics UX and Interaction Design',
@@ -111,11 +111,11 @@ export const rpdpCopy = {
     ]
   ],
   credentialTitle: 'What will you earn?',
-  credential: 'Participants who meet the program requirements earn the Robot Product Design Practitioner (RPDP) certificate from TheRobotAge.',
+  credential: 'Participants who meet the program requirements earn the Robot Experience Design Practitioner (RXDP) certificate from TheRobotAge.',
   disclaimer: 'Credentials recognize completion of educational requirements. They are not government licenses, regulated safety certifications, accredited academic degrees, or authorization to operate robots.',
   assessment: [
     'Product discovery and strategy',
-    'Robot interaction and inclusive design',
+    'Robot interaction, culturally aware behavior, and inclusive design',
     'Prototype and evaluation',
     'Regulation, risk, and recovery design',
     'Portfolio case study and presentation'
@@ -124,7 +124,7 @@ export const rpdpCopy = {
     'Submit all required capstone components.',
     'Achieve at least 75/100 overall.',
     'Demonstrate the primary task, state and intent communication, an inclusive alternative, and failure and recovery behavior.',
-    'Document relevant risks, assumptions, and evaluation limitations.',
+    'Document relevant risks, cultural assumptions, behavior alternatives, and evaluation limitations across all six RXD dimensions.',
     'Clearly distinguish simulated behavior from observed findings.',
     'One resubmission is permitted within 14 days of receiving final assessment feedback.',
   ],

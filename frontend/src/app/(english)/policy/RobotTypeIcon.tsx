@@ -11,7 +11,11 @@ export default function RobotTypeIcon({ type }: { type: PolicyRobotType }) {
       </> : type === 'industrial' ? <>
         <path d="M10 40h28M16 40v-7l8-8-8-11 6-5 12 15-9 11v5M34 24l6-5m-2-4 5 7" />
         <circle cx="19" cy="12" r="4" fill="var(--color-white)" /><circle cx="29" cy="25" r="4" fill="var(--color-white)" />
-      </> : type === 'sensor_equipped' ? <>
+      </> : type === 'aerial' ? <>
+        <rect x="19" y="20" width="10" height="8" rx="3" />
+        <path d="m19 21-7-7m17 7 7-7m-17 13-7 7m17-7 7 7" />
+        <path d="M6 14h12m12 0h12M6 34h12m12 0h12" />
+      </> : type === 'sensor_equipped' || type === 'companion' ? <>
         <rect x="12" y="17" width="24" height="21" rx="5" />
         <path d="M24 17v-5m-3-3a4 4 0 0 1 6 0M8 22v10m32-10v10M19 38v4m10-4v4M20 31h8" />
         <circle cx="19" cy="24" r="1.5" /><circle cx="29" cy="24" r="1.5" />

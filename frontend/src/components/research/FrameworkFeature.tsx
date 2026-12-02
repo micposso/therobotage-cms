@@ -3,6 +3,8 @@ import { useCopy } from '@/lib/i18n/useCopy'
 
 
 import { useRef } from 'react'
+import Link from 'next/link'
+import certification from '@/components/Certification/Certification.module.css'
 import { motion, useInView } from 'framer-motion'
 import WhitepaperButton from '@/components/WhitepaperModal/WhitepaperButton'
 import styles from './FrameworkFeature.module.css'
@@ -54,6 +56,7 @@ export default function FrameworkFeature() {
             >
               <p>{t("RXD defines six observable dimensions for evaluating the human side of consumer robotics. It was developed by synthesizing existing human-robot interaction research with structured analysis of consumer robotics deployed in logistics, healthcare, and hospitality contexts — environments where robots increasingly operate alongside non-engineering staff without dedicated HRI support.")}</p>
               <p>{t("It distills a literature base that has, until now, lacked a unified framework accessible to practitioners outside engineering. RXD is not a rating scale. It is a structured lens for identifying where interaction design is succeeding, where it is failing, and what those failure modes are costing the deployment.")}</p>
+              <Link href="/challenges/12-days-of-rxd" className={certification.headerCta}>{t("Try 12 Days of Robot Experience Design")}</Link>
             </motion.div>
 
             <motion.p

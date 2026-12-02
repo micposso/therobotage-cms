@@ -38,7 +38,7 @@ const corporateTraining = imageAsset('/images/academy/corporate-training.webp', 
 import closingLocal from '../../../../public/images/academy/closing.webp'
 const closing = imageAsset('/images/academy/closing.webp', closingLocal)
 
-const description = 'Professional education in product design for robots and commercial robot deployment. Explore RPDP and RDP at The Robot Age Academy. No robotics engineering background required.'
+const description = 'Professional education in product design for robots and commercial robot deployment. Explore RXDP and RDP at The Robot Age Academy. No robotics engineering background required.'
 const baseMetadata: Metadata = {
   title: 'The Robot Age Academy — Product Design & Robot Deployment', description,
   openGraph: { title: 'The Robot Age Academy — Product Design & Robot Deployment', description, images: [{ url: imageUrl('/images/human.png'), alt: 'The Robot Age Academy' }] },
@@ -72,8 +72,8 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
   const t = (text: string) => uiText(text, locale)
   const href = (url: string) => contentHref(url, locale)
   const images = Object.fromEntries([
-    { key: 'rpdp-feature', alt: 'Product Design for Robots learning experience', src: rpdpFeature },
-    { key: 'rpdp-program', alt: 'Designing human-robot interactions', src: rpdpProgramImage },
+    { key: 'rpdp-feature', alt: 'Robot Experience Design Practitioner learning experience', src: rpdpFeature },
+    { key: 'rxdp-program', alt: 'Designing human-robot interactions', src: rpdpProgramImage },
     { key: 'rdp-program', alt: 'Preparing teams for commercial robot deployment', src: rdpProgram },
     { key: 'design-gap', alt: 'Two students working on a bipedal humanoid robot', src: designGap },
     { key: 'deployment-gap', alt: 'Preparing people and organizations for robotics', src: deploymentGap },
@@ -99,7 +99,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
         </div>
       </PageHero>
 
-      <Certification eyebrow={t('ROBOT WEEK NYC · NOVEMBER 17–22, 2026')} title={t('Introducing Product Design for Robots')}>
+      <Certification eyebrow={t('ROBOT WEEK NYC · NOVEMBER 17–22, 2026')} title={t('Introducing Robot Experience Design Practitioner')}>
         <div className={layout.featureGrid}>
           <div data-parallax className={layout.image}>{images['rpdp-feature']}</div>
           <div className={layout.featureDetails}>
@@ -116,7 +116,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
               ].map(([label, value]) => <div key={label}><dt className={cohort.priceMeta}>{t(label)}</dt><dd className={cohort.priceMain}>{t(value)}</dd></div>)}
             </dl>
             <div id="founding-cohort-list" className={cohort.ctaRow}>
-              <Link href={href('/learn/rpdp#founding-cohort-list')} prefetch={false} className={cohort.cta}>{t('Explore RPDP and join the list')}</Link>
+              <Link href={href('/learn/rxdp#founding-cohort-list')} prefetch={false} className={cohort.cta}>{t('Explore RXDP and join the list')}</Link>
               <p className={cohort.availability}>{t('Be notified when enrollment opens. Joining the list does not reserve a seat.')}</p>
             </div>
           </div>

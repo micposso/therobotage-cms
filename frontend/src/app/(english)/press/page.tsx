@@ -27,7 +27,7 @@ const FACTS = [
   ['Focus', 'Robotics literacy and human-robot experience'],
   ['Audience', 'Designers, product teams, strategists, operations leaders, and educators'],
   ['Based in', 'New York'],
-  ['Professional credentials', 'RPDP — Robot Product Design Practitioner; RDP — Robot Deployment Practitioner'],
+  ['Professional credentials', 'RXDP — Robot Experience Design Practitioner; RDP — Robot Deployment Practitioner'],
   ['Research framework', 'Robot Experience Design (RXD)'],
 ]
 
@@ -48,9 +48,9 @@ const PRESS_LINKS = [
     cta: 'Read the definition',
   },
   {
-    title: 'Product Design for Robots (RPDP)',
+    title: 'Robot Experience Design Practitioner (RXDP)',
     body: 'An eight-week, 36-hour professional program culminating in a Robotics Product Experience Case Study. The first cohort is planned for February 2027.',
-    href: '/learn/rpdp',
+    href: '/learn/rxdp',
     cta: 'View the credential',
   },
   {
@@ -91,7 +91,7 @@ export default function PressPage() {
                   The Robot Age is an independent education and research platform focused on the human side of robotics. It gives designers, product teams, operations leaders, educators, and decision-makers the language and methods to understand what robots can do, evaluate how they behave in real environments, and design what happens when people and robots share a space.
                 </p>
                 <p>
-                  Its work includes Robot Literacy, Live Robot Lab, RPDP and RDP professional education, the Robot Experience Design framework, field research, and reporting on robotics through a practitioner lens. The focus is not how to engineer a robot. It is how to prepare everyone else whose work changes when one arrives.
+                  Its work includes Robot Literacy, Live Robot Lab, RXDP and RDP professional education, the Robot Experience Design framework, field research, and reporting on robotics through a practitioner lens. The focus is not how to engineer a robot. It is how to prepare everyone else whose work changes when one arrives.
                 </p>
               </div>
             </div>

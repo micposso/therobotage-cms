@@ -102,7 +102,7 @@ export default function RxdFreeWorkshopPage() {
               <div className={styles.formCard}>
                 <p className={styles.formEyebrow}>Registration closed</p>
                 <h3 className={styles.formHeading}>This page describes the June 2026 workshop.</h3>
-                <p className={styles.formSubheading}>Explore the Academy for current RPDP and RDP program information, or request a Live Robot Lab for your group.</p>
+                <p className={styles.formSubheading}>Explore the Academy for current RXDP and RDP program information, or request a Live Robot Lab for your group.</p>
                 <p><Link href="/learn#programs">Explore Professional Programs →</Link></p>
                 <p><Link href="/live-robot-lab">Explore Live Robot Lab →</Link></p>
               </div>

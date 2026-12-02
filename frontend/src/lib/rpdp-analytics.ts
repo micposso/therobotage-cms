@@ -8,5 +8,5 @@ type RpdpEvent =
 
 export function trackRpdp(locale: Locale, payload: RpdpEvent) {
   const layer = (window as Window & { dataLayer?: object[] }).dataLayer
-  layer?.push({ page_path: locale === 'es' ? '/es/learn/rpdp' : '/learn/rpdp', language: locale, ...payload })
+  layer?.push({ page_path: locale === 'es' ? '/es/learn/rxdp' : '/learn/rxdp', language: locale, ...payload })
 }
