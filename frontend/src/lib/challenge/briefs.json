@@ -54,31 +54,31 @@
     "tools": "Use a sheet of paper and a coin for the robot. Slide the coin around the shelter sketch to try different waiting spots. In FigJam, use a movable circle and arrows for the same exercise."
   },
   {
-    "title": "Should the robot remember your name?",
+    "title": "When two people speak at once",
     "dimension": "Perceived Presence",
-    "scenario": "You walk up to a tabletop robot to find the pottery class. Another guest is waiting behind you. The robot can give anyone directions. It can also save your first name to greet you on your next visit. In this exercise, staff can see saved names for seven days, then the names are erased.",
-    "question": "Before you share your name, how would you know who could see it later? How would you get directions if you wanted to skip the introduction?",
+    "scenario": "In the lounge of a nursing home, June is telling a tabletop robot about a song she wants to hear. Just as she gets to the title, Ray asks, \"Is this where the music starts at three?\" The robot turns to Ray while its speaker says, \"Go on, June.\" June trails off. Ray starts to repeat his question.",
+    "question": "What would a patient host do in that moment? Design what the robot says, where it looks, and when it turns so June knows she can finish and Ray knows he has been heard.",
     "constraints": [
-      "Explain what is saved, why, who can see it and when it goes away.",
-      "Let the guest skip this step or ask staff to delete the name.",
-      "Make the choice available without speaking."
+      "Work with a head that can turn and a single speaking voice. Both residents can hear everything the robot says.",
+      "Give June room to finish and give Ray a cue he can recognize while he waits.",
+      "Use words, tone, and movement that fit the same host, even when its attention shifts."
     ],
-    "quick": "Write the robot’s invitation in two short sentences.",
-    "exercise": "Sketch the screen a guest sees before entering a name. Give the sketch to someone and ask them to find the pottery class without saving a name. Then ask them to try the save option and explain who can see the name, for how long, and how to remove it sooner. Revise the first part they had to guess.",
+    "quick": "Write one line for the robot. Add a stage direction showing where it faces and whether it turns before, during, or after the line.",
+    "exercise": "Act out the interruption twice. Keep the words the same and change only when the robot turns. After each version, ask each resident: Who did you think the robot was talking to? What kind of host did it seem to be? Use their answers to revise the handoff, then play it through until Ray gets his turn.",
     "robot": "Social robot",
-    "context": "Google explains that a shared smart display can show personal calendar events to anyone nearby when personal results are enabled. At the community center, consider the guest waiting behind you. What could they read or overhear while you make your choice?",
+    "context": "Microsoft Research tested a directions robot that used gaze, gestures, and speech together when several people approached it. Try one detail at the table: say \"Go on, June\" while facing June, then say it while turning away. How does the same invitation feel the second time?",
     "sources": [
       {
-        "label": "Google Assistant Help - personal results on shared displays",
-        "url": "https://support.google.com/assistant/answer/7684543?hl=en"
+        "label": "Microsoft Research - Directions Robot field study",
+        "url": "https://www.microsoft.com/en-us/research/publication/directions-robot-wild-experiences-lessons-learned/"
       }
     ],
-    "preview": "A tabletop robot offers to remember your name. Design the moment when you decide what it can keep.",
+    "preview": "Two residents ask a tabletop robot a question at the same time. Design its next ten seconds so both feel welcome at the table.",
     "artwork": {
       "src": "/images/challenges/2026/day-03-community-center.webp",
       "alt": "An older visitor considers a tabletop social robot at a community center desk."
     },
-    "tools": "Use three index cards for the invitation, the guest’s choice, and the confirmation. Figma frames also work if you want a reader to click through the sequence."
+    "tools": "Use a mug with its handle as the robot's nose and two chairs for June and Ray. Turn the mug as you read the lines aloud."
   },
   {
     "title": "Explain why the show paused",
