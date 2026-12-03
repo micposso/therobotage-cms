@@ -54,26 +54,26 @@
     "tools": "Use a sheet of paper and a coin for the robot. Slide the coin around the shelter sketch to try different waiting spots. In FigJam, use a movable circle and arrows for the same exercise."
   },
   {
-    "title": "Show when a conversation is private",
+    "title": "Should the robot remember your name?",
     "dimension": "Perceived Presence",
-    "scenario": "At a community center, a tabletop robot can remember a name for the next visit. In this exercise, saved names are visible to staff for seven days. Guests can also use it without saving a name.",
-    "question": "What should a guest know before saying their name aloud?",
+    "scenario": "You walk up to a tabletop robot to find the pottery class. Another guest is waiting behind you. The robot can give anyone directions. It can also save your first name to greet you on your next visit. In this exercise, staff can see saved names for seven days, then the names are erased.",
+    "question": "Before you share your name, how would you know who could see it later? How would you get directions if you wanted to skip the introduction?",
     "constraints": [
       "Explain what is saved, why, who can see it and when it goes away.",
       "Let the guest skip this step or ask staff to delete the name.",
       "Make the choice available without speaking."
     ],
     "quick": "Write the robot’s invitation in two short sentences.",
-    "exercise": "Design the first-use prompt, the guest choice and the confirmation after that choice. Have a reader tell you what the next visitor and a staff member could each learn.",
+    "exercise": "Sketch the screen a guest sees before entering a name. Give the sketch to someone and ask them to find the pottery class without saving a name. Then ask them to try the save option and explain who can see the name, for how long, and how to remove it sooner. Revise the first part they had to guess.",
     "robot": "Social robot",
-    "context": "The Moxie support FAQ explains that people sharing one robot share its memory. That makes a useful design question for any shared device: what can the next person learn?",
+    "context": "Google explains that a shared smart display can show personal calendar events to anyone nearby when personal results are enabled. At the community center, consider the guest waiting behind you. What could they read or overhear while you make your choice?",
     "sources": [
       {
-        "label": "Moxie Robots · family support FAQ",
-        "url": "https://moxierobots.com/faq"
+        "label": "Google Assistant Help - personal results on shared displays",
+        "url": "https://support.google.com/assistant/answer/7684543?hl=en"
       }
     ],
-    "preview": "Help a guest choose what a shared robot remembers about them.",
+    "preview": "A tabletop robot offers to remember your name. Design the moment when you decide what it can keep.",
     "artwork": {
       "src": "/images/challenges/2026/day-03-community-center.webp",
       "alt": "An older visitor considers a tabletop social robot at a community center desk."
