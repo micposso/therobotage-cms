@@ -3,7 +3,7 @@ import Link from "next/link";
 import bannerStyles from "./ChallengeBanner.module.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { IBM_Plex_Sans, DM_Serif_Display, Outfit } from "next/font/google";
+import { DM_Serif_Display, Outfit } from "next/font/google";
 import { WaitlistProvider } from "@/context/WaitlistContext";
 import HomepagePopup from "@/components/HomepagePopup/HomepagePopup";
 import CookieBanner from "@/components/CookieBanner/CookieBanner";
@@ -28,9 +28,9 @@ const fairviewSmallCaps = localFont({
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const ibmPlexSans = localFont({
+  src: "../../public/fonts/IBMPlexSans-Variable.ttf",
+  weight: "100 700",
   variable: "--font-body",
   fallback: ["sans-serif"],
   display: "swap",
