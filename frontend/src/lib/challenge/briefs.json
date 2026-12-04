@@ -81,7 +81,7 @@
     "tools": "Use a mug with its handle as the robot's nose and two chairs for June and Ray. Turn the mug as you read the lines aloud."
   },
   {
-    "title": "Explain why the show paused",
+    "title": "The drone show paused. What should the crowd know?",
     "dimension": "Failure Transparency",
     "scenario": "At 6:40 p.m., the sky is empty where the next formation should be. A child asks a steward, \"Is it over?\" The flight crew paused the show to check a warning from one drone. They are still checking what triggered it and have no restart time. The event desk will give an update at 6:50 over the speakers, on the entrance screen and on the event page.",
     "question": "Should the viewing area be connected to the flight desk in real time? Which changes in the swarm should spectators hear about immediately, and which can wait while the crew checks what happened?",
@@ -110,8 +110,8 @@
     ],
     "preview": "The crew sees a warning. The crowd sees an empty sky. Design the signal that reaches people where they are watching.",
     "artwork": {
-      "src": "/images/challenges/2026/day-04-paused-show.webp",
-      "alt": "An event steward speaks to a family at dusk while a group of illuminated drones waits behind a barrier."
+      "src": "/images/challenges/2026/day-04-waterfront-swarm.webp",
+      "alt": "Seen from above, blue-lit drones fly in curved rows over the water while spectators watch from behind a barrier along the shore."
     },
     "tools": "Draw the viewing area on paper and mark the speakers, screens and stewards. Read your update aloud with the sketch covered, then try it with the sound off."
   },
