@@ -83,8 +83,8 @@
   {
     "title": "Explain why the show paused",
     "dimension": "Failure Transparency",
-    "scenario": "A drone show pauses. From the viewing area, the audience can see only an empty sky. Staff have confirmed the pause and have no restart time.",
-    "question": "What can the announcer say now that will still be accurate ten minutes later?",
+    "scenario": "At 6:40 p.m., the sky is empty where the next formation should be. A child asks a steward, \"Is it over?\" The flight crew paused the show to check a warning from one drone. They are still checking what triggered it and have no restart time. The event desk will give an update at 6:50 over the speakers, on the entrance screen and on the event page.",
+    "question": "What can you tell the family about the pause that will help them decide whether to wait?",
     "constraints": [
       "Distinguish confirmed facts from open questions.",
       "Name the source of the next update.",
@@ -105,7 +105,7 @@
       "src": "/images/challenges/2026/day-04-paused-show.webp",
       "alt": "An event steward speaks to a family at dusk while a group of illuminated drones waits behind a barrier."
     },
-    "tools": "Use a notes app or a notebook for the announcement and its caption. Read the announcement aloud to hear how it sounds to someone in the crowd."
+    "tools": "Try this announcement aloud: “The crew paused the show to check a drone warning. Restart time is unknown. At 6:50, the event desk updates you here and online.”"
   },
   {
     "title": "Let a guest decline recording",
