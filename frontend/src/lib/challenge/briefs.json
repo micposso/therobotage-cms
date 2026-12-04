@@ -84,28 +84,36 @@
     "title": "Explain why the show paused",
     "dimension": "Failure Transparency",
     "scenario": "At 6:40 p.m., the sky is empty where the next formation should be. A child asks a steward, \"Is it over?\" The flight crew paused the show to check a warning from one drone. They are still checking what triggered it and have no restart time. The event desk will give an update at 6:50 over the speakers, on the entrance screen and on the event page.",
-    "question": "What can you tell the family about the pause that will help them decide whether to wait?",
+    "question": "Should the viewing area be connected to the flight desk in real time? Which changes in the swarm should spectators hear about immediately, and which can wait while the crew checks what happened?",
     "constraints": [
-      "Distinguish confirmed facts from open questions.",
-      "Name the source of the next update.",
-      "Give people a readable version of the announcement."
+      "Give people a way to tell a planned blackout, a confirmed pause and a warning that requires action apart, even if they arrive halfway through the show.",
+      "For the pause, say what the crew knows, what remains uncertain and when the event desk will speak again. If staff issue an urgent instruction, make clear who needs to act and what they should do.",
+      "Reach the family at the barrier and someone at the back who misses the announcement. Make the message available without a phone or the ability to distinguish colors."
     ],
-    "quick": "Write a pause announcement in 25 words or fewer.",
-    "exercise": "Draft an announcement, its caption and a follow-up for a continuing delay. Give the audience a place to get an update if they leave the viewing area.",
+    "quick": "Write the 6:40 pause update in 25 words or fewer. Pick one place at the venue where someone who missed it can find the current status.",
+    "exercise": "Sketch the path from a warning at the flight desk to a message at the barrier and another at the back of the crowd. Mark who confirms each message. Try two versions: at 6:50 the pause continues, or event control issues an urgent instruction for one viewing area. Give each version to someone who missed the first update. Can they tell whether it applies to them, what to do now and where to check again?",
     "robot": "Drone swarm",
-    "context": "During a March 2026 display rehearsal near the London Eye, several drones fell into the Thames. The UK investigation recorded no injuries. During a live interruption, an audience may have much less information than an investigator has later.",
+    "context": "During a 2026 rehearsal near the London Eye, several drones lost positioning accuracy and fell into the Thames. Investigators established what happened afterward. A spectator looking at the formation could hardly make that diagnosis in the moment. At a public show in Orlando in 2024, a falling drone seriously injured a child. UK event-safety guidance calls for organizers to plan how staff will reach the public and test their communications before the event. In this fictional challenge, what should reach the family as soon as the crew pauses the show?",
     "sources": [
       {
         "label": "UK Air Accidents Investigation Branch · London Eye Pier report",
         "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-skymagic-x245-uas-registration-n-slash-a"
+      },
+      {
+        "label": "US National Transportation Safety Board - Orlando operations factual report",
+        "url": "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DCA25LA065+Operations+Factual+Report-Rel+%281%29-Rel.pdf&ID=20912278"
+      },
+      {
+        "label": "UK Health and Safety Executive - planning for incidents and emergencies",
+        "url": "https://www.hse.gov.uk/Event-Safety/incidents-and-emergencies.htm"
       }
     ],
-    "preview": "Write a drone-show update for an audience waiting to hear what happens next.",
+    "preview": "The crew sees a warning. The crowd sees an empty sky. Design the signal that reaches people where they are watching.",
     "artwork": {
       "src": "/images/challenges/2026/day-04-paused-show.webp",
       "alt": "An event steward speaks to a family at dusk while a group of illuminated drones waits behind a barrier."
     },
-    "tools": "Try this announcement aloud: “The crew paused the show to check a drone warning. Restart time is unknown. At 6:50, the event desk updates you here and online.”"
+    "tools": "Draw the viewing area on paper and mark the speakers, screens and stewards. Read your update aloud with the sketch covered, then try it with the sound off."
   },
   {
     "title": "Let a guest decline recording",
