@@ -1,3 +1,7 @@
+# Railway deployment
+
+- Preview website changes locally and share the preview with the user. Wait for their approval after review before pushing to a Railway deployment branch or deploying directly.
+
 # Website image storage
 
 - Store all new or replacement website images in the existing Cloudflare R2 bucket. This includes images generated during development.

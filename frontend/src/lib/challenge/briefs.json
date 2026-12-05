@@ -116,17 +116,17 @@
     "tools": "Draw the viewing area on paper and mark the speakers, screens and stewards. Read your update aloud with the sketch covered, then try it with the sound off."
   },
   {
-    "title": "Let a guest decline recording",
+    "title": "Who gets to press record?",
     "dimension": "Interaction Fit",
-    "scenario": "A home robot offers to record a family story. In this exercise, microphones stay off until everyone agrees. A visitor wants to join the conversation without being recorded.",
-    "question": "How can the visitor decline even though someone else owns the robot?",
+    "scenario": "At Sunday dinner, Ana asks her home robot to save the story of how her parents met. Her cousin Lee wants to hear the ending, but would rather keep dinner off the record. The robot is waiting for an answer. Its microphones are off. Only Ana has the companion app.",
+    "question": "What choice can Lee make from the table, and how will everyone know it is safe to carry on talking?",
     "constraints": [
-      "Provide a physical or nonspoken choice.",
-      "Keep recording off after a refusal.",
-      "Give the owner and the visitor the same visible confirmation, without identifying who declined."
+      "Give each person a private, nonspoken way to choose without the owner’s phone.",
+      "Keep the microphones off unless everyone actively agrees. Treat silence as an unanswered invitation.",
+      "Show the same recording status to the whole table. Keep individual choices private, including when the host asks again."
     ],
-    "quick": "Write the confirmation both people should receive.",
-    "exercise": "Storyboard the invitation, refusal and return to an ordinary conversation. Ask a reader whether any audio was kept and what would be needed to start a new recording.",
+    "quick": "Write the message the robot shows everyone after Lee declines. In 15 words or fewer, tell the table what happened to the audio and whether they can keep talking.",
+    "exercise": "Sketch three moments at the table. Show how the robot invites a choice, how Lee responds and what Ana sees afterward. Hand the sketch to someone playing Ana and ask whether any audio was saved and whose answer they can infer. Now have Ana press record again. Draw what happens before a microphone can turn on.",
     "robot": "Home service robot",
     "context": "In a 2023 complaint concerning Alexa-enabled devices, the FTC and DOJ alleged that some requested deletions of children’s recordings were incomplete. A recording indicator and a promise about stored data answer different questions.",
     "sources": [
@@ -135,12 +135,12 @@
         "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-Complaint-%28Dkt.1%29.pdf"
       }
     ],
-    "preview": "Give everyone in the room a way to decline audio recording.",
+    "preview": "A host wants to save a family story. Design a way for a guest to keep the conversation off the record.",
     "artwork": {
       "src": "/images/challenges/2026/day-05-family-story.webp",
       "alt": "A visitor raises her hand toward a home robot during a family conversation."
     },
-    "tools": "Use sticky notes or FigJam for the storyboard. Give each person a speech bubble so a reader can follow the invitation and the refusal."
+    "tools": "Use folded slips of paper for private choices and an index card for the shared display. Try a round where one person leaves their slip blank."
   },
   {
     "title": "Help a bystander reach the operator",

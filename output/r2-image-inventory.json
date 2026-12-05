@@ -1,7 +1,7 @@
 {
   "published": true,
-  "count": 299,
-  "bytes": 88533510,
+  "count": 314,
+  "bytes": 94366767,
   "assets": {
     "/brand/instructor.png": {
       "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/brand/instructor.4400bfbd66cbf98c.png",
@@ -98,6 +98,90 @@
       "key": "website/images/academy/rpdp-storyboard.69824aa7be32646e.webp",
       "bytes": 124664,
       "sha256": "69824aa7be32646e3c2535c80cfb9c0510015f883ca9fd47992ab67aa390263a"
+    },
+    "/images/challenges/2026/day-01-library.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-01-library.43db52fa33af015a.webp",
+      "key": "website/images/challenges/2026/day-01-library.43db52fa33af015a.webp",
+      "bytes": 234124,
+      "sha256": "43db52fa33af015a4dafd4150c4aaaf95fd431ae019ec3585e76db971db94e7d"
+    },
+    "/images/challenges/2026/day-02-bus-stop.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-02-bus-stop.f71a3cc3a9fea6bf.webp",
+      "key": "website/images/challenges/2026/day-02-bus-stop.f71a3cc3a9fea6bf.webp",
+      "bytes": 195796,
+      "sha256": "f71a3cc3a9fea6bf6f12ba5285c8e54d1df2bba6014222e401f832a507b9cb6a"
+    },
+    "/images/challenges/2026/day-03-community-center.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-03-community-center.fa99713dee1b26d4.webp",
+      "key": "website/images/challenges/2026/day-03-community-center.fa99713dee1b26d4.webp",
+      "bytes": 127600,
+      "sha256": "fa99713dee1b26d411434c0f4c09f8c2657b1b8e3177205641cb69b7b86ff1f3"
+    },
+    "/images/challenges/2026/day-03-music-lounge.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-03-music-lounge.d01d217fbe08d51d.webp",
+      "key": "website/images/challenges/2026/day-03-music-lounge.d01d217fbe08d51d.webp",
+      "bytes": 236738,
+      "sha256": "d01d217fbe08d51dffcfbcfd23886764c31bf57fc1a13b1e8dc673160a25a938"
+    },
+    "/images/challenges/2026/day-04-paused-show.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-04-paused-show.263bb7110fd90dc2.webp",
+      "key": "website/images/challenges/2026/day-04-paused-show.263bb7110fd90dc2.webp",
+      "bytes": 133062,
+      "sha256": "263bb7110fd90dc2a44a8700ac192699d80374e97a87919e6ddd538253468f17"
+    },
+    "/images/challenges/2026/day-04-waterfront-swarm.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-04-waterfront-swarm.9661bbb9c5f0616f.webp",
+      "key": "website/images/challenges/2026/day-04-waterfront-swarm.9661bbb9c5f0616f.webp",
+      "bytes": 209904,
+      "sha256": "9661bbb9c5f0616f6304142d8b58fd20293066192658af6138190a9ac9a6999d"
+    },
+    "/images/challenges/2026/day-05-family-story.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-05-family-story.bc38230f12f9dcd7.webp",
+      "key": "website/images/challenges/2026/day-05-family-story.bc38230f12f9dcd7.webp",
+      "bytes": 143204,
+      "sha256": "bc38230f12f9dcd71494b2b9ba736b127286cbf4037126d3eea8a5da13c5ce6e"
+    },
+    "/images/challenges/2026/day-06-bystander.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-06-bystander.60f1468878e7339e.webp",
+      "key": "website/images/challenges/2026/day-06-bystander.60f1468878e7339e.webp",
+      "bytes": 254222,
+      "sha256": "60f1468878e7339eef709a91cee56ef957f267c812c186e360204895e511e00a"
+    },
+    "/images/challenges/2026/day-07-park-gate.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-07-park-gate.f2c671329cff61a9.webp",
+      "key": "website/images/challenges/2026/day-07-park-gate.f2c671329cff61a9.webp",
+      "bytes": 229396,
+      "sha256": "f2c671329cff61a9a7ff99b1499f3fa9dec947c77304394baa825c8b1e9130b7"
+    },
+    "/images/challenges/2026/day-08-crossing.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-08-crossing.8a2b532d303e4492.webp",
+      "key": "website/images/challenges/2026/day-08-crossing.8a2b532d303e4492.webp",
+      "bytes": 177516,
+      "sha256": "8a2b532d303e44924140940bda4a6f17611b9a08b0d6781a33a2a60ef6079a89"
+    },
+    "/images/challenges/2026/day-09-companion.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-09-companion.52b8ae396619abcd.webp",
+      "key": "website/images/challenges/2026/day-09-companion.52b8ae396619abcd.webp",
+      "bytes": 136326,
+      "sha256": "52b8ae396619abcd6fa503b897bca3bb69387fbbd4cd0a9b678b9d18849293b4"
+    },
+    "/images/challenges/2026/day-10-workcell.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-10-workcell.e74f6eb965d5b582.webp",
+      "key": "website/images/challenges/2026/day-10-workcell.e74f6eb965d5b582.webp",
+      "bytes": 147936,
+      "sha256": "e74f6eb965d5b582478ca60f07b1cfb311984511c4785216949d7071869c34fa"
+    },
+    "/images/challenges/2026/day-11-museum.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-11-museum.e0a22dd54e49972b.webp",
+      "key": "website/images/challenges/2026/day-11-museum.e0a22dd54e49972b.webp",
+      "bytes": 115072,
+      "sha256": "e0a22dd54e49972b643138aab1d83977deebdedea7ff1de355eff67cc11e0fa2"
+    },
+    "/images/challenges/2026/day-12-pool-cleaner.webp": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/challenges/2026/day-12-pool-cleaner.e55bf9951e8d3fd4.webp",
+      "key": "website/images/challenges/2026/day-12-pool-cleaner.e55bf9951e8d3fd4.webp",
+      "bytes": 161390,
+      "sha256": "e55bf9951e8d3fd438c8fd653f065b58feca8bf1a252dee9322b1fdeda258618"
     },
     "/images/enterprise/enterprise-academy-hero.webp": {
       "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/enterprise/enterprise-academy-hero.c86f307c8a17bf28.webp",
@@ -620,6 +704,12 @@
       "key": "website/images/news/runway-video-models-teach-robots-thumb.d61cb3611f6379d1.png",
       "bytes": 1984961,
       "sha256": "d61cb3611f6379d14f7c0795114ddd8172565f440fc83312e76849cd2bb13d12"
+    },
+    "/images/news/serve-robot-curb-ramp.png": {
+      "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/news/serve-robot-curb-ramp.0e2bc8255739b4f0.png",
+      "key": "website/images/news/serve-robot-curb-ramp.0e2bc8255739b4f0.png",
+      "bytes": 3330971,
+      "sha256": "0e2bc8255739b4f01bc7a311533a3d2d918e2f952f9f30c4d187d540eb49d25b"
     },
     "/images/news/shenzhen-robot-fight-league-benchmark-header.jpg": {
       "url": "https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/website/images/news/shenzhen-robot-fight-league-benchmark-header.d1fc0ba6f246b5ef.jpg",

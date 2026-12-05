@@ -180,6 +180,12 @@
     "expiresAt": null
   },
   {
+    "id": "news/serve-robots-should-leave-the-ramp-clear.md",
+    "route": "/news/serve-robots-should-leave-the-ramp-clear",
+    "sourceHash": "d073ec29cdf564fce2a1b97ad3feb430942c11b86820c4483c368f8f1ce80555",
+    "expiresAt": null
+  },
+  {
     "id": "news/shenzhen-robot-fight-league-benchmark.md",
     "route": "/news/shenzhen-robot-fight-league-benchmark",
     "sourceHash": "f91ac72bd9bcb4bbf3c79ccfc4bbd4627e504817343afa232b289e033e319b1a",
@@ -294,40 +300,10 @@
     "expiresAt": "2026-12-08T00:00:00.000Z"
   },
   {
-    "id": "jobs/marketing-manager-dfw-zipline.md",
-    "route": "/jobs/marketing-manager-dfw-zipline",
-    "sourceHash": "dafcd6d51477bd34000138d36d37e3d9d98fabb8684d23b75f717769f66b428d",
-    "expiresAt": "2026-12-02T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/marketing-manager-phoenix-zipline.md",
-    "route": "/jobs/marketing-manager-phoenix-zipline",
-    "sourceHash": "2fded3d2e79adcd9b12a6fe3f88617b1ea7cdf3ec43b460fa6fa76537e039d71",
-    "expiresAt": "2026-12-02T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/marketing-operations-manager-contract-skydio.md",
-    "route": "/jobs/marketing-operations-manager-contract-skydio",
-    "sourceHash": "3edd65f88c5d253caf9d7c8ca95fcc0b22fc5511be760f151ac5ba4c65c2d684",
-    "expiresAt": "2026-12-04T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/perception-engineer-multimodal-embodied-ai-shield-ai.md",
-    "route": "/jobs/perception-engineer-multimodal-embodied-ai-shield-ai",
-    "sourceHash": "9624470448c5b44fa7f6c9314fdf4941cc60926abe026fac722e434641706c58",
-    "expiresAt": "2026-12-02T00:00:00.000Z"
-  },
-  {
     "id": "jobs/principal-program-manager-customer-success-agility.md",
     "route": "/jobs/principal-program-manager-customer-success-agility",
     "sourceHash": "d892cf35c4845f33c288d9d024e162380d35245e4a47aeb21e4c8225e96b49d5",
     "expiresAt": "2026-12-05T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/principal-technical-program-manager-mma-shield-ai.md",
-    "route": "/jobs/principal-technical-program-manager-mma-shield-ai",
-    "sourceHash": "29c690ef4895de770f87ec185003a16175cdaf3bb9579d11e19c1d6842a994e6",
-    "expiresAt": "2026-12-01T00:00:00.000Z"
   },
   {
     "id": "jobs/product-manager-cabin-intelligence-applied-intuition.md",
@@ -340,18 +316,6 @@
     "route": "/jobs/product-manager-tech-go-ai-technology-development-team-amazon-robotics",
     "sourceHash": "b557b76637f1e4fd6bbaa65753044093899c56bde2a91b1d7a59e4800c5869a0",
     "expiresAt": "2026-12-06T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/program-manager-dfr-new-jersey-skydio.md",
-    "route": "/jobs/program-manager-dfr-new-jersey-skydio",
-    "sourceHash": "1eb6f17c2aead03a0dd8d1c1fada25a14885967dbce53458f77a5ee121160b3b",
-    "expiresAt": "2026-12-04T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/program-manager-fms-shield-ai.md",
-    "route": "/jobs/program-manager-fms-shield-ai",
-    "sourceHash": "080bd1985827478d2ea0927426473ffd9f042a89985330fdb0d6bd9c9eab9e25",
-    "expiresAt": "2026-12-02T00:00:00.000Z"
   },
   {
     "id": "jobs/senior-applied-scientist-foundation-model-amazon-robotics.md",
@@ -378,12 +342,6 @@
     "expiresAt": "2026-12-05T00:00:00.000Z"
   },
   {
-    "id": "jobs/senior-program-manager-compliance-reporting-nuro.md",
-    "route": "/jobs/senior-program-manager-compliance-reporting-nuro",
-    "sourceHash": "1e183668243057cd809e1dc49d3b9e46fb10e48d7f9b19f8129415201c12bf2c",
-    "expiresAt": "2026-12-01T00:00:00.000Z"
-  },
-  {
     "id": "jobs/senior-staff-data-scientist-robotics-agility.md",
     "route": "/jobs/senior-staff-data-scientist-robotics-agility",
     "sourceHash": "50bf2fd8e95d3fa75abd1f9fbb03ec8835b9b7515e86de44e339d392147f20af",
@@ -402,28 +360,10 @@
     "expiresAt": "2026-12-08T00:00:00.000Z"
   },
   {
-    "id": "jobs/sr-deployment-program-manager-robotics-collaborative-robotics.md",
-    "route": "/jobs/sr-deployment-program-manager-robotics-collaborative-robotics",
-    "sourceHash": "3d349d656803286eaf8503ddb6ab388d0fcd437ca11ed7ff7f0eed180177114d",
-    "expiresAt": "2026-12-04T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/staff-hardware-technical-program-manager-agility.md",
-    "route": "/jobs/staff-hardware-technical-program-manager-agility",
-    "sourceHash": "de3db657b03d36d68abf5b05c4bf818ec72c774185351398d47c30e601f382b6",
-    "expiresAt": "2026-12-01T00:00:00.000Z"
-  },
-  {
     "id": "jobs/staff-lead-machine-learning-engineer-behavior-planning-nuro.md",
     "route": "/jobs/staff-lead-machine-learning-engineer-behavior-planning-nuro",
     "sourceHash": "fb6a12045f4ce6a1166e38338571e6fb72b16465513e0c79a2820ff7b60e78c6",
     "expiresAt": "2026-12-08T00:00:00.000Z"
-  },
-  {
-    "id": "jobs/technical-lead-manager-risk-aware-planning-nuro.md",
-    "route": "/jobs/technical-lead-manager-risk-aware-planning-nuro",
-    "sourceHash": "c29f8c1d75ffa2f5b4f233c99665dcffa8da3c4850c25853f35f094399334fe8",
-    "expiresAt": "2026-12-01T00:00:00.000Z"
   },
   {
     "id": "jobs/technical-program-manager-trust-and-safety-zipline.md",
