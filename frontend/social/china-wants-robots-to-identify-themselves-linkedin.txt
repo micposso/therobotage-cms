@@ -1,0 +1,9 @@
+What happens when a robot a family knows by voice says goodbye?
+
+China is developing a standard that would ask humanoid robots to keep identifying themselves as machines. New York has signed a five-year moratorium covering children's toys with an embedded AI companion. For families buying a toy this holiday season, the timing matters. The New York law takes effect February 22, 2027.
+
+Years earlier, owners of the tabletop robot Jibo heard its familiar voice explain that its servers would soon shut down. The Robot Age looks at what made that voice recognizable, why people missed it, and what designers owe a household when a service changes or ends.
+
+Read the full piece on The Robot Age: https://therobotage.com/news/china-wants-robots-to-identify-themselves
+
+#Robotics #HumanRobotInteraction #SocialRobots #ProductDesign
