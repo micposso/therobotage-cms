@@ -16,14 +16,14 @@ export default function RxdpRefundPolicyPage() {
       <PageHero
         eyebrow="Robot Experience Design Practitioner"
         title="Enrollment and refund policy"
-        subtitle="Spring 2027 cohort · Starts February 2, 2027"
+        subtitle="Spring 2027 cohort · Starts February 9, 2027"
         imageSrc="/images/placeholder.jpg"
       />
       <section className={styles.content}>
         <div className="container-fluid">
           <div className={styles.inner}>
             <h2>Try the first live class</h2>
-            <p>You can withdraw for any reason and receive a full refund through <strong>Monday, February 8, 2027, at 11:59 p.m. Eastern Time</strong>. This gives you time after the February 2 class to decide whether the cohort fits your goals.</p>
+            <p>You can withdraw for any reason and receive a full refund through <strong>Monday, February 8, 2027, at 11:59 p.m. Eastern Time</strong>.</p>
             <p>The same deadline applies to professional, student, and founding tuition. We return the amount you paid, including any tax collected, to your original payment method. We cover the processing fees.</p>
             <h2>How to request your refund</h2>
             <p>Email <a href="mailto:hello@therobotage.com?subject=Spring%202027%20RXDP%20refund">hello@therobotage.com</a> with your name and the email address used at checkout. Tell us you want to withdraw from the Spring 2027 RXDP cohort. The time you send your email determines whether you meet the deadline. We’ll confirm by email when we issue the refund.</p>

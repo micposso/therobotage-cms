@@ -111,9 +111,8 @@ export default function SiteDocument({
             <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PNSS5LF8" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} />
           </noscript>
         )}
-        <Link className={bannerStyles.banner} href="/challenges/12-days-of-rxd/2026" lang="en">
-          <span aria-hidden="true">❄️</span>
-          Explore the Robot Experience Design Advent Challenge <span aria-hidden="true">→</span>
+        <Link className={bannerStyles.banner} href="/learn/rxdp#founding-cohort-list" lang="en">
+          RXDP starts February 9 · View tuition and enrollment <span aria-hidden="true">→</span>
         </Link>
         <LanguageProvider locale={locale} available={getAvailableTranslations()}>
           <WaitlistProvider>{children}</WaitlistProvider>

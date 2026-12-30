@@ -104,7 +104,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
           <div data-parallax className={layout.image}>{images['rpdp-feature']}</div>
           <div className={layout.featureDetails}>
           <div className={cohort.ctaRow}>
-            <p className={cohort.body}>{t('Start date')}: {t(rpdpProgram.startLabel)}</p>
+            <p className={cohort.body}>{t('Start date')}: {t(rpdpProgram.startLabel)}<br />{t(rpdpProgram.classTime)}<br />{t(rpdpProgram.calendar)}</p>
             <p className={cohort.body}>{t(academyPrograms[0].overview)}</p>
           </div>
           <div className={cohort.right}>
@@ -116,7 +116,7 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
               ].map(([label, value]) => <div key={label}><dt className={cohort.priceMeta}>{t(label)}</dt><dd className={cohort.priceMain}>{t(value)}</dd></div>)}
             </dl>
             <div id="founding-cohort-list" className={cohort.ctaRow}>
-              <Link href={href('/learn/rxdp#founding-cohort-list')} prefetch={false} className={cohort.cta}>{t('Explore the RXDP program')}</Link>
+              <Link href={href('/learn/rxdp#founding-cohort-list')} prefetch={false} className={cohort.cta}>{t('View tuition and enrollment')}</Link>
               <p className={cohort.availability}>{t('View tuition and current enrollment options.')}</p>
             </div>
           </div>

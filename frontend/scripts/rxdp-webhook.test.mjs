@@ -26,7 +26,7 @@ test('signed paid checkout persists before email, retries failed delivery and ig
     resend: { Resend: class { emails = { send: (mail, options) => {
       assert.ok(rows.has('cs_example'))
       assert.equal(options.idempotencyKey, 'rxdp-registration/cs_example')
-      assert.match(mail.html, /February 2, 2027/)
+      assert.match(mail.html, /February 9, 2027/)
       assert.match(mail.html, /Proof of enrollment/)
       return ++attempts === 1 ? { error: true } : { data: { id: 'ok' } }
     } } } },

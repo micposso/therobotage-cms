@@ -7,6 +7,8 @@
 
 .heroDetails > p { margin-bottom: var(--space-6); }
 
+.heroActions { margin-bottom: var(--space-6); }
+
 .badges {
   list-style: none;
   padding: 0;
@@ -52,7 +54,7 @@
   scroll-margin-top: calc(var(--nav-height) + var(--space-4));
 }
 
-.signup form { gap: var(--space-3); }
+.signup form { gap: var(--space-2); }
 .signup::-webkit-scrollbar { width: 8px; }
 .signup::-webkit-scrollbar-track { background: var(--color-primary); }
 .signup::-webkit-scrollbar-thumb {
@@ -72,19 +74,21 @@
 .signup form button { margin-top: 0; padding-inline: var(--space-4); }
 .promotion { color: var(--color-accent); font-weight: 600; margin: var(--space-3) 0 0; }
 
-.prices {
-  flex-direction: row;
+.pitch { margin: var(--space-3) 0; line-height: 1.45; }
+.signup .prices {
+  display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: var(--space-3);
-  padding-block: var(--space-3);
+  flex-wrap: wrap;
+  margin: var(--space-3) 0;
 }
-
-.signup .prices { margin-bottom: var(--space-1); }
-.prices + .formNote { margin-top: 0; }
-.prices dd { margin-bottom: 0; }
-.prices strong, .standardPrice { color: var(--color-accent); }
-.formNote { margin: var(--space-3) 0; color: var(--color-text-muted); }
+.prices dd { margin: 0; font-size: var(--text-lg); line-height: 1.25; }
+.prices strong { color: var(--color-accent); }
+.offerDetails { border-top: 1px solid var(--color-border-strong); padding-top: var(--space-3); margin-top: var(--space-3); }
+.offerDetails summary { cursor: pointer; font-weight: 600; }
+.offerDetails p { margin: var(--space-3) 0; }
+.offerDetails a { text-decoration: underline; overflow-wrap: anywhere; }
+.formNote { line-height: 1.4; margin: var(--space-2) 0; color: var(--color-text-muted); }
 .formNote:last-child { margin-bottom: 0; }
 
 .content > section:first-child { padding-top: 0; border-top: 0; }

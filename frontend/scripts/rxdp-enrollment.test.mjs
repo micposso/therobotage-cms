@@ -8,7 +8,7 @@ const settings = {
   RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_PROFESSIONAL_LINK_ID: 'plink_pro', RXDP_STRIPE_STUDENT_LINK_ID: 'plink_stu',
   NEXT_PUBLIC_SUPABASE_URL: 'https://example.org', SUPABASE_SERVICE_ROLE_KEY: 'fixture', RESEND_API_KEY: 'fixture', EMAIL_FROM_RESEARCH: 'academy@example.org',
   RXDP_ENROLLMENT_STATE: 'paid', RXDP_CHECKOUT_READY: 'true',
-  RXDP_CONFIRMED_SCHEDULE: 'confirmed schedule', RXDP_TOOL_REQUIREMENTS_AND_COSTS: 'published costs',
+  RXDP_DEPOSIT_AND_BALANCE_TERMS: 'payment details', RXDP_ACCESSIBILITY_OPTIONS: 'alternatives', RXDP_TOOL_REQUIREMENTS_AND_COSTS: 'published costs',
   RXDP_TERMS_REFUND_URL: 'https://example.org/terms',
   RXDP_STRIPE_PROFESSIONAL_URL: 'https://buy.stripe.com/abc123',
   RXDP_STRIPE_STUDENT_URL: 'https://buy.stripe.com/def456',
@@ -41,7 +41,7 @@ test('explicit closure, verified capacity, and timezone-aware cutoff close check
   assert.equal(rxdpEnrollment({ ...settings, RXDP_ENROLLMENT_CUTOFF: '2027-01-01T12:00' }, launch).state, 'interest')
 })
 test('founding offer ends at New York midnight, with the published tuition and compatible source routes', () => {
-  const end = Date.parse('2026-12-01T00:00:00-05:00')
+  const end = Date.parse('2026-12-05T00:00:00-05:00')
   assert.equal(isRpdpPromotionActive(end - 1), true)
   assert.equal(isRpdpPromotionActive(end), false)
   assert.equal(rpdpPrices.professional - rpdpFoundingPrices.professional, 10000)

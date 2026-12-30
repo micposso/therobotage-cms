@@ -45,8 +45,8 @@ export async function POST(request: Request) {
   const sender = process.env.EMAIL_FROM_RESEARCH
   if (!sender || !process.env.RESEND_API_KEY) return new Response(null, { status: 503 })
   const sent = await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: sender, to: email, subject: 'Your RXDP registration — February 2, 2027',
-    html: emailHtml(`<h1>Your RXDP registration</h1><p>We received your payment for Robot Experience Design Practitioner. Your live online cohort starts <strong>${rpdpProgram.startLabel}</strong>.</p>
+    from: sender, to: email, subject: `Your RXDP registration — ${rpdpProgram.startLabel}`,
+    html: emailHtml(`<h1>Your RXDP registration</h1><p>We received your payment for Robot Experience Design Practitioner. Your live online cohort starts <strong>${rpdpProgram.startLabel}</strong>.</p><p>${rpdpProgram.classTime} · ${rpdpProgram.calendar}</p>
       ${audience === 'student' ? '<p>Proof of enrollment is required for student tuition.</p>' : ''}
       <p><a href="https://therobotage.com/learn/rxdp">View the course and curriculum</a></p>`),
   }, { idempotencyKey: `rxdp-registration/${session.id}` })

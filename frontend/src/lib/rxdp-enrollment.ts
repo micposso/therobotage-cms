@@ -1,7 +1,8 @@
 /** Evaluate only on the server. Return the public information appropriate to the current state. */
 export type Enrollment = { state: 'interest' | 'closed' } | {
   state: 'paid'
-  schedule: string
+  paymentDetails: string
+  accessibility: string
   requirements: string
   terms: string
   cutoff: number | null
@@ -30,11 +31,12 @@ export function rxdpEnrollment(env: Settings, now = Date.now()): Enrollment {
   if (env.RXDP_ENROLLMENT_STATE === 'closed' || env.RXDP_CAPACITY_REACHED === 'true') return { state: 'closed' }
   if (rawCutoff && (!/(Z|[+-]\d\d:\d\d)$/.test(rawCutoff) || !Number.isFinite(cutoff))) return { state: 'interest' }
   if (cutoff !== null && now >= cutoff) return { state: 'closed' }
-  const schedule = env.RXDP_CONFIRMED_SCHEDULE?.trim()
+  const paymentDetails = env.RXDP_DEPOSIT_AND_BALANCE_TERMS?.trim()
+  const accessibility = env.RXDP_ACCESSIBILITY_OPTIONS?.trim()
   const requirements = env.RXDP_TOOL_REQUIREMENTS_AND_COSTS?.trim()
   const terms = httpsUrl(env.RXDP_TERMS_REFUND_URL)
   if (env.RXDP_ENROLLMENT_STATE !== 'paid' || env.RXDP_CHECKOUT_READY !== 'true' || now < launch ||
-    !schedule || !requirements || !terms) return { state: 'interest' }
+    !paymentDetails || !accessibility || !requirements || !terms) return { state: 'interest' }
   const stripeReady = env.RXDP_STRIPE_MODE !== 'test' && env.RXDP_STRIPE_WEBHOOK_SECRET?.startsWith('whsec_') &&
     env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.RESEND_API_KEY && env.EMAIL_FROM_RESEARCH &&
     env.RXDP_STRIPE_PROFESSIONAL_LINK_ID !== env.RXDP_STRIPE_STUDENT_LINK_ID
@@ -45,5 +47,5 @@ export function rxdpEnrollment(env: Settings, now = Date.now()): Enrollment {
     paypal: providerUrl(env['RXDP_PAYPAL_' + audience.toUpperCase() + '_URL'], 'paypal'),
   })).filter(tier => tier.stripe || tier.paypal)
   if (!tiers.length) return { state: 'interest' }
-  return { state: 'paid', schedule, requirements, terms: terms.href, cutoff, tiers }
+  return { state: 'paid', paymentDetails, accessibility, requirements, terms: terms.href, cutoff, tiers }
 }

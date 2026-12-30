@@ -104,7 +104,7 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
   const t = (text: string) => uiText(text, locale)
   const href = (path: string) => contentHref(path, locale)
   const enrollment = rxdpEnrollment(process.env)
-  const schedule = enrollment.state === 'paid' ? enrollment.schedule : t(rpdpProgram.startLabel)
+  const schedule = [t(rpdpProgram.classTime), t(rpdpProgram.calendar)].join(' · ')
   const intlLocale = locale === 'es' ? 'es-US' : 'en-US'
   const percent = new Intl.NumberFormat(intlLocale, { style: 'percent' })
   const weeklyTime = t('One {live}-hour live session and about {independent} hours of independent work each week.')
@@ -144,16 +144,16 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
         images={heroImages} backgroundSlides={{ firstSlideAlt: t(bannerAlt) }}
         imageWrapClassName={`${certification.trackImage} ${styles.heroImage}`}>
         <div className={styles.heroDetails}>
-          <p className={credential.overviewText}>{t(copy.differentiator)}</p>
+          <p className={credential.overviewText}>{t(rpdpProgram.classTime)}</p>
           <p className={credential.overviewText}><strong>{t(copy.outcome)}</strong></p>
-          <ul className={`${credential.pills} ${styles.badges}`}>
-            {[`${rpdpProgram.weeks} weeks`, `${rpdpLearningHours} hours`, program.format, 'Low-code', 'No prior robotics programming required', 'Assessed portfolio project'].map(item =>
-              <li key={item} className={credential.pill}>{t(item)}</li>)}
-          </ul>
-          <div className={certification.courseCardBottom}>
+          <div className={`${certification.courseCardBottom} ${styles.heroActions}`}>
             <RpdpSignupLink locale={locale} placement="hero" />
             <a className={certification.headerCta} href="#curriculum">{t('Explore the curriculum')}</a>
           </div>
+          <ul className={`${credential.pills} ${styles.badges}`}>
+            {[`${rpdpProgram.weeks} weeks`, `${rpdpLearningHours} hours`, program.format, 'No coding experience required', 'No robot purchase required'].map(item =>
+              <li key={item} className={credential.pill}>{t(item)}</li>)}
+          </ul>
         </div>
       </PageHero>
 
@@ -161,7 +161,14 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
         <RpdpOfferPanel locale={locale} source={href(route)} query={query} />
 
         <div className={styles.content}>
-          <Section title={t('Why learn robot experience design?')} id="why-robotics-now">
+          <Section id="instructor-example" title={t('Should I wait or walk past the robot?')}
+            intro={t('Michael Posso designed this resort concept for the Unitree Go2 Pro as a teaching example. It has not been deployed for a client.')}
+            image={<Image src="/images/robots/unitree-go2-pro/field-04.jpg" alt={t("Unitree Go2 Pro standing on a rock surrounded by water")} width={3840} height={3266}
+              className={styles.sectionPhoto} loading="lazy" sizes={sectionPhotoSizes} />}>
+            <FeatureGrid items={copy.example} locale={locale} />
+          </Section>
+          <Section title={t('The wider robotics market')} id="why-robotics-now"
+            intro={t('These figures cover robotics investment, production and hiring across many roles. They do not measure demand for RXD specialists.')}>
             <div className={`${policy.overview} ${styles.curriculumHours}`}>
               {([
                 ['U.S. robotics and physical AI companies listed on the Robotics Map in November 2026', '281+', 'https://roboticsmap.ai/country/united-states'],
@@ -173,8 +180,7 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
                 <dd><AnimatedMetric value={t(value)} locale={locale} /></dd>
               </dl>)}
             </div>
-            <div className={styles.marketCopy}>{copy.description.map(text =>
-              <p key={text} className={credential.overviewText}>{t(text)}</p>)}</div>
+
           </Section>
           <Section title={t(copy.audienceTitle)} headingList={<TextList items={copy.audienceRoles} locale={locale} />}>
             <p className={credential.overviewText}>{t(copy.experience)}</p>
@@ -254,10 +260,6 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
               </div>
             </section>
           </Section>
-          <Section id="instructor-example" title={t('Office Delivery Robot: Designing an Understandable Handoff and Recovery.')}
-            intro={t('Instructor-created example — illustrative, not student work')}>
-            <FeatureGrid items={copy.example} locale={locale} />
-          </Section>
           <Section id="tools-and-technology" title={t('Tools and technology')} intro={[t(copy.prototype), t(copy.simulator)]}>
             <FeatureGrid items={copy.tools} locale={locale} />
           </Section>
@@ -281,13 +283,18 @@ export default function RpdpPage({ locale, query, active }: { locale: Locale; qu
             <TextList items={copy.completion} locale={locale} />
             <p className={credential.overviewText}>{t(copy.disclaimer)}</p>
           </Section>
+          <Section title={t('Inside the Live Robot Lab')} intro={t('Watch a robot demonstration from TheRobotAge’s teaching program.')}>
+            <video controls playsInline preload="none" style={{ width: '100%' }} aria-label="Live Robot Lab demonstration"
+              src="https://pub-93a78e4e984347e295330026d04baaaa.r2.dev/videos/robotlivelab/RobotLiveLab.mp4" />
+            <Link href={href('/live-robot-lab')}>{t('Explore the Live Robot Lab')}</Link>
+          </Section>
           <AboutInstructor profile={copy.instructor} compact>
             <Link href={href(michaelBioPath)} className={certification.headerCta}>{t('Read Michael’s full bio')}</Link>
             <a href={michaelLinkedIn} className={certification.headerCta}>{t('Michael on LinkedIn')}</a>
           </AboutInstructor>
           <Section id="faq" title={t('Frequently asked questions')}>
             {([
-              ...copy.faq.map(([question, answer]) => [question, question === 'What schedule should I plan for?' && enrollment.state === 'paid' ? schedule : t(answer)] as const),
+              ...copy.faq.map(([question, answer]) => [question, question === 'What schedule should I plan for?' ? schedule : t(answer)] as const),
               ['What does joining the founding list secure?', <RpdpOfferFaqCopy key="offer" locale={locale} part="answer" />],
             ] as const).map(([question, answer]) => <details key={question} className={`${styles.module} ${styles.faq}`}>
               <summary><span className={credential.moduleTitle}>{question === 'What does joining the founding list secure?'

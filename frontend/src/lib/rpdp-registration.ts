@@ -1,6 +1,6 @@
 export const rpdpCampaign = {
   startsAt: '2026-11-23T00:00:00-05:00',
-  endsBefore: '2026-12-01T05:00:00Z',
+  endsBefore: '2026-12-05T05:00:00Z',
   timeZone: 'America/New_York',
   invitationDays: 7,
   foundingOfferId: 'rpdp-2027-02-founding-v2',

@@ -1,6 +1,6 @@
 export const rpdpCopy = {
-  title: "Apply your UX and product skills to robot experience design.",
-  intro: "An eight-week, low-code program for designers, researchers, product professionals, and engineers exploring robotics. Use TheRobotAge RXD Framework to define, prototype, and evaluate how robots communicate, share space, and recover from mistakes.",
+  title: "Take your UX and product skills into robotics.",
+  intro: "Build a portfolio case study that shows how you design, test and improve a robot’s behavior around people.",
   audienceTitle: 'Who should enroll?',
   audienceRoles: [
     "UX designers",
@@ -22,7 +22,7 @@ export const rpdpCopy = {
     ],
   },
   feedback: 'Michael Posso teaches the live sessions, provides three asynchronous individual milestone reviews around Weeks {weeks}, and assesses the final project in Week {final}.',
-  delivery: 'The confirmed schedule and participation requirements will be provided before paid enrollment.',
+  delivery: "Michael leads the Isaac Sim demonstrations. Software costs, device requirements and accessibility options will be shared before payment.",
   skillsTitle: 'What you will learn',
   skillsIntro: "Start with the user problem, task and environment. Use the six dimensions of TheRobotAge RXD Framework to ask discovery questions, choose behaviors, prototype alternatives, observe interpretations and revise the design.",
   skills: [
@@ -138,8 +138,7 @@ export const rpdpCopy = {
     'Clearly distinguish simulated behavior from observed findings.',
     'One resubmission is permitted within 14 days of receiving final assessment feedback.',
   ],
-  differentiator: "Learn to account for cultural context, language, social expectations, and individual preferences when designing robot behavior.",
-  outcome: "Build a reviewed robot experience design case study for your portfolio.",
+  outcome: "Get three individual reviews from Michael Posso and a final project assessment.",
   description: [
     "Apply your UX, research, product management, or engineering experience to designing how people interact with robots.",
     "In this eight-week, low-code program, you will use TheRobotAge RXD Framework to define, prototype, and evaluate a robot experience for a specific task, environment, and group of users. Combine product thinking, interaction design, and human-robot interaction to determine what a robot should do, how it should communicate, and when a person should take over.",
@@ -221,37 +220,16 @@ export const rpdpCopy = {
     ]
   ],
   example: [
-    [
-      "Task",
-      "Deliver a small package from reception to a meeting room on one floor."
-    ],
-    [
-      "Initial interaction",
-      "An arrival cue and voice message prompt the recipient to take the package."
-    ],
-    [
-      "Failure",
-      "A cart blocks the route. The robot stops but gives an unclear explanation."
-    ],
-    [
-      "Cultural and contextual questions",
-      "May the robot interrupt? Which language and form of address does the recipient prefer? Is it appropriate to announce a name, and where should the robot wait?"
-    ],
-    [
-      "Proposed revision",
-      "Pair clear status text and an icon with contextual voice. Offer a help path and explain how the delivery can resume."
-    ],
-    [
-      "Evaluation plan",
-      "Ask intended users what is happening, what they would do and what they expect next. Document their interpretations and revise the handoff after testing."
-    ]
+    ["Wait", "A guest rounds a blind corner on a narrow resort path. The Go2 Pro pauses and a nearby sign asks the guest to wait while the robot moves into a passing bay."],
+    ["Pass", "Once the robot stops in the bay, the sign shows an open path and a voice says, “Please go ahead.”"],
+    ["Get help", "If the path stays blocked, the sign offers a call to resort staff. Test the sequence with sound off and ask guests what they would do at each step."]
   ],
   careerIntro: "These pathways illustrate how existing professional skills transfer to robotics. Individual roles have their own experience and technical requirements.",
   assessmentNote: "Interaction and inclusive design assesses your culturally informed behavior choice, its evidence and the individual override. Prototype and evaluation assesses how you investigated interpretation, documented limitations and revised that choice.",
   faq: [
     [
       "What schedule should I plan for?",
-      "This live online cohort starts February 2, 2027. Review the confirmed session dates and participation requirements before paying."
+      "Eight live classes meet Tuesdays, 7:30–10 p.m. ET, starting February 9, 2027."
     ],
     [
       "Who qualifies for student tuition?",

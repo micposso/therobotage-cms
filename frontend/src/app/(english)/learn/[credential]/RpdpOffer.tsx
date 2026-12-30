@@ -17,7 +17,9 @@ import styles from './RpdpPage.module.css'
 const Checkout = createContext<Enrollment>({ state: 'interest' })
 const OfferActive = createContext(false)
 const foundingLabel = 'Join the list for founding tuition'
-const generalLabel = 'Join the February Cohort List'
+const generalLabel = 'Request enrollment details'
+const foundingTerms = 'Registered by December 4, 2026 at 11:59 p.m. ET? Your founding rate lasts seven days after your complete invitation arrives, subject to availability. If your December 1–4 confirmation shows standard tuition, email hello@therobotage.com before paying.'
+const seats = '16 seats total · 11 paid and 5 fellowship seats'
 export const rpdpSignup = 'founding-cohort-list'
 
 function subscribeToOfferClock(update: () => void, cutoff?: number | null) {
@@ -53,10 +55,9 @@ export function RpdpOfferState({ active, enrollment, children }: { active: boole
 }
 
 export function RpdpSignupLink({ locale, placement }: { locale: Locale; placement: 'hero' | 'mobile' }) {
-  const active = useContext(OfferActive)
   const { state } = useContext(Checkout)
   return <a className={cohort.cta} href={`#${rpdpSignup}`} data-rpdp-cta={placement}>
-    {uiText(state === 'closed' ? 'Enrollment closed' : state === 'paid' ? 'Enroll in the February 2 cohort' : active ? foundingLabel : generalLabel, locale)}
+    {uiText(state === 'closed' ? 'Enrollment closed' : state === 'paid' ? 'Reserve a paid seat · February 9' : generalLabel, locale)}
   </a>
 }
 
@@ -65,36 +66,49 @@ export function RpdpOfferPanel({ locale, source, query }: { locale: Locale; sour
   const t = (text: string) => uiText(text, locale)
   const enrollment = useContext(Checkout)
   const label = active ? foundingLabel : generalLabel
-  const title = enrollment.state === 'paid' ? 'Enroll in the February 2 cohort' : enrollment.state === 'closed' ? 'Enrollment closed' : label
+  const title = enrollment.state === 'paid' ? 'Reserve a paid seat · February 9' : enrollment.state === 'closed' ? 'Enrollment closed' : 'February 9, 2027 cohort'
 
   return <aside id={rpdpSignup} tabIndex={-1} aria-labelledby="rpdp-signup-title" className={styles.signup}>
     <h2 id="rpdp-signup-title" className={certification.courseTitle}>{t(title)}</h2>
-    <p className={styles.formNote}>{enrollment.state === 'paid' ? enrollment.schedule : <>{t('Start date')} · {t(rpdpProgram.startLabel)}</>}</p>
-    <dl className={`${cohort.pricing} ${styles.prices}`}>
+    <p className={styles.pitch}>{t('One portfolio case study. Three individual reviews with Michael Posso.')}</p>
+    <p className={styles.formNote}>{t('8 Tuesdays · 7:30–10 p.m. ET')}</p>
+    <dl className={styles.prices}>
       {rpdpAudiences.map(audience => <div key={audience}>
-        <dt><strong>{t(audience === 'professional' ? 'Professional' : 'Student')}{audience === 'student' && '*'}</strong></dt>
-        <dd className={cohort.priceMeta}>{t('Standard tuition')} <strong>{formatRpdpTuition(rpdpPrices[audience], locale)}</strong></dd>
-        <dd className={cohort.priceMeta}>{t('Founding community rate')} {formatRpdpTuition(rpdpFoundingPrices[audience], locale)}</dd>
+        <dt>{t(audience === 'professional' ? 'Professional' : 'Student')}</dt>
+        <dd><strong>{formatRpdpTuition(rpdpPrices[audience], locale)}</strong></dd>
       </div>)}
     </dl>
+    {enrollment.state === 'interest' && <p className={styles.formNote}>{t('Get details by email. No charge or seat reservation.')}</p>}
+    {enrollment.state === 'paid' && <p>{t(rpdpProgram.calendar)}</p>}
     {enrollment.state === 'paid' && <>
+      <p>{enrollment.paymentDetails}</p>
       <p>{enrollment.requirements}</p>
+      <p>{enrollment.accessibility}</p>
       <p><a href={enrollment.terms}>{t('Enrollment terms and refund policy')}</a></p>
       <p>{t('Public checkout uses standard tuition. Eligible participants receive private enrollment instructions.')}</p>
       {enrollment.tiers.map(({ audience, stripe, paypal }) => <div key={audience}>
         <h3>{t(audience === 'student' ? 'Student' : 'Professional')}</h3>
-        {stripe && <p><a className={cohort.cta} href={stripe}>{t('Enroll in the February 2 cohort')} · {t(audience === 'student' ? 'Student' : 'Professional')} · Stripe</a></p>}
-        {paypal && <p><a className={cohort.cta} href={paypal}>{t('Enroll in the February 2 cohort')} · {t(audience === 'student' ? 'Student' : 'Professional')} · PayPal</a></p>}
+        {stripe && <p><a className={cohort.cta} href={stripe}>{t('Reserve a paid seat · February 9')} · {t(audience === 'student' ? 'Student' : 'Professional')} · Stripe</a></p>}
+        {paypal && <p><a className={cohort.cta} href={paypal}>{t('Reserve a paid seat · February 9')} · {t(audience === 'student' ? 'Student' : 'Professional')} · PayPal</a></p>}
       </div>)}
       <details><summary>{t('Optional project permission')}</summary><AccessForm interest="project_followup" source={source} locale={locale} buttonLabel="Save permission" /></details>
     </>}
     {(enrollment.state === 'interest' || (enrollment.state === 'paid' && (active || enrollment.tiers.length < rpdpAudiences.length))) && <AccessForm locale={locale} interest="rpdp" buttonLabel={label} rpdp={{ source, query }} />}
-    <p className={`${styles.formNote} ${styles.enrollmentFootnote}`}>* {t('Proof of enrollment required.')}</p>
-    <p className={styles.formNote}>{t('Community rates are for career-panel registrants, expressed-interest contacts, RXD-paper downloaders and eligible founding-list members. Discounts cannot be combined.')}</p>
-    {active && <p className={styles.formNote}>{t('People who join by November 30, 2026 at 11:59 p.m. New York time preserve the founding rate for seven days after receiving a complete enrollment invitation, subject to capacity.')}</p>}
-    <p className={styles.formNote}>{t('Selected career-panel participants who demonstrated interest may receive a separate fellowship invitation.')}</p>
-    {enrollment.state !== 'closed' && <p className={styles.formNote}>{t(rpdpNoSeat)}</p>}
-    {enrollment.state === 'closed' && <p>{t('Enrollment for this live cohort is closed.')}</p>}
+    <details className={styles.offerDetails}>
+      <summary>{t('Class dates and refund policy')}</summary>
+      <p>{t(rpdpProgram.calendar)}</p>
+      {enrollment.state === 'interest' && <p>{t('Deposit and balance deadlines will be confirmed before payment.')}</p>}
+      <a href="/learn/rxdp/refund-policy">{t('Full refund through February 8, 2027 at 11:59 p.m. ET. Read the terms.')}</a>
+    </details>
+    <details className={styles.offerDetails}>
+      <summary>{t('Discounts and fellowships')}</summary>
+      <p>{t('Student tuition requires proof of enrollment.')}</p>
+      <p>{t('Founding community rate')} · {t('Professional')} {formatRpdpTuition(rpdpFoundingPrices.professional, locale)} · {t('Student')} {formatRpdpTuition(rpdpFoundingPrices.student, locale)}</p>
+      <p>{t('Community rates are for career-panel registrants, expressed-interest contacts, RXD-paper downloaders and eligible founding-list members. Discounts cannot be combined.')}</p>
+      <p>{t(foundingTerms)}</p>
+      <p>{t(seats)}</p>
+      <p>{t('Selected career-panel participants may receive a fellowship invitation. Email us for updates on how to apply.')} <a href="mailto:hello@therobotage.com?subject=RXDP%20fellowship">hello@therobotage.com</a></p>
+    </details>
   </aside>
 }
 
@@ -103,13 +117,13 @@ export function RpdpOfferFaqCopy({ locale, part }: { locale: Locale; part: 'ques
   const t = (text: string) => uiText(text, locale)
   if (part === 'question') return t(enrollment.state === 'closed' ? 'Is enrollment closed?' : enrollment.state === 'paid'
     ? 'How do I enroll and when does the cohort meet?' : 'Is enrollment open, and what does joining the list secure?')
-  return <><p>{enrollment.state === 'paid' ? enrollment.schedule : t(enrollment.state === 'closed'
-    ? 'Enrollment for this live cohort is closed.' : 'Interest registration is open. The cohort starts February 2, 2027. Session times will be shared before paid enrollment.')}</p>
+  return <><p>{enrollment.state === 'paid' ? t(rpdpProgram.calendar) : t(enrollment.state === 'closed'
+    ? 'Enrollment for this live cohort is closed.' : 'Request enrollment details to get instructions by email when paid registration opens.')}</p>
     {enrollment.state === 'paid' && <p>{t('Public checkout uses standard tuition. Eligible participants receive private enrollment instructions.')}</p>}
-    <p>{t('People who join by November 30, 2026 at 11:59 p.m. New York time preserve the founding rate for seven days after receiving a complete enrollment invitation, subject to capacity.')}</p>
+    <p>{t(foundingTerms)}</p>
+    <p>{t('Email hello@therobotage.com by February 8, 2027 at 11:59 p.m. ET for a full refund. Fellowship application details are pending. Contact us for updates or to discuss accessibility needs before paying.')}</p>
     <p>{t(rpdpNoSeat)}</p>
-    <p>{t('Paid cohort: maximum {capacity} participants, with up to {places} student-rate places. Includes {reviews} individual milestone reviews and final project assessment.')
-      .replace('{capacity}', String(rpdpProgram.capacity)).replace('{places}', String(rpdpProgram.studentPlaces)).replace('{reviews}', String(rpdpProgram.milestoneWeeks.length))}</p></>
+    <p>{t(seats)}</p></>
 }
 
 export function RxdpCommunity({ locale, source }: { locale: Locale; source: string }) {

@@ -41,9 +41,9 @@ test('RXDP founding pricing and eligibility follow the New York campaign dates',
   for (const [time, eligible] of [
     ['2026-11-23T04:59:59.999Z', false],
     ['2026-11-23T05:00:00.000Z', true],
-    ['2026-12-01T04:59:59.999Z', true],
-    ['2026-12-01T05:00:00.000Z', false],
-    ['2026-12-01T05:00:00.001Z', false],
+    ['2026-12-05T04:59:59.999Z', true],
+    ['2026-12-05T05:00:00.000Z', false],
+    ['2026-12-05T05:00:00.001Z', false],
   ]) assert.equal(isRpdpPromotionActive(Date.parse(time)), eligible, time)
 })
 
@@ -88,7 +88,7 @@ test('RXDP storage derives prices from the validated audience and ignores browse
   assert.equal(call.name, 'record_academy_interest_offer')
   assert.equal(call.args.p_founding_tuition_minor, 19_900)
   assert.equal(call.args.p_standard_tuition_minor, 25_000)
-  assert.equal(call.args.p_ends_before, '2026-12-01T05:00:00Z')
+  assert.equal(call.args.p_ends_before, '2026-12-05T05:00:00Z')
   assert.equal(call.args.p_email, 'mock@example.org')
   assert.equal(call.args.p_marketing_consent, false)
   assert.deepEqual(call.args.p_utm, { utm_source: 'mock' })
