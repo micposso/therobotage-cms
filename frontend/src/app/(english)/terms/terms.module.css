@@ -44,3 +44,17 @@
   color: var(--color-accent);
   border-color: var(--color-accent);
 }
+
+.anchor {
+  scroll-margin-top: calc(var(--nav-height) + 5rem);
+}
+
+.inner h3.anchor {
+  --text-heading: var(--text-subheading);
+  margin-block: var(--space-8) var(--space-4);
+}
+
+.inner .anchor ~ p strong {
+  font-weight: 700;
+  color: var(--color-text);
+}
