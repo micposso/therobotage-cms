@@ -7,9 +7,10 @@ import { testModule } from './test-module.mjs'
 
 test('signed paid checkout persists before email, retries failed delivery and ignores repeats', async () => {
   const route = await readFile(new URL('../src/app/api/stripe/rxdp/route.ts', import.meta.url), 'utf8')
-  const env = { RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_PROFESSIONAL_LINK_ID: 'plink_pro',
+  const env = { RXDP_STRIPE_DEPOSIT_LINK_ID: 'plink_deposit', RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_PROFESSIONAL_LINK_ID: 'plink_pro',
     RXDP_STRIPE_STUDENT_LINK_ID: 'plink_stu', EMAIL_FROM_RESEARCH: 'academy@example.org', RESEND_API_KEY: 'fixture' }
   const rows = new Map()
+  let selected
   let attempts = 0
   const table = {
     async upsert(row, options) {
@@ -22,8 +23,13 @@ test('signed paid checkout persists before email, retries failed delivery and ig
   }
   const modules = {
     stripe: Stripe,
-    '@supabase/supabase-js': { createClient: () => ({ from: () => table }) },
+    '@supabase/supabase-js': { createClient: () => ({ from: name => { selected = name; return table } }) },
     resend: { Resend: class { emails = { send: (mail, options) => {
+      if (selected === 'rxdp_deposits') {
+        assert.match(mail.html, /not yet fully paid/)
+        assert.match(mail.html, /February 5, 2027/)
+        return { data: { id: 'deposit' } }
+      }
       assert.ok(rows.has('cs_example'))
       assert.equal(options.idempotencyKey, 'rxdp-registration/cs_example')
       assert.match(mail.html, /February 9, 2027/)
@@ -58,4 +64,13 @@ test('signed paid checkout persists before email, retries failed delivery and ig
   assert.equal(attempts, 2)
   assert.equal(rows.size, 1)
   assert.equal(rows.get('cs_example').email, 'student@example.org')
+  const deposit = { id: 'cs_deposit', payment_link: 'plink_deposit', amount_total: 5000 }
+  assert.equal(await post({ ...deposit, amount_total: 49900 }), 422)
+  assert.equal(await post({ ...deposit, payment_status: 'unpaid' }), 204)
+  assert.equal(rows.size, 1)
+  assert.equal(await post(deposit), 204)
+  assert.equal(selected, 'rxdp_deposits')
+  assert.equal(await post(deposit), 204)
+  assert.equal(rows.size, 2)
+  assert.equal(rows.get('cs_deposit').audience, undefined)
 })

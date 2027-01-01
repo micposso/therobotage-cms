@@ -76,14 +76,13 @@
 
 .pitch { margin: var(--space-3) 0; line-height: 1.45; }
 .signup .prices {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
   margin: var(--space-3) 0;
 }
-.prices dd { margin: 0; font-size: var(--text-lg); line-height: 1.25; }
-.prices strong { color: var(--color-accent); }
+.prices dd { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.prices strong { color: var(--color-text); }
 .offerDetails { border-top: 1px solid var(--color-border-strong); padding-top: var(--space-3); margin-top: var(--space-3); }
 .offerDetails summary { cursor: pointer; font-weight: 600; }
 .offerDetails p { margin: var(--space-3) 0; }
@@ -93,6 +92,7 @@
 
 .content > section:first-child { padding-top: 0; border-top: 0; }
 .content > section > :last-child { margin-bottom: 0; }
+.page .introText { font-size: var(--text-md) !important; }
 .content :where(p, li, dd) { line-height: var(--leading-body); }
 .content p:not(:last-child) { margin-bottom: var(--space-4); }
 .module .weekLabel {
@@ -184,7 +184,24 @@
 .faq summary { grid-template-columns: minmax(0, 1fr) auto; }
 .module summary:hover { background: var(--color-border); }
 .moduleBody { padding: 0 var(--space-2) var(--space-4); }
-.moduleBody dl { display: grid; gap: var(--space-3); margin: 0; }
+.moduleBody dl { display: grid; gap: var(--space-4); margin: 0; }
+.module[data-rpdp-week] dt {
+  font-family: var(--font-display);
+  font-size: var(--text-subheading);
+  font-weight: 400;
+  color: var(--color-tertiary);
+  line-height: var(--leading-heading);
+  margin-bottom: var(--space-1);
+}
+.module[data-rpdp-week] dt::before {
+  content: '';
+  display: inline-block;
+  width: .3em;
+  height: .3em;
+  margin-inline-end: var(--space-2);
+  vertical-align: middle;
+  background: currentColor;
+}
 .moduleBody dd { margin: 0; }
 
 .assessmentRow {
@@ -284,4 +301,45 @@
 
 @media (max-width: 767px) {
   .sectionColumns { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}
+
+.reserve { display: grid; justify-items: start; gap: var(--space-2); font-size: var(--text-sm); line-height: 1.5; max-width: 42rem; }
+.reserve :is(button, a[data-rpdp-cta]) { background: var(--color-secondary); padding-inline: 1rem; white-space: normal; text-align: center; }
+.reserve button:disabled { border: none; cursor: not-allowed; }
+.reserve a:not([data-rpdp-cta], .curriculumCta), .signup a:not([data-rpdp-cta]) { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.signup p { margin-block: var(--space-3); line-height: 1.5; }
+.signup summary { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.signup, .signup p { font-size: .9375rem; line-height: 1.4; }
+.reserve a[data-rpdp-cta]:hover { background: var(--color-accent); }
+.heroActions .reserve {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: var(--space-3);
+}
+.heroActions .reserve > span {
+  grid-column: 1 / -1;
+}
+.heroActions .reserve > :is(button, a[data-rpdp-cta], .curriculumCta) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  padding-inline: var(--space-2);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.content .marketNote {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.heroActions .curriculumCta {
+  background: var(--color-fourth);
+  color: var(--color-text);
+  text-align: center;
+}
+.heroActions .curriculumCta:hover {
+  background: color-mix(in srgb, var(--color-fourth) 85%, var(--color-white));
 }

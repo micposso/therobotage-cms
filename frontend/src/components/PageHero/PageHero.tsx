@@ -12,6 +12,7 @@ interface PageHeroProps {
   title: ReactNode
   belowTitle?: ReactNode
   subtitle: string
+  subtitleClassName?: string
   imageSrc?: string
   images?: string[]
   firstSlideContent?: ReactNode
@@ -31,6 +32,7 @@ export default function PageHero({
   title,
   belowTitle,
   subtitle,
+  subtitleClassName,
   imageSrc,
   images,
   firstSlideContent,
@@ -72,7 +74,7 @@ export default function PageHero({
               <span className={styles.colorSquare} aria-hidden="true" />
             </h1>
             {belowTitle}
-            <p className={styles.subtitle}>{subtitle}</p>
+            <p className={[styles.subtitle, subtitleClassName].filter(Boolean).join(' ')}>{subtitle}</p>
             {children}
           </div>
           {!compact && <div className={styles.imageCol}>

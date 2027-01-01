@@ -1,5 +1,5 @@
 export const rpdpCopy = {
-  title: "Take your UX and product skills into robotics.",
+  title: "Bring your design and product skills into the physical world.",
   intro: "Build a portfolio case study that shows how you design, test and improve a robot’s behavior around people.",
   audienceTitle: 'Who should enroll?',
   audienceRoles: [
@@ -138,7 +138,6 @@ export const rpdpCopy = {
     'Clearly distinguish simulated behavior from observed findings.',
     'One resubmission is permitted within 14 days of receiving final assessment feedback.',
   ],
-  outcome: "Get three individual reviews from Michael Posso and a final project assessment.",
   description: [
     "Apply your UX, research, product management, or engineering experience to designing how people interact with robots.",
     "In this eight-week, low-code program, you will use TheRobotAge RXD Framework to define, prototype, and evaluate a robot experience for a specific task, environment, and group of users. Combine product thinking, interaction design, and human-robot interaction to determine what a robot should do, how it should communicate, and when a person should take over.",
@@ -219,11 +218,6 @@ export const rpdpCopy = {
       "/logos/robotage.png"
     ]
   ],
-  example: [
-    ["Wait", "A guest rounds a blind corner on a narrow resort path. The Go2 Pro pauses and a nearby sign asks the guest to wait while the robot moves into a passing bay."],
-    ["Pass", "Once the robot stops in the bay, the sign shows an open path and a voice says, “Please go ahead.”"],
-    ["Get help", "If the path stays blocked, the sign offers a call to resort staff. Test the sequence with sound off and ask guests what they would do at each step."]
-  ],
   careerIntro: "These pathways illustrate how existing professional skills transfer to robotics. Individual roles have their own experience and technical requirements.",
   assessmentNote: "Interaction and inclusive design assesses your culturally informed behavior choice, its evidence and the individual override. Prototype and evaluation assesses how you investigated interpretation, documented limitations and revised that choice.",
   faq: [
@@ -232,8 +226,12 @@ export const rpdpCopy = {
       "Eight live classes meet Tuesdays, 7:30–10 p.m. ET, starting February 9, 2027."
     ],
     [
+      "How does the $50 deposit work?",
+      "The $50 deposit reserves a paid seat and counts toward tuition. After verifying your deposit and eligibility, TheRobotAge sends a separate Stripe invoice. Standard professional tuition is $499 USD ($449 remaining). Eligible student tuition is $250 USD ($200 remaining). Pay the balance by February 5, 2027 to complete enrollment. There is no automatic second charge. We honor eligible existing founding offers after manual verification."
+    ],
+    [
       "Who qualifies for student tuition?",
-      "Student tuition requires proof of enrollment. Standard student tuition is USD 250. Eligible founding students pay USD 199."
+      "Student tuition requires verified enrollment. Selecting Student at checkout does not confirm eligibility. For questions, email hello@therobotage.com before paying."
     ],
     [
       "What does RXDP stand for?",
@@ -269,3 +267,5 @@ export const rpdpCopy = {
     ]
   ],
 } as const
+
+export const refunds = 'All payments are refundable through February 5, 2027 at 11:59 p.m. ET. From February 6–8, we refund tuition paid beyond the $50 deposit. Once the program begins February 9, voluntary withdrawals are generally nonrefundable, except where required by law or approved under exceptional circumstances. If TheRobotAge cancels, we refund all payments. Email hello@therobotage.com to request a refund.'

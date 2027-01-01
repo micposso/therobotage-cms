@@ -1,39 +1,33 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { rxdpEnrollment } from '../src/lib/rxdp-enrollment.ts'
+import { createHash } from 'node:crypto'
+import { demoRsvp, rxdpEnrollment } from '../src/lib/rxdp-enrollment.ts'
 import { isRpdpPromotionActive, rpdpPrices, rpdpFoundingPrices, rpdpSources } from '../src/lib/rpdp-registration.ts'
 
 const launch = Date.parse('2026-11-30T00:00:00-05:00')
 const settings = {
-  RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_PROFESSIONAL_LINK_ID: 'plink_pro', RXDP_STRIPE_STUDENT_LINK_ID: 'plink_stu',
+  RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_DEPOSIT_LINK_ID: 'plink_deposit', RXDP_STRIPE_MODE: 'live',
   NEXT_PUBLIC_SUPABASE_URL: 'https://example.org', SUPABASE_SERVICE_ROLE_KEY: 'fixture', RESEND_API_KEY: 'fixture', EMAIL_FROM_RESEARCH: 'academy@example.org',
   RXDP_ENROLLMENT_STATE: 'paid', RXDP_CHECKOUT_READY: 'true',
-  RXDP_DEPOSIT_AND_BALANCE_TERMS: 'payment details', RXDP_ACCESSIBILITY_OPTIONS: 'alternatives', RXDP_TOOL_REQUIREMENTS_AND_COSTS: 'published costs',
-  RXDP_TERMS_REFUND_URL: 'https://example.org/terms',
-  RXDP_STRIPE_PROFESSIONAL_URL: 'https://buy.stripe.com/abc123',
-  RXDP_STRIPE_STUDENT_URL: 'https://buy.stripe.com/def456',
+  RXDP_ACCESSIBILITY_OPTIONS: 'alternatives', RXDP_TOOL_REQUIREMENTS_AND_COSTS: 'published costs',
+  RXDP_DEPOSIT_URL: 'https://buy.stripe.com/' + 'a'.repeat(23),
 }
-test('interest is the default and incomplete checkout stays inactive', () => {
-  assert.equal(rxdpEnrollment({}, launch).state, 'interest')
-  assert.equal(rxdpEnrollment(settings, launch - 1).state, 'interest')
-  for (const key of Object.keys(settings).filter(key => !key.startsWith('RXDP_STRIPE_')))
-    assert.equal(rxdpEnrollment({ ...settings, [key]: '' }, launch).state, 'interest', key)
-  for (const value of ['https:buy.stripe.com/abc', 'https://buy.stripe.com.evil.org/q', 'http://buy.stripe.com/link', 'https://buy.stripe.com/test_abc', 'https://secret@buy.stripe.com/x', 'https://buy.stripe.com/link?prefilled_promo_code=private'])
-    assert.equal(rxdpEnrollment({ ...settings, RXDP_STRIPE_STUDENT_URL: value, RXDP_STRIPE_PROFESSIONAL_URL: '' }, launch).state, 'interest')
+const digest = value => createHash('sha256').update(value).digest('hex')
+settings.RXDP_DEPOSIT_VERIFIED_SHA256 = digest(settings.RXDP_DEPOSIT_URL)
+test('one reviewed deposit destination, no fallback to legacy tiers', () => {
+  assert.equal(rxdpEnrollment(settings).deposit, settings.RXDP_DEPOSIT_URL)
+  for (const key of Object.keys(settings))
+    assert.equal(rxdpEnrollment({ ...settings, [key]: '' }).state, 'interest', key)
+  for (const value of ['https://buy.stripe.com/test_abc', 'https://buy.stripe.com/fake', settings.RXDP_DEPOSIT_URL + '?code=abc', 'https://example.org/checkout']) {
+    assert.equal(rxdpEnrollment({ ...settings, RXDP_DEPOSIT_URL: value, RXDP_DEPOSIT_VERIFIED_SHA256: digest(value) }).state, 'interest')
+  }
 })
-test('paid enrollment exposes only validated provider links for the matching tier', () => {
-  const paypal = 'https://www.paypal.com/ncp/payment/EXAMPLE'
-  const paid = rxdpEnrollment({ ...settings, RXDP_PAYPAL_STUDENT_URL: paypal }, launch)
-  assert.equal(paid.state, 'paid')
-  assert.deepEqual(paid.tiers, [
-    { audience: 'professional', stripe: settings.RXDP_STRIPE_PROFESSIONAL_URL, paypal: undefined },
-    { audience: 'student', stripe: settings.RXDP_STRIPE_STUDENT_URL, paypal },
-  ])
-  const invalidOptional = rxdpEnrollment({ ...settings, RXDP_PAYPAL_STUDENT_URL: 'https://example.com/pay' }, launch)
-  assert.equal(invalidOptional.state, 'paid')
-  assert.equal(invalidOptional.tiers[1].paypal, undefined)
-  const professionalOnly = rxdpEnrollment({ ...settings, RXDP_STRIPE_STUDENT_URL: '' }, launch)
-  assert.deepEqual(professionalOnly.tiers.map(tier => tier.audience), ['professional'])
+test('RSVP approval is bound to the exact non-Stripe URL', () => {
+  const url = 'https://therobotage.com/demo'
+  const check = value => demoRsvp({ RXDP_DEMO_RSVP_URL: value, RXDP_DEMO_RSVP_VERIFIED_SHA256: digest(value) })
+  assert.equal(check(url), url)
+  assert.equal(check(settings.RXDP_DEPOSIT_URL), undefined)
+  assert.equal(demoRsvp({ RXDP_DEMO_RSVP_URL: url }), undefined)
 })
 test('explicit closure, verified capacity, and timezone-aware cutoff close checkout', () => {
   for (const config of [{ RXDP_ENROLLMENT_STATE: 'closed' }, { RXDP_CAPACITY_REACHED: 'true' }, { RXDP_ENROLLMENT_CUTOFF: new Date(launch).toISOString() }])

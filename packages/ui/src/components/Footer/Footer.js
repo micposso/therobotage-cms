@@ -43,7 +43,7 @@ const SOCIAL_LINKS = [
   },
 ]
 
-export default function Footer({ baseUrl = '', translate = (text) => text, resolveHref = (href) => href }) {
+export default function Footer({ baseUrl = '', signInNewTab = false, translate = (text) => text, resolveHref = (href) => href }) {
   const year = new Date().getFullYear()
 
   return (
@@ -68,7 +68,7 @@ export default function Footer({ baseUrl = '', translate = (text) => text, resol
               {NAV_LINKS.map(({ label, href }) => (
                 <a key={label} href={resolveHref(`${baseUrl}${href}`)} className={styles.navLink}>{translate(label)}</a>
               ))}
-              <a href="https://learn.therobotage.com/signin" className={styles.navLink}>{translate('Sign in')}</a>
+              <a href="https://learn.therobotage.com/signin" target={signInNewTab ? '_blank' : undefined} rel={signInNewTab ? 'noopener noreferrer' : undefined} className={styles.navLink}>{translate('Sign in')}</a>
             </nav>
           </div>
 

@@ -10,7 +10,7 @@ import Footer from '@/components/Footer/Footer'
 import { getCertificationBySlug, getAllCertificationSlugs, legacyCredentialSlugs, isLegacyCredential } from '@/lib/certifications'
 import styles from './CredentialPage.module.css'
 import RpdpPage, { rpdpMetadata } from './RpdpPage'
-import { isRpdpPromotionActive, type RpdpQuery } from '@/lib/rpdp-registration'
+import { type RpdpQuery } from '@/lib/rpdp-registration'
 
 export async function generateStaticParams() {
   return [...getAllCertificationSlugs(), ...legacyCredentialSlugs].map((credential) => ({ credential }))
@@ -46,7 +46,7 @@ export default async function CredentialPage({ params, searchParams }: {
   const { credential, locale = 'en' } = await params
   if (credential === 'rxdp') {
     await connection()
-    return <RpdpPage locale={locale} query={await searchParams ?? {}} active={isRpdpPromotionActive()} />
+    return <RpdpPage locale={locale} query={await searchParams ?? {}} />
   }
   const t = (text: string) => uiText(text, locale)
   const resolveHref = (url: string) => contentHref(url, locale)

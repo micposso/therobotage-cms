@@ -34,6 +34,9 @@ test('RXDP founding pricing and eligibility follow the New York campaign dates',
   assert.deepEqual(rpdpPrices, { professional: 49_900, student: 25_000 })
   assert.equal(rpdpFoundingPrices.professional, 39_900)
   assert.equal(rpdpFoundingPrices.student, 19_900)
+  const { capacity, paidPlaces, fellowshipPlaces, startDate } = catalog.rpdpProgram
+  assert.deepEqual([capacity, paidPlaces, fellowshipPlaces], [16, 11, 5])
+  assert.equal(startDate, '2027-02-09')
   assert.equal(catalog.rpdpProgram.weeks, 8)
   assert.equal(catalog.rpdpLiveHours, 20)
   assert.equal(catalog.rpdpIndependentHours, 16)
@@ -51,6 +54,7 @@ test('RXDP confirmation reflects only the saved offer, including historical quot
   const quote = { founding: true, tuitionMinor: 23_920, currency: 'USD', invitationDays: 5 }
   const text = rpdpConfirmation(quote, 'en', line => line).join(' ')
   assert.match(text, /\$239\.20 USD/)
+  assert.match(text, /manual verification/)
   assert.match(text, /5 days after receiving the complete enrollment invitation/)
   assert.match(text, /does not reserve a seat/)
   assert.match(waitlistConfirmationHtml('rpdp', 'es', '', quote), /5 días desde que reciban la invitación completa/)

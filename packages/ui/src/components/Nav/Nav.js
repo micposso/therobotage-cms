@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: 'ENTERPRISE',    href: '/enterprise' },
 ]
 
-export default function Nav({ pinned = false, baseUrl = '', logoSrc = `${baseUrl}/brand/tra-logo.svg`, cta = null, utilitySlot = null, translate = (text) => text, resolveHref = (href) => href }) {
+export default function Nav({ pinned = false, baseUrl = '', signInNewTab = false, logoSrc = `${baseUrl}/brand/tra-logo.svg`, cta = null, utilitySlot = null, translate = (text) => text, resolveHref = (href) => href }) {
   const [scrolled, setScrolled]       = useState(false)
   const [menuOpen, setMenuOpen]       = useState(false)
   const [searchOpen, setSearchOpen]   = useState(false)
@@ -105,7 +105,7 @@ export default function Nav({ pinned = false, baseUrl = '', logoSrc = `${baseUrl
 
             {/* Optional CTA (e.g. Sign in on the LMS) */}
             {cta && (
-              <a href={cta.href} className={styles.cta}>{cta.label}</a>
+              <a href={cta.href} target={signInNewTab ? '_blank' : undefined} rel={signInNewTab ? 'noopener noreferrer' : undefined} className={styles.cta}>{cta.label}</a>
             )}
 
             {/* Desktop search */}
@@ -209,7 +209,7 @@ export default function Nav({ pinned = false, baseUrl = '', logoSrc = `${baseUrl
             </form>
 
             <nav className={styles.mobileLinks}>
-              {cta && <a href={cta.href} className={styles.mobileLink}>{cta.label}</a>}
+              {cta && <a href={cta.href} target={signInNewTab ? '_blank' : undefined} rel={signInNewTab ? 'noopener noreferrer' : undefined} className={styles.mobileLink}>{cta.label}</a>}
               {NAV_LINKS.map(({ label, href }, i) => (
                 <motion.div
                   key={label}

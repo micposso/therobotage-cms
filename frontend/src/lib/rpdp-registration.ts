@@ -33,7 +33,7 @@ export function formatRpdpTuition(amountMinor: number, locale: 'en' | 'es', curr
 
 export function rpdpConfirmation(quote: RpdpQuote, locale: 'en' | 'es', t: (text: string) => string) {
   const status = quote.tuitionMinor !== null && quote.currency
-    ? t(quote.founding ? 'Your preserved founding tuition is {tuition}.' : 'Your recorded planned standard tuition is {tuition}.')
+    ? t(quote.founding ? 'Your recorded founding rate is {tuition}. We honor eligible offers after manual verification.' : 'Standard tuition for your selected category is {tuition}, subject to eligibility verification.')
       .replace('{tuition}', formatRpdpTuition(quote.tuitionMinor, locale, quote.currency))
     : t('Your earlier interest registration remains on file. We’ll follow up with your enrollment details.')
   return [

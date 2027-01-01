@@ -111,8 +111,8 @@ export default async function LearnPage({ params }: { params: Promise<{ locale?:
             <dl className={`${cohort.pricing} ${layout.facts}`}>
               {[
                 ['Duration', `${rpdpProgram.weeks} weeks`], ['Learning', `${rpdpLearningHours} hours`], ['Format', rpdpProgram.format],
-                ['Planned standard student tuition', formatRpdpTuition(rpdpPrices.student, locale)],
-                ['Planned standard professional tuition', formatRpdpTuition(rpdpPrices.professional, locale)],
+                ['Eligible student tuition', formatRpdpTuition(rpdpPrices.student, locale)],
+                ['Professional tuition', formatRpdpTuition(rpdpPrices.professional, locale)],
               ].map(([label, value]) => <div key={label}><dt className={cohort.priceMeta}>{t(label)}</dt><dd className={cohort.priceMain}>{t(value)}</dd></div>)}
             </dl>
             <div id="founding-cohort-list" className={cohort.ctaRow}>
