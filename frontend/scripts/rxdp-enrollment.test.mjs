@@ -6,16 +6,14 @@ import { isRpdpPromotionActive, rpdpPrices, rpdpFoundingPrices, rpdpSources } fr
 
 const launch = Date.parse('2026-11-30T00:00:00-05:00')
 const settings = {
-  RXDP_STRIPE_WEBHOOK_SECRET: 'whsec_fixture', RXDP_STRIPE_DEPOSIT_LINK_ID: 'plink_deposit', RXDP_STRIPE_MODE: 'live',
-  NEXT_PUBLIC_SUPABASE_URL: 'https://example.org', SUPABASE_SERVICE_ROLE_KEY: 'fixture', RESEND_API_KEY: 'fixture', EMAIL_FROM_RESEARCH: 'academy@example.org',
-  RXDP_ENROLLMENT_STATE: 'paid', RXDP_CHECKOUT_READY: 'true',
-  RXDP_ACCESSIBILITY_OPTIONS: 'alternatives', RXDP_TOOL_REQUIREMENTS_AND_COSTS: 'published costs',
   RXDP_DEPOSIT_URL: 'https://buy.stripe.com/' + 'a'.repeat(23),
 }
 const digest = value => createHash('sha256').update(value).digest('hex')
 settings.RXDP_DEPOSIT_VERIFIED_SHA256 = digest(settings.RXDP_DEPOSIT_URL)
 test('one reviewed deposit destination, no fallback to legacy tiers', () => {
   assert.equal(rxdpEnrollment(settings).deposit, settings.RXDP_DEPOSIT_URL)
+  for (const pause of [{ RXDP_ENROLLMENT_STATE: 'interest' }, { RXDP_CHECKOUT_READY: 'false' }, { RXDP_STRIPE_MODE: 'test' }])
+    assert.equal(rxdpEnrollment({ ...settings, ...pause }).state, 'interest')
   for (const key of Object.keys(settings))
     assert.equal(rxdpEnrollment({ ...settings, [key]: '' }).state, 'interest', key)
   for (const value of ['https://buy.stripe.com/test_abc', 'https://buy.stripe.com/fake', settings.RXDP_DEPOSIT_URL + '?code=abc', 'https://example.org/checkout']) {

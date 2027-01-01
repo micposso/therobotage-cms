@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto'
 export type Enrollment = { state: 'interest' | 'closed' } | {
   state: 'paid'
   deposit: string
-  accessibility: string
   requirements: string
   cutoff: number | null
 }
@@ -30,20 +29,12 @@ export function rxdpEnrollment(env: Settings, now = Date.now()): Enrollment {
   if (rawCutoff && (!/(Z|[+-]\d\d:\d\d)$/.test(rawCutoff) || !Number.isFinite(cutoff))) return { state: 'interest' }
   if (cutoff !== null && now >= cutoff) return { state: 'closed' }
   const deposit = verified(env.RXDP_DEPOSIT_URL, env.RXDP_DEPOSIT_VERIFIED_SHA256)
-  const accessibility = env.RXDP_ACCESSIBILITY_OPTIONS?.trim()
   const requirements = env.RXDP_TOOL_REQUIREMENTS_AND_COSTS?.trim()
   if (!deposit || !/^https:\/\/(buy|book)\.stripe\.com\/[a-zA-Z0-9]{20,}$/.test(deposit.href) ||
     /test|fake|example|placeholder/i.test(deposit.pathname)) return { state: 'interest' }
 
-  // Preview a reviewed hosted checkout locally without enabling production enrollment.
-  if (process.env.NODE_ENV === 'development' && env.RXDP_PREVIEW_DEPOSIT === 'true')
-    return { state: 'paid', deposit: deposit.href, accessibility: accessibility ?? '', requirements: requirements ?? '', cutoff }
-
-  if (
-    env.RXDP_ENROLLMENT_STATE !== 'paid' || env.RXDP_CHECKOUT_READY !== 'true' ||
-    !accessibility || !requirements || env.RXDP_STRIPE_MODE !== 'live' ||
-    !/^plink_[A-Za-z0-9]+$/.test(env.RXDP_STRIPE_DEPOSIT_LINK_ID ?? '') ||
-    !env.RXDP_STRIPE_WEBHOOK_SECRET?.startsWith('whsec_') || !env.NEXT_PUBLIC_SUPABASE_URL ||
-    !env.SUPABASE_SERVICE_ROLE_KEY || !env.RESEND_API_KEY || !env.EMAIL_FROM_RESEARCH) return { state: 'interest' }
-  return { state: 'paid', deposit: deposit.href, accessibility, requirements, cutoff }
+  // Stripe confirms deposits. An explicit pause still takes precedence over a verified link.
+  if ((env.RXDP_ENROLLMENT_STATE && env.RXDP_ENROLLMENT_STATE !== 'paid') ||
+    env.RXDP_CHECKOUT_READY === 'false' || env.RXDP_STRIPE_MODE === 'test') return { state: 'interest' }
+  return { state: 'paid', deposit: deposit.href, requirements: requirements ?? '', cutoff }
 }

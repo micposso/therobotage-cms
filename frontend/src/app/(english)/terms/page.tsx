@@ -67,11 +67,11 @@ export default function TermsPage() {
             <h2 id="rxdp" className={styles.anchor}>RXDP Enrollment, Payments and Refunds</h2>
             <p>The RXDP founding cohort begins February 9, 2027. A $50 reservation deposit is applied toward the participant's confirmed tuition. The remaining tuition balance is due February 5, 2027.</p>
             <p><strong>Tuition and reservations.</strong> The founding cohort has 16 seats, including 11 paid places and five fellowships. The deposit counts toward tuition and is not an extra fee. Standard professional tuition is $499 USD ($449 remaining). Eligible student tuition is $250 USD ($200 remaining) after enrollment verification. Selecting Student at checkout does not confirm eligibility. TheRobotAge honors eligible existing founding offers after manual verification.</p>
-            <p>A deposit reserves a paid seat. After confirming the deposit and tuition eligibility, TheRobotAge sends confirmation and an individual Stripe invoice for the remaining balance at the verified rate. There is no automatic second charge. Paying the balance completes enrollment. Participants then receive onboarding details.</p>
+            <p>A deposit reserves a paid seat. Stripe confirms the deposit payment. TheRobotAge manually verifies tuition eligibility and emails an individual Stripe invoice for the remaining balance at the verified rate. There is no automatic second charge. Paying the balance completes enrollment. TheRobotAge then emails onboarding details.</p>
             <p><strong>Fellowships.</strong> The five fellowship places are awarded through a separate selection process and require no deposit. Joining the interest list does not reserve a seat.</p>
             <p><strong>Course requirements and accessibility.</strong> {requirements && accessibility
               ? <>{requirements} {accessibility}</>
-              : 'We’ll confirm required software, accounts, device costs and accessible alternatives before accepting deposits.'} For questions, contact <a href="mailto:hello@therobotage.com">hello@therobotage.com</a>.</p>
+              : 'Before paying, contact us for required software, accounts, device costs and accessible alternatives.'} For questions, contact <a href="mailto:hello@therobotage.com">hello@therobotage.com</a>.</p>
             <h3 id="rxdp-refunds" className={styles.anchor}>Withdrawal and refund policy</h3>
             <p>Participants may withdraw and receive a full refund of all payments <strong>through February 5, 2027, at 11:59 p.m. Eastern Time</strong>.</p>
             <p><strong>From February 6 through February 8</strong>, tuition paid beyond the $50 reservation deposit will be refunded.</p>

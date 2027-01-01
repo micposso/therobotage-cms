@@ -227,7 +227,7 @@ export const rpdpCopy = {
     ],
     [
       "How does the $50 deposit work?",
-      "The $50 deposit reserves a paid seat and counts toward tuition. After verifying your deposit and eligibility, TheRobotAge sends a separate Stripe invoice. Standard professional tuition is $499 USD ($449 remaining). Eligible student tuition is $250 USD ($200 remaining). Pay the balance by February 5, 2027 to complete enrollment. There is no automatic second charge. We honor eligible existing founding offers after manual verification."
+      "The $50 deposit reserves a paid seat and counts toward tuition. Stripe confirms your payment. TheRobotAge reviews your eligibility manually and emails you a separate Stripe invoice for the balance. Standard professional tuition is $499 USD ($449 remaining). Eligible student tuition is $250 USD ($200 remaining). Pay the balance by February 5, 2027 to complete enrollment. There is no automatic second charge. We honor eligible existing founding offers after manual verification."
     ],
     [
       "Who qualifies for student tuition?",
